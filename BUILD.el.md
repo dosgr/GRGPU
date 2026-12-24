@@ -1,0 +1,15 @@
+# GRGPU ∞ · BUILD
+
+Go 1.27.5, κέλυφος POSIX και Python 3.10+. Περιλαμβάνεται το vendor. Εκτέλεσε στη ρίζα. Σύγκρινε τα εκτελέσιμα με BENCHMARKS.md. Οι χρονικές σημάνσεις των πακέτων μπορεί να διαφέρουν. Για γραφικές δοκιμές χρειάζονται Playwright και απομονωμένο Chrome, για idle.py το psutil.
+
+```sh
+export CGO_ENABLED=0 GOPROXY=off
+go test -mod=vendor -trimpath .
+go vet -mod=vendor ./...
+sh build.sh
+python3 tests/join.py dist/linux-amd64/grgpu
+python3 tests/permissions.py dist/linux-amd64/grgpu
+python3 tests/mesh.py dist/linux-amd64/grgpu
+```
+
+[ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.el.md)

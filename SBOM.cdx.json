@@ -1,0 +1,2437 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "GRGPU",
+      "version": "0.1.0-alpha.1"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "filippo.io/bigmod",
+      "version": "v0.1.1-0.20260103110540-f8a47775ebe5",
+      "purl": "pkg:golang/filippo.io/bigmod@v0.1.1-0.20260103110540-f8a47775ebe5",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:JA0fFr+kxpqTdxR9LOBiTWpGNchqmkcsgmdeJZRclZ0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/filippo.io/bigmod/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "filippo.io/keygen",
+      "version": "v1.0.0",
+      "purl": "pkg:golang/filippo.io/keygen@v1.0.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:u0/Fhxlgz3uPv+XxhfgTq3BJt5VesIPM5ue/OuG7qjQ="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/filippo.io/keygen/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "ISC"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/benbjohnson/clock",
+      "version": "v1.3.5",
+      "purl": "pkg:golang/github.com/benbjohnson/clock@v1.3.5",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:VvXlSJBzZpA/zum6Sj74hxwYI2DIxRWuNIoXAzHZz5o="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/benbjohnson/clock/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/beorn7/perks",
+      "version": "v1.0.1",
+      "purl": "pkg:golang/github.com/beorn7/perks@v1.0.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/beorn7/perks/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/cespare/xxhash/v2",
+      "version": "v2.3.0",
+      "purl": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/cespare/xxhash/v2/LICENSE.txt"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/davidlazar/go-crypto",
+      "version": "v0.0.0-20200604182044-b73af7476f6c",
+      "purl": "pkg:golang/github.com/davidlazar/go-crypto@v0.0.0-20200604182044-b73af7476f6c",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:pFUpOrbxDR6AkioZ1ySsx5yxlDQZ8stG2b88gTPxgJU="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/davidlazar/go-crypto/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+      "version": "v4.4.1",
+      "purl": "pkg:golang/github.com/decred/dcrd/dcrec/secp256k1/v4@v4.4.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:5RVFMOWjMyRy8cARdy79nAmgYw3hK/4HUq48LQ6Wwqo="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/decred/dcrd/dcrec/secp256k1/v4/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "ISC"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/dunglas/httpsfv",
+      "version": "v1.1.2",
+      "purl": "pkg:golang/github.com/dunglas/httpsfv@v1.1.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:432E+FKy2DLMbVcZeAnOuM7nhyJ4vTiH7b9iXJ/Dkmc="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/dunglas/httpsfv/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/ebitengine/purego",
+      "version": "v0.11.3",
+      "purl": "pkg:golang/github.com/ebitengine/purego@v0.11.3",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:OB+JLpdm7ioymhyA+6s5kbb/uOuYycAgL8NNTFc5MLg="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/ebitengine/purego/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/filecoin-project/go-clock",
+      "version": "v0.1.0",
+      "purl": "pkg:golang/github.com/filecoin-project/go-clock@v0.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:SFbYIM75M8NnFm1yMHhN9Ahy3W5bEZV9gd6MPfXbKVU="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/filecoin-project/go-clock/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/flynn/noise",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/github.com/flynn/noise@v1.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:KjPQoQCEFdZDiP03phOvGi11+SVVhBG2wOWAorLsstg="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/flynn/noise/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/go-logr/logr",
+      "version": "v1.4.4",
+      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.4",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/go-logr/logr/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/go-logr/stdr",
+      "version": "v1.2.2",
+      "purl": "pkg:golang/github.com/go-logr/stdr@v1.2.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/go-logr/stdr/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/go-ole/go-ole",
+      "version": "v1.2.6",
+      "purl": "pkg:golang/github.com/go-ole/go-ole@v1.2.6",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:/Fpf6oFPoeFik9ty7siob0G6Ke8QvQEuVcuChpwXzpY="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/go-ole/go-ole/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/google/gopacket",
+      "version": "v1.1.19",
+      "purl": "pkg:golang/github.com/google/gopacket@v1.1.19",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ves8RnFZPGiFnTS0uPQStjwru6uO6h+nlr9j6fL7kF8="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/google/gopacket/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/google/uuid/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/gorilla/websocket",
+      "version": "v1.5.3",
+      "purl": "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/gorilla/websocket/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/hashicorp/golang-lru",
+      "version": "v1.0.2",
+      "purl": "pkg:golang/github.com/hashicorp/golang-lru@v1.0.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:dV3g9Z/unq5DpblPpw+Oqcv4dU/1omnb4Ok8iPY6p1c="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/hashicorp/golang-lru/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/huin/goupnp",
+      "version": "v1.3.1",
+      "purl": "pkg:golang/github.com/huin/goupnp@v1.3.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:n8259zVoE4BU7dBCQEUlwZK1h0Z3pxZ58ov0xbJuIQU="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/huin/goupnp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/ipfs/boxo",
+      "version": "v0.43.0",
+      "purl": "pkg:golang/github.com/ipfs/boxo@v0.43.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:nhIbfBBxgLoAxUi8upOIO5RATy++2WigMVWniRJFjnw="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/ipfs/boxo/LICENSE.md"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/ipfs/go-cid",
+      "version": "v0.6.2",
+      "purl": "pkg:golang/github.com/ipfs/go-cid@v0.6.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:VuGwJd+KJTaMJ4S4d5EEf9SXc17YUblS5axCbocn9YE="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/ipfs/go-cid/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/ipfs/go-datastore",
+      "version": "v0.9.2",
+      "purl": "pkg:golang/github.com/ipfs/go-datastore@v0.9.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:HJOgAmvWPRMHiwD8JHBzGZQNTKhuFGYfp8bNPwye28g="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/ipfs/go-datastore/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/ipfs/go-log/v2",
+      "version": "v2.9.2",
+      "purl": "pkg:golang/github.com/ipfs/go-log/v2@v2.9.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:O/5BB0elpkRILvT24rCJ5976wWd7u0nJ436T3rdYdc4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/ipfs/go-log/v2/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/ipld/go-ipld-prime",
+      "version": "v0.24.0",
+      "purl": "pkg:golang/github.com/ipld/go-ipld-prime@v0.24.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:6th8Z6Peh5bCWuRAVZcDO1sHzZdVF6F2cCCDG3681tg="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/ipld/go-ipld-prime/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/jackpal/go-nat-pmp",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/github.com/jackpal/go-nat-pmp@v1.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:UInMLPV1VQdP860ggNiz0YxGvJH/bWzxL099y+1EdCs="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/jackpal/go-nat-pmp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/jbenet/go-temp-err-catcher",
+      "version": "v0.1.0",
+      "purl": "pkg:golang/github.com/jbenet/go-temp-err-catcher@v0.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:zpb3ZH6wIE8Shj2sKS+khgRvf7T7RABoLk/+KKHggpk="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/jbenet/go-temp-err-catcher/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/klauspost/cpuid/v2",
+      "version": "v2.4.2",
+      "purl": "pkg:golang/github.com/klauspost/cpuid/v2@v2.4.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/klauspost/cpuid/v2/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/koron/go-ssdp",
+      "version": "v0.9.2",
+      "purl": "pkg:golang/github.com/koron/go-ssdp@v0.9.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:s7YOSyV2Sch54U4+JGtiT+qgyUUKqbHbelgAV5PBCu0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/koron/go-ssdp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-buffer-pool",
+      "version": "v0.1.0",
+      "purl": "pkg:golang/github.com/libp2p/go-buffer-pool@v0.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:oK4mSFcQz7cTQIfqbe4MIj9gLW+mnanjyFtc6cdF0Y8="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-buffer-pool/LICENSE, vendor/github.com/libp2p/go-buffer-pool/LICENSE-BSD"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause / MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-cidranger",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/github.com/libp2p/go-cidranger@v1.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ewPN8EZ0dd1LSnrtuwd4709PXVcITVeuwbag38yPW7c="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-cidranger/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-flow-metrics",
+      "version": "v0.3.0",
+      "purl": "pkg:golang/github.com/libp2p/go-flow-metrics@v0.3.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:q31zcHUvHnwDO0SHaukewPYgwOBSxtt830uJtUx6784="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-flow-metrics/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-libp2p",
+      "version": "v0.55.0",
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p@v0.55.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:njMabU0+y7UhMfDyjgA0yFiYqUUcm25qvKfhI7kXGkA="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-libp2p/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-libp2p-asn-util",
+      "version": "v0.4.1",
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p-asn-util@v0.4.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:xqL7++IKD9TBFMgnLPZR6/6iYhawHKHl950SO9L6n94="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-libp2p-asn-util/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-libp2p-kad-dht",
+      "version": "v0.43.1",
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p-kad-dht@v0.43.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:VlWlNuX8fIek1p2Qfci89XAMqBGk0GTCkPKiQ9dgDsk="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-libp2p-kad-dht/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-libp2p-kbucket",
+      "version": "v0.9.0",
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p-kbucket@v0.9.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:9kTf74R8CHGIk3QK+gwEOnJ/t+JzuxqQSfAAASl1VhM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-libp2p-kbucket/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-libp2p-record",
+      "version": "v0.3.1",
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p-record@v0.3.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:cly48Xi5GjNw5Wq+7gmjfBiG9HCzQVkiZOUZ8kUl+Fg="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-libp2p-record/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-libp2p-routing-helpers",
+      "version": "v0.7.5",
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p-routing-helpers@v0.7.5",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:HdwZj9NKovMx0vqq6YNPTh6aaNzey5zHD7HeLJtq6fI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-libp2p-routing-helpers/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-msgio",
+      "version": "v0.3.0",
+      "purl": "pkg:golang/github.com/libp2p/go-msgio@v0.3.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:mf3Z8B1xcFN314sWX+2vOTShIE0Mmn2TXn3YCUQGNj0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-msgio/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-netroute",
+      "version": "v0.4.0",
+      "purl": "pkg:golang/github.com/libp2p/go-netroute@v0.4.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:sZZx9hyANYUx9PZyqcgE/E1GUG3iEtTZHUEvdtXT7/Q="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-netroute/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-reuseport",
+      "version": "v0.4.0",
+      "purl": "pkg:golang/github.com/libp2p/go-reuseport@v0.4.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:nR5KU7hD0WxXCJbmw7r2rhRYruNRl2koHw8fQscQm2s="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-reuseport/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "ISC"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/go-yamux/v5",
+      "version": "v5.1.0",
+      "purl": "pkg:golang/github.com/libp2p/go-yamux/v5@v5.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:8Qlxj4E9JGJAQVW6+uj2o7mqkqsIVlSUGmTWhlXzoHE="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/go-yamux/v5/LICENSE, vendor/github.com/libp2p/go-yamux/v5/LICENSE-BSD"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause / MPL-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/libp2p/zeroconf/v2",
+      "version": "v2.2.0",
+      "purl": "pkg:golang/github.com/libp2p/zeroconf/v2@v2.2.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:Cup06Jv6u81HLhIj1KasuNM/RHHrJ8T7wOTS4+Tv53Q="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/libp2p/zeroconf/v2/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/lufia/plan9stats",
+      "version": "v0.0.0-20211012122336-39d0f177ccd0",
+      "purl": "pkg:golang/github.com/lufia/plan9stats@v0.0.0-20211012122336-39d0f177ccd0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:6E+4a0GO5zZEnZ81pIr0yLvtUWk2if982qA3F3QD6H4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/lufia/plan9stats/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/marten-seemann/tcp",
+      "version": "v0.0.0-20210406111302-dfbc87cc63fd",
+      "purl": "pkg:golang/github.com/marten-seemann/tcp@v0.0.0-20210406111302-dfbc87cc63fd",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:br0buuQ854V8u83wA0rVZ8ttrq5CpaPZdvrK0LP2lOk="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/marten-seemann/tcp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/mattn/go-isatty",
+      "version": "v0.0.24",
+      "purl": "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/mattn/go-isatty/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/miekg/dns",
+      "version": "v1.1.73",
+      "purl": "pkg:golang/github.com/miekg/dns@v1.1.73",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:uhT8nJxmTrPJYClxVxTCX+CVn6qnzSiybRk72Z6DgrE="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/miekg/dns/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/mikioh/tcpinfo",
+      "version": "v0.0.0-20190314235526-30a79bb1804b",
+      "purl": "pkg:golang/github.com/mikioh/tcpinfo@v0.0.0-20190314235526-30a79bb1804b",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:z78hV3sbSMAUoyUMM0I83AUIT6Hu17AWfgjzIbtrYFc="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/mikioh/tcpinfo/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/mikioh/tcpopt",
+      "version": "v0.0.0-20190314235656-172688c1accc",
+      "purl": "pkg:golang/github.com/mikioh/tcpopt@v0.0.0-20190314235656-172688c1accc",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:PTfri+PuQmWDqERdnNMiD9ZejrlswWrCpBEZgWOiTrc="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/mikioh/tcpopt/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/minio/sha256-simd",
+      "version": "v1.0.1",
+      "purl": "pkg:golang/github.com/minio/sha256-simd@v1.0.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:6kaan5IFmwTNynnKKpDHe6FWHohJOHhCPchzK49dzMM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/minio/sha256-simd/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/mr-tron/base58",
+      "version": "v1.3.0",
+      "purl": "pkg:golang/github.com/mr-tron/base58@v1.3.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:K6Y13R2h+dku0wOqKtecgRnBUBPrZzLZy5aIj8lCcJI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/mr-tron/base58/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-base32",
+      "version": "v0.1.0",
+      "purl": "pkg:golang/github.com/multiformats/go-base32@v0.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:pVx9xoSPqEIQG8o+UbAe7DNi51oej1NtK+aGkbLYxPE="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-base32/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-base36",
+      "version": "v0.2.0",
+      "purl": "pkg:golang/github.com/multiformats/go-base36@v0.2.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:lFsAbNOGeKtuKozrtBsAkSVhv1p9D0/qedU9rQyccr0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-base36/LICENSE.md"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-multiaddr",
+      "version": "v0.16.1",
+      "purl": "pkg:golang/github.com/multiformats/go-multiaddr@v0.16.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:fgJ0Pitow+wWXzN9do+1b8Pyjmo8m5WhGfzpL82MpCw="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-multiaddr/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-multiaddr-dns",
+      "version": "v0.6.0",
+      "purl": "pkg:golang/github.com/multiformats/go-multiaddr-dns@v0.6.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:yKIW08WJHSPJ8bDAT2O/5fypCaUu9Bjl8r/1eJ4XAW8="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-multiaddr-dns/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-multiaddr-fmt",
+      "version": "v0.1.0",
+      "purl": "pkg:golang/github.com/multiformats/go-multiaddr-fmt@v0.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:WLEFClPycPkp4fnIzoFoV9FVd49/eQsuaL3/CWe167E="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-multiaddr-fmt/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-multibase",
+      "version": "v0.3.0",
+      "purl": "pkg:golang/github.com/multiformats/go-multibase@v0.3.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:8helZD2+4Db7NNWFiktk2NePbF0boolBe6bDQvM4r68="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-multibase/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-multicodec",
+      "version": "v0.10.0",
+      "purl": "pkg:golang/github.com/multiformats/go-multicodec@v0.10.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:UpP223cig/Cx8J76jWt91njpK3GTAO1w02sdcjZDSuc="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-multicodec/LICENSE, vendor/github.com/multiformats/go-multicodec/LICENSE-APACHE, vendor/github.com/multiformats/go-multicodec/LICENSE-MIT"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0 / MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-multihash",
+      "version": "v0.2.3",
+      "purl": "pkg:golang/github.com/multiformats/go-multihash@v0.2.3",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:7Lyc8XfX/IY2jWb/gI7JP+o7JEq9hOa7BFvVU9RSh+U="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-multihash/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-multistream",
+      "version": "v0.6.1",
+      "purl": "pkg:golang/github.com/multiformats/go-multistream@v0.6.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:4aoX5v6T+yWmc2raBHsTvzmFhOI8WVOer28DeBBEYdQ="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-multistream/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/multiformats/go-varint",
+      "version": "v0.1.0",
+      "purl": "pkg:golang/github.com/multiformats/go-varint@v0.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:i2wqFp4sdl3IcIxfAonHQV9qU5OsZ4Ts9IOoETFs5dI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/multiformats/go-varint/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/munnerz/goautoneg",
+      "version": "v0.0.0-20191010083416-a7dc8b61c822",
+      "purl": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/munnerz/goautoneg/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pandatix/go-abnf",
+      "version": "v0.5.5",
+      "purl": "pkg:golang/github.com/pandatix/go-abnf@v0.5.5",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pandatix/go-abnf/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pbnjay/memory",
+      "version": "v0.0.0-20210728143218-7b4eea64cf58",
+      "purl": "pkg:golang/github.com/pbnjay/memory@v0.0.0-20210728143218-7b4eea64cf58",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:onHthvaw9LFnH4t2DcNVpwGmV9E1BkGknEliJkfwQj0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pbnjay/memory/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/datachannel",
+      "version": "v1.5.10",
+      "purl": "pkg:golang/github.com/pion/datachannel@v1.5.10",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ly0Q26K1i6ZkGf42W7D4hQYR90pZwzFOjTq5AuCKk4o="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/datachannel/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/dtls/v3",
+      "version": "v3.1.14",
+      "purl": "pkg:golang/github.com/pion/dtls/v3@v3.1.14",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:GYLEMc4IKGL29lWRJux6zUf0XwwPxlsZ7RUlGk8DLsI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/dtls/v3/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/ice/v4",
+      "version": "v4.0.10",
+      "purl": "pkg:golang/github.com/pion/ice/v4@v4.0.10",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:P59w1iauC/wPk9PdY8Vjl4fOFL5B+USq1+xbDcN6gT4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/ice/v4/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/interceptor",
+      "version": "v0.1.40",
+      "purl": "pkg:golang/github.com/pion/interceptor@v0.1.40",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:e0BjnPcGpr2CFQgKhrQisBU7V3GXK6wrfYrGYaU6Jq4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/interceptor/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/logging",
+      "version": "v0.2.4",
+      "purl": "pkg:golang/github.com/pion/logging@v0.2.4",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:tTew+7cmQ+Mc1pTBLKH2puKsOvhm32dROumOZ655zB8="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/logging/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/mdns/v2",
+      "version": "v2.0.7",
+      "purl": "pkg:golang/github.com/pion/mdns/v2@v2.0.7",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:c9kM8ewCgjslaAmicYMFQIde2H9/lrZpjBkN8VwoVtM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/mdns/v2/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/randutil",
+      "version": "v0.1.0",
+      "purl": "pkg:golang/github.com/pion/randutil@v0.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:CFG1UdESneORglEsnimhUjf33Rwjubwj6xfiOXBa3mA="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/randutil/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/rtcp",
+      "version": "v1.2.16",
+      "purl": "pkg:golang/github.com/pion/rtcp@v1.2.16",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:fk1B1dNW4hsI78XUCljZJlC4kZOPk67mNRuQ0fcEkSo="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/rtcp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/rtp",
+      "version": "v1.8.19",
+      "purl": "pkg:golang/github.com/pion/rtp@v1.8.19",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:jhdO/3XhL/aKm/wARFVmvTfq0lC/CvN1xwYKmduly3c="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/rtp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/sctp",
+      "version": "v1.8.39",
+      "purl": "pkg:golang/github.com/pion/sctp@v1.8.39",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:PJma40vRHa3UTO3C4MyeJDQ+KIobVYRZQZ0Nt7SjQnE="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/sctp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/sdp/v3",
+      "version": "v3.0.18",
+      "purl": "pkg:golang/github.com/pion/sdp/v3@v3.0.18",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:l0bAXazKHpepazVdp+tPYnrsy9dfh7ZbT8DxesH5ZnI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/sdp/v3/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/srtp/v3",
+      "version": "v3.0.6",
+      "purl": "pkg:golang/github.com/pion/srtp/v3@v3.0.6",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:E2gyj1f5X10sB/qILUGIkL4C2CqK269Xq167PbGCc/4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/srtp/v3/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/stun/v3",
+      "version": "v3.1.5",
+      "purl": "pkg:golang/github.com/pion/stun/v3@v3.1.5",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:Y1FHlhaI6+4UoC5i/zQf4F7JvdZtB24/05oyy/GF1x8="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/stun/v3/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/transport/v3",
+      "version": "v3.0.7",
+      "purl": "pkg:golang/github.com/pion/transport/v3@v3.0.7",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:iRbMH05BzSNwhILHoBoAPxoB9xQgOaJk+591KC9P1o0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/transport/v3/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/transport/v4",
+      "version": "v4.0.2",
+      "purl": "pkg:golang/github.com/pion/transport/v4@v4.0.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ifYlPqNwsy6aKQ9y8yzxXlHae5431ZrH2avkD/Rn6Tk="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/transport/v4/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/transport/v5",
+      "version": "v5.0.0",
+      "purl": "pkg:golang/github.com/pion/transport/v5@v5.0.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:XWdfCnG6oLaTp07Sr4lbyWVs+MXuaD3eggUsSn6LK90="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/transport/v5/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/turn/v4",
+      "version": "v4.0.2",
+      "purl": "pkg:golang/github.com/pion/turn/v4@v4.0.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ZqgQ3+MjP32ug30xAbD6Mn+/K4Sxi3SdNOTFf+7mpps="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/turn/v4/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/pion/webrtc/v4",
+      "version": "v4.1.2",
+      "purl": "pkg:golang/github.com/pion/webrtc/v4@v4.1.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:mpuUo/EJ1zMNKGE79fAdYNFZBX790KE7kQQpLMjjR54="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/pion/webrtc/v4/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/polydawn/refmt",
+      "version": "v0.90.0",
+      "purl": "pkg:golang/github.com/polydawn/refmt@v0.90.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:58BfEsP+G4uIRD9ApJTFsag+Mw+QQlZuH9uI/lPmjfY="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/polydawn/refmt/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/power-devops/perfstat",
+      "version": "v0.0.0-20260916203055-22a1a467d9f0",
+      "purl": "pkg:golang/github.com/power-devops/perfstat@v0.0.0-20260916203055-22a1a467d9f0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:XA01Vk/wv9YikCi1V51yRzIHPMT5of9+cMpZoZvDn/M="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/power-devops/perfstat/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/prometheus/client_golang",
+      "version": "v1.25.0",
+      "purl": "pkg:golang/github.com/prometheus/client_golang@v1.25.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKqbYtNOXuiK0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/prometheus/client_golang/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/prometheus/client_model",
+      "version": "v0.6.3",
+      "purl": "pkg:golang/github.com/prometheus/client_model@v0.6.3",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/prometheus/client_model/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/prometheus/common",
+      "version": "v0.74.0",
+      "purl": "pkg:golang/github.com/prometheus/common@v0.74.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/prometheus/common/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/prometheus/procfs",
+      "version": "v0.23.0",
+      "purl": "pkg:golang/github.com/prometheus/procfs@v0.23.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ad+S6FTkzwaMgacKLM5h6bNKExS+DMH0YiUwXItH/o4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/prometheus/procfs/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/quic-go/qpack",
+      "version": "v0.6.0",
+      "purl": "pkg:golang/github.com/quic-go/qpack@v0.6.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:g7W+BMYynC1LbYLSqRt8PBg5Tgwxn214ZZR34VIOjz8="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/quic-go/qpack/LICENSE.md"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/quic-go/quic-go",
+      "version": "v0.67.0",
+      "purl": "pkg:golang/github.com/quic-go/quic-go@v0.67.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:Hkbp3hI0oyGE3yAo/+HlqLNnxhoxwdW397waplyrXCQ="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/quic-go/quic-go/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/quic-go/webtransport-go",
+      "version": "v0.14.0",
+      "purl": "pkg:golang/github.com/quic-go/webtransport-go@v0.14.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:Tl6ZQNnHyFvlNpa3911c3w87t8ybJXoxw/mDOPzVifY="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/quic-go/webtransport-go/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/shirou/gopsutil/v4",
+      "version": "v4.26.11",
+      "purl": "pkg:golang/github.com/shirou/gopsutil/v4@v4.26.11",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:o1ZqIGUDTc3L0t245IEnQI3Yso8EVFunN/Kb2DpqTsc="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/shirou/gopsutil/v4/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/spaolacci/murmur3",
+      "version": "v1.1.0",
+      "purl": "pkg:golang/github.com/spaolacci/murmur3@v1.1.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:7c1g84S4BPRrfL5Xrdp6fOJ206sU9y293DDHaoy0bLI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/spaolacci/murmur3/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/tklauser/go-sysconf",
+      "version": "v0.4.0",
+      "purl": "pkg:golang/github.com/tklauser/go-sysconf@v0.4.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:7H0uAN+7RkwWRaxhYXDLqa5V3LPrJeV8wmD9dRUgPQU="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/tklauser/go-sysconf/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/tklauser/numcpus",
+      "version": "v0.12.0",
+      "purl": "pkg:golang/github.com/tklauser/numcpus@v0.12.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:NR85qdvHA9pFse3x3weVZ0r0ST8R6l5RHbZrlRaqob4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/tklauser/numcpus/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/whyrusleeping/go-keyspace",
+      "version": "v0.0.0-20160322163242-5b898ac5add1",
+      "purl": "pkg:golang/github.com/whyrusleeping/go-keyspace@v0.0.0-20160322163242-5b898ac5add1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:EKhdznlJHPMoKr0XTrX+IlJs1LH3lyx2nfr1dOlZ79k="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/whyrusleeping/go-keyspace/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/wlynxg/anet",
+      "version": "v0.0.5",
+      "purl": "pkg:golang/github.com/wlynxg/anet@v0.0.5",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/wlynxg/anet/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/yusufpapurcu/wmi",
+      "version": "v1.2.4",
+      "purl": "pkg:golang/github.com/yusufpapurcu/wmi@v1.2.4",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:zFUKzehAFReQwLys1b/iSMl+JQGSCSjtVqQn9bBrPo0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/github.com/yusufpapurcu/wmi/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.opentelemetry.io/auto/sdk",
+      "version": "v1.2.2",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.opentelemetry.io/auto/sdk/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.opentelemetry.io/otel",
+      "version": "v1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.47.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.opentelemetry.io/otel/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/log",
+      "version": "v1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@v1.47.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.opentelemetry.io/otel/log/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/metric",
+      "version": "v1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.47.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.opentelemetry.io/otel/metric/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/trace",
+      "version": "v1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.47.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.opentelemetry.io/otel/trace/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.uber.org/dig",
+      "version": "v1.19.0",
+      "purl": "pkg:golang/go.uber.org/dig@v1.19.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:BACLhebsYdpQ7IROQ1AGPjrXcP5dF80U3gKoFzbaq/4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.uber.org/dig/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.uber.org/fx",
+      "version": "v1.24.0",
+      "purl": "pkg:golang/go.uber.org/fx@v1.24.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:wE8mruvpg2kiiL1Vqd0CC+tr0/24XIB10Iwp2lLWzkg="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.uber.org/fx/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.uber.org/mock",
+      "version": "v0.6.0",
+      "purl": "pkg:golang/go.uber.org/mock@v0.6.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:hyF9dfmbgIX5EfOdasqLsWD6xqpNZlXblLB/Dbnwv3Y="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.uber.org/mock/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.uber.org/multierr",
+      "version": "v1.11.0",
+      "purl": "pkg:golang/go.uber.org/multierr@v1.11.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.uber.org/multierr/LICENSE.txt"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "go.uber.org/zap",
+      "version": "v1.28.0",
+      "purl": "pkg:golang/go.uber.org/zap@v1.28.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:IZzaP1Fv73/T/pBMLk4VutPl36uNC+OSUh3JLG3FIjo="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/go.uber.org/zap/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/crypto",
+      "version": "v0.60.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.60.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/crypto/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/exp",
+      "version": "v0.0.0-20261120182113-8801fbdfac81",
+      "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20261120182113-8801fbdfac81",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:12mHPhk+V4p4okSYZrUlpauhJ0/KM4Y4FUMnsjdyia0="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/exp/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/mod",
+      "version": "v0.43.0",
+      "purl": "pkg:golang/golang.org/x/mod@v0.43.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/mod/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/net",
+      "version": "v0.64.0",
+      "purl": "pkg:golang/golang.org/x/net@v0.64.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/net/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/sync",
+      "version": "v0.25.0",
+      "purl": "pkg:golang/golang.org/x/sync@v0.25.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/sync/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/sys",
+      "version": "v0.50.0",
+      "purl": "pkg:golang/golang.org/x/sys@v0.50.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/sys/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/telemetry",
+      "version": "v0.0.0-20261116191925-e77a43154acb",
+      "purl": "pkg:golang/golang.org/x/telemetry@v0.0.0-20261116191925-e77a43154acb",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:juaHO1dWannznOvpnfdTIjkqPDBsG9OcdkOBTBlcUCA="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/telemetry/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/text",
+      "version": "v0.44.0",
+      "purl": "pkg:golang/golang.org/x/text@v0.44.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/text/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/time",
+      "version": "v0.16.0",
+      "purl": "pkg:golang/golang.org/x/time@v0.16.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/time/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/tools",
+      "version": "v0.53.0",
+      "purl": "pkg:golang/golang.org/x/tools@v0.53.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/golang.org/x/tools/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gonum.org/v1/gonum",
+      "version": "v0.17.0",
+      "purl": "pkg:golang/gonum.org/v1/gonum@v0.17.0",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/gonum.org/v1/gonum/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "google.golang.org/protobuf",
+      "version": "v1.36.12",
+      "purl": "pkg:golang/google.golang.org/protobuf@v1.36.12",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/google.golang.org/protobuf/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lukechampine.com/blake3",
+      "version": "v1.5.1",
+      "purl": "pkg:golang/lukechampine.com/blake3@v1.5.1",
+      "properties": [
+        {
+          "name": "go.sum",
+          "value": "h1:ITRyxe0LlLZcPUWOZ3Taz8mbug/ptn7jbbeeij5ZiPo="
+        },
+        {
+          "name": "license-files",
+          "value": "vendor/lukechampine.com/blake3/LICENSE"
+        },
+        {
+          "name": "indicative-family",
+          "value": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "qrcode-generator",
+      "version": "2.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "name": "Go runtime",
+      "version": "1.27.5"
+    }
+  ]
+}

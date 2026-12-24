@@ -1,0 +1,107 @@
+{
+  "version": "0.1.0-alpha.1",
+  "suite": "Genesis-1",
+  "OS": "linux/amd64",
+  "CPU": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "GPU": "unknown",
+  "RAM_MiB": 9967,
+  "VRAM_MiB": 0,
+  "results": {
+    "Hardware": {
+      "status": "PASS",
+      "value": "9 threads",
+      "ms": 24
+    },
+    "CPU": {
+      "status": "PASS",
+      "value": "17984 primes ≤200000 · browser JS",
+      "ms": 45
+    },
+    "RAM": {
+      "status": "PASS",
+      "value": "9967 MiB",
+      "ms": 4
+    },
+    "VRAM": {
+      "status": "NOT SUPPORTED",
+      "value": "—",
+      "ms": 3
+    },
+    "Backend": {
+      "status": "PASS",
+      "value": "CPU + WebGPU API",
+      "ms": 24
+    },
+    "WebGPU": {
+      "status": "WARNING",
+      "value": "software · pixel check PASS 35.20 ms",
+      "ms": 112
+    },
+    "WebGL2": {
+      "status": "WARNING",
+      "value": "software · pixel check PASS 235.60 ms",
+      "ms": 285
+    },
+    "P2P": {
+      "status": "PASS",
+      "value": "loopback · 2.478 ms",
+      "ms": 12
+    },
+    "LAN": {
+      "status": "NOT TESTED",
+      "value": "requires route evidence or eligible peer",
+      "ms": 3
+    },
+    "Internet": {
+      "status": "NOT TESTED",
+      "value": "requires route evidence or eligible peer",
+      "ms": 5
+    },
+    "NAT": {
+      "status": "NOT TESTED",
+      "value": "requires route evidence or eligible peer",
+      "ms": 2
+    },
+    "Relay": {
+      "status": "NOT TESTED",
+      "value": "requires route evidence or eligible peer",
+      "ms": 3
+    },
+    "Direct": {
+      "status": "PASS",
+      "value": "8 verified / 1 providers",
+      "ms": 259
+    },
+    "Swarm": {
+      "status": "NOT TESTED",
+      "value": "requires route evidence or eligible peer",
+      "ms": 7
+    },
+    "Verification": {
+      "status": "PASS",
+      "value": "8 verified / 1 providers",
+      "ms": 254
+    },
+    "Heap": {
+      "status": "PASS",
+      "value": "2670448 B Go heap",
+      "ms": 146
+    },
+    "Stability": {
+      "status": "PASS",
+      "value": "10 local probes",
+      "ms": 3188
+    },
+    "Temperature": {
+      "status": "NOT SUPPORTED",
+      "value": "—",
+      "ms": 11
+    },
+    "Power": {
+      "status": "NOT SUPPORTED",
+      "value": "—",
+      "ms": 3
+    }
+  },
+  "duration_ms": 4398
+}

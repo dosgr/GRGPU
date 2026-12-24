@@ -1,0 +1,10 @@
+/dist/
+/data/
+__pycache__/
+*.pyc
+.env
+*.pem
+/session
+/identity
+/group
+/ledger.json
