@@ -26,7 +26,7 @@ jobs:
           go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
           govulncheck ./... >scan.txt 2>&1 || {
             cat scan.txt
-            grep -q '^Your code is affected by 1 vulnerability' scan.txt
-            grep -q 'Vulnerability #1: GO-2024-3218' scan.txt
+            grep -q '^Your code is affected by 1 vulnerability from 1 module.$' scan.txt
+            grep -Fxq 'Vulnerability #1: GO-2024-3218' scan.txt
             echo '::warning::Review GO-2024-3218 per SECURITY.md'
           }
