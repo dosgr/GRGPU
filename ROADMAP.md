@@ -1,5 +1,7 @@
 # GRGPU ∞ · ROADMAP
 
+Alpha 2 field gate before v0.2. Verify two Windows hosts on LAN, then separate ISPs with a third approved private Station. Test a separate Rendezvous, direct preference, primary loss with backup and peer removal. Run CPU in both directions and multiple providers. Record only redacted paths, times and result hashes. [GPU plan](DISTRIBUTED.md).
+
 Provisional priorities. First reproduce two physical hosts, then benchmark distinct GPU families against CPU reference tiles. Require cancellation, thermal safeguards, backend identity and sustained testing before expanding to NAT trials, mobile bridges, sandboxed rendering, video, ML or science. No dates.
 
 | Version | Codename | Objective |

@@ -1,14 +1,18 @@
-[English](README.md) · [Ελληνικά](README.el.md) · [Pages](https://dosgr.github.io/GRGPU/) · [Downloads](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.1)
+[English](README.md) · [Ελληνικά](README.el.md) · [Pages](https://dosgr.github.io/GRGPU/) · [Downloads](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.2)
 
-# GRGPU ∞ v0.1.0-alpha.1 — Genesis P2P
+# GRGPU ∞ v0.1.0-alpha.2 — Connectivity, Community Infrastructure & Usability Update
 
 **Experimental Developer Preview · Pre-release**
 
 Render an image with a friend. One agent can request and supply work at the same time. Private groups, local decisions, zero direct-sharing fees. No account or central scheduler.
 
-v0.1.0-alpha.1 · Private P2P, bounded CPU rendering, experimental WebGPU, pairing tickets, permissions, Test Center and manual exports. Use fresh data folders for this preview.
+Private Station with Relay, Rendezvous and Bundle roles, invitation diagnostics, direct-first routing, fallback between trusted cards, CPU swarm recovery and live participation. Start in a fresh folder.
 
-Only Mandelbrot integer rendering. Full CPU recomputation costs time. No CUDA, ROCm, AI, NPU, arbitrary tasks, autonomous web peer, per-peer power quotas or public network. Sensor coverage varies. GPU duty approximates time, never a hard utilization cap. Wh estimates cover provider work only. No driver installation. No physical GPU, second computer, real LAN, WAN, NAT or sustained thermal testing here. TCP pairing needs direct reachability. DHT advisory in SECURITY.md. UI uses an installed browser.
+[Quick Start](QUICK_START.md) · [Server](SERVER.md) · [Portable](PORTABLE.md) · [Windows Server](WINDOWS_SERVER.md) · [Docker](DOCKER.md) · [Relay](RELAY.md) · [Rendezvous](RENDEZVOUS.md) · [Infrastructure](INFRASTRUCTURE.md) · [Networking](NETWORKING.md) · [Nat Traversal](NAT_TRAVERSAL.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Architecture](ARCHITECTURE.md) · [Protocol](PROTOCOL.md) · [Distributed](DISTRIBUTED.md) · [Benchmarks](BENCHMARKS.md) · [Known Limitations](KNOWN_LIMITATIONS.md) · [Infrastructure Contributors](INFRASTRUCTURE_CONTRIBUTORS.md)
+
+![Station](docs/station.png)
+
+Only Mandelbrot integer rendering. Full CPU recomputation costs time. No CUDA, ROCm, AI, NPU, arbitrary tasks, autonomous web peer, per-peer power quotas or public network. Sensor coverage varies. GPU duty approximates time, never a hard utilization cap. Wh estimates cover provider work only. No driver installation. No physical GPU, second computer, real LAN, WAN, NAT or sustained thermal testing here. Use direct TCP or shared Station relay. DHT advisory in SECURITY.md. UI uses an installed browser.
 
 Linux x64 CPU verified. Windows x64/ARM64, macOS Intel/Apple Silicon and Linux ARM64 compile only. WebGPU experimental, WebGL2 local test only. Driver version requires manual review. See docs/hardware.json. Community records require human review of version, backend, hardware, units and consent, then a pull request. Self-reports remain distinct from reproduced results.
 

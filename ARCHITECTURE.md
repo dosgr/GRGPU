@@ -1,5 +1,18 @@
 # GRGPU ∞ · ARCHITECTURE
 
+[Job engine](DISTRIBUTED.md) · [Station](SERVER.md). Discovery stores encrypted short-lived records. Each requester schedules independently. A relay carries an opaque stream between consenting endpoints. [RustDesk server](https://github.com/rustdesk/rustdesk-server) and [UltraVNC](https://github.com/ultravnc/UltraVNC) informed role separation only. No fork or source import. [libp2p](https://docs.libp2p.io/concepts/hole-punching/) remains the inner transport.
+```mermaid
+flowchart TD
+ A[Requester] -->|Direct| B[Provider]
+ A -->|Card| R[Rendezvous]
+ B -->|Card| R
+ A -->|TLS| S[Relay]
+ B -->|TLS| S
+ A --> C[Provider 2]
+ A --> D[Local CPU]
+```
+
+
 Each agent owns both roles. Go embeds the local UI. mesh.go handles discovery, access.go pairs devices, api.go enforces local sessions, hardware.go monitors limits, work.go schedules, renders and verifies. Optional relays carry ciphertext. The website can disappear without stopping existing peers.
 
 ```mermaid

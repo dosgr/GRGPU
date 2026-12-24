@@ -1,19 +1,21 @@
 # GRGPU ∞ · PROTOCOL
 
+Station v1 is a separate private gateway. Signed grgpu://station/ cards carry Address, Pin, Token, Role, Expires, Signature. Authenticate the card out of band. Pin TLS 1.3 to its Ed25519 key. Send one JSON object up to 8192 bytes containing Token, Op, Room, Slot, Value. ping checks service, list exchanges encrypted rendezvous records, wait and dial pair matching slots. Reply OK and optional Values precede raw stream forwarding. Use [wire implementation](infra/infra.go) and [inner bridge](bridge.go) for exact encoding. Station never grants compute permission. See [dispatch](DISTRIBUTED.md).
+
 ## Pairing and authorization
 
-grgpu://invite/ followed by unpadded base64url JSON {Secret, Addresses, Expires}. Secret is a temporary 32-byte PSK in hex. Expires is Unix seconds. The recipient uses its persistent Ed25519 identity on the temporary libp2p host. On /grgpu/pair/1 the issuer checks the optional target ID and deadline, atomically consumes the active ticket, then streams one JSON {Group, Addresses} with the durable group secret through the secured channel. Join restarts with supply disabled. Only one outstanding ticket per issuer. Do not log either payload.
+grgpu://invite/ followed by unpadded base64url JSON {Check, Created, Target, Secret, Addresses, Expires}. Secret is a temporary 32-byte PSK in hex. Expires is Unix seconds. The recipient uses its persistent Ed25519 identity on the temporary libp2p host. On /grgpu/pair/1 the issuer checks the optional target ID and deadline, atomically consumes the active ticket, then streams one JSON {Group, Addresses} with the durable group secret through the secured channel. Join restarts with supply disabled. Only one outstanding ticket per issuer. Do not log either payload.
 
 permission.json example for local grant input
 
     {"ID":"FULL_PEER_ID","Engine":"cpu","Seconds":900}
 
-Options cpu, webgpu, both. Zero seconds means permanent. Local revoke and block take ID. Provider checks grant, mode and budget on every tile. Use separate data directories from earlier builds. The caps field Authorized is required for scheduling in alpha.1.
+Options cpu, webgpu, both. Zero seconds means permanent. Local revoke and block take ID. Provider checks grant, mode and budget on every tile. Use separate data directories from earlier builds. The caps field Authorized is required for scheduling.
 
 ## Network contract
 
 
-Private libp2p swarm PSK of 32 random bytes, encoded as 64 lowercase hex characters at rest and within the encrypted pairing reply. The group label is the first 12 hex characters of SHA-256 of those 32 bytes. Each peer generates its own Ed25519 key. IPv4 TCP, libp2p default secure transports (TLS 1.3 or Noise) and Yamux, optionally Circuit Relay v2. The negotiated protocol identifier /tls/1.0.0 refers to libp2p's protocol, not TLS 1.0. No fixed Internet hostname. Use an out-of-band invitation, saved addresses or mDNS service _grgpu._udp. A relay must belong to the same group.
+Private libp2p swarm PSK of 32 random bytes, encoded as 64 lowercase hex characters at rest and within the encrypted pairing reply. The group label is the first 12 hex characters of SHA-256 of those 32 bytes. Each peer generates its own Ed25519 key. IPv4 TCP, libp2p default secure transports (TLS 1.3 or Noise) and Yamux, optionally Circuit Relay v2. The negotiated protocol identifier /tls/1.0.0 refers to libp2p's protocol, not TLS 1.0. No fixed Internet hostname. Use an out-of-band invitation, saved addresses or mDNS service _grgpu._udp. A native Circuit v2 relay must belong to the same group.
 
 Run Kademlia in server mode with ProtocolPrefix /grgpu, empty built-in bootstrap list, value records disabled. The libp2p routing discovery namespace grgpu/GROUPLABEL/render-v1 names discoverable agents including those not currently sharing. Resolve capabilities before using any purported provider. PEX returns up to 24 hints. Initiated connections from the application are throttled to six concurrent attempts and approximately 48 peers. This is not a global network resource guarantee. The DHT library maintains its own routing connections. DHT hits and PEX reports count records seen, including repeats.
 
@@ -32,7 +34,7 @@ For column i and absolute row j compute cx = floor(i × 12288 / Size) − 8192, 
 
 ## Coordination and failure
 
-Every requester keeps its own queue. One manifest per requester, four in-flight shard workers, at most one per chosen remote peer. A provider permits a single active tile. No nested remote scheduling. There is no global scheduler, serialized auction, persistent distributed lease or global exactly-once execution. An attempt expires locally, up to 15 seconds of reserved provider time and a 22-second transport deadline. A shard retries on another eligible peer where possible, within a 35-second scheduling window and 100 attempts. A job has a 10-minute context deadline. A pause suspends new assignments without retracting in-flight requests. Already submitted GPU instructions cannot be preempted by this client. An interrupted request may finish on the remote side before expiration. Disconnected requesters do not migrate jobs. An application restart requires a new submission.
+Every requester keeps its own queue. One manifest per requester, eight in-flight shard workers, at most one per chosen remote peer. A provider permits a single active tile. No nested remote scheduling. There is no global scheduler, serialized auction, persistent distributed lease or global exactly-once execution. An attempt expires locally, up to 15 seconds of reserved provider time and a 22-second transport deadline. A shard retries on another eligible peer where possible, within a 35-second scheduling window and 100 attempts. A job has a 10-minute context deadline. A pause suspends new assignments without retracting in-flight requests. Already submitted GPU instructions cannot be preempted by this client. An interrupted request may finish on the remote side before expiration. Disconnected requesters do not migrate jobs. After restart explicitly resume a saved checkpoint or submit again.
 
 The requester accepts only the expected job, attempt, row, parameters, length and every recomputed byte. Duplicate delivery cannot advance the local job twice via the same stream. A CPU check proves the mathematical output, not ownership of a GPU, energy expenditure, elapsed time or exclusivity. The only external commands used by the agent are local hardware queries, browser launch and local demo child processes. They are never provided by peers. The provider runs a bounded built-in function in the agent process, not a VM or OS sandbox. The only GPU kernel is static bundled WGSL. No external GPU driver or binary is downloaded.
 

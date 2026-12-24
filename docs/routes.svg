@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="270" viewBox="0 0 780 270">
+<title>Private routes / Ιδιωτικές διαδρομές</title>
+<rect width="780" height="270" rx="18" fill="#0a1e35"/>
+<path d="M100 135 H680 M100 135 L390 48 L680 135 M100 135 L390 222 L680 135" stroke="#38d7c3" fill="none" stroke-width="3"/>
+<g fill="#183c57" stroke="#457390"><rect x="22" y="106" width="156" height="58" rx="10"/><rect x="602" y="106" width="156" height="58" rx="10"/><rect x="258" y="18" width="264" height="60" rx="10"/><rect x="258" y="192" width="264" height="60" rx="10"/><rect x="278" y="115" width="224" height="40" rx="9"/></g>
+<g fill="#fff" font-family="sans-serif" font-size="17" text-anchor="middle">
+<text x="100" y="141">A · Requester</text><text x="680" y="141">B · Provider</text>
+<text x="390" y="43">Rendezvous</text><text x="390" y="64">Discovery / Ανακάλυψη</text>
+<text x="390" y="141">Direct / Άμεση</text><text x="390" y="218">Relay · TLS</text><text x="390" y="239">Fallback / Εφεδρεία</text></g></svg>

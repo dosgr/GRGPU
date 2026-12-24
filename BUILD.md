@@ -1,5 +1,14 @@
 # GRGPU ∞ · BUILD
 
+After sh build.sh run these on Linux x64.
+```sh
+sh stations.sh
+python3 tests/station.py dist/linux-amd64/grgpu dist/stations/GRGPU-Station-linux-amd64
+python3 tests/swarm.py dist/linux-amd64/grgpu
+sha256sum -c BINARY-SHA256.txt
+```
+
+
 Go 1.27.5, POSIX shell and Python 3.10+. Source includes vendor. Run in project root. Compare binary hashes with BENCHMARKS.md. Packaging does not promise identical archive timestamps. Optional GUI tests require Playwright and isolated Chrome, idle.py requires psutil.
 
 ```sh

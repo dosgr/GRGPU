@@ -1,36 +1,16 @@
-# GRGPU ∞ v0.1.0-alpha.1 — Genesis P2P
+# GRGPU ∞ v0.1.0-alpha.2 — Connectivity, Community Infrastructure & Usability Update
 
-**Experimental Developer Preview · Pre-release**
+Private Station with Relay, Rendezvous and Bundle roles, invitation diagnostics, direct-first routing, fallback between trusted cards, CPU swarm recovery and live participation. Start in a fresh folder.
 
-Render an image with a friend. One agent can request and supply work at the same time. Private groups, local decisions, zero direct-sharing fees. No account or central scheduler.
+Trusted private testing only. Unsigned. No public infrastructure. GO-2024-3218 remains open. Linux x64 tested with separate processes. Other binaries compile only. Physical GPUs, Windows behavior and Internet NAT remain unverified.
 
-v0.1.0-alpha.1 · Private P2P, bounded CPU rendering, experimental WebGPU, pairing tickets, permissions, Test Center and manual exports. Use fresh data folders for this preview.
+[Quick Start](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/QUICK_START.md) · [Server](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/SERVER.md) · [Portable](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/PORTABLE.md) · [Windows Server](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/WINDOWS_SERVER.md) · [Docker](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/DOCKER.md) · [Relay](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/RELAY.md) · [Rendezvous](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/RENDEZVOUS.md) · [Infrastructure](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/INFRASTRUCTURE.md) · [Networking](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/NETWORKING.md) · [Nat Traversal](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/NAT_TRAVERSAL.md) · [Troubleshooting](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/TROUBLESHOOTING.md) · [Security](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/SECURITY.md) · [Privacy](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/PRIVACY.md) · [Architecture](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/ARCHITECTURE.md) · [Protocol](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/PROTOCOL.md) · [Distributed](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/DISTRIBUTED.md) · [Benchmarks](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/BENCHMARKS.md) · [Known Limitations](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/KNOWN_LIMITATIONS.md) · [Infrastructure Contributors](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/INFRASTRUCTURE_CONTRIBUTORS.md)
 
-Only Mandelbrot integer rendering. Full CPU recomputation costs time. No CUDA, ROCm, AI, NPU, arbitrary tasks, autonomous web peer, per-peer power quotas or public network. Sensor coverage varies. GPU duty approximates time, never a hard utilization cap. Wh estimates cover provider work only. No driver installation. No physical GPU, second computer, real LAN, WAN, NAT or sustained thermal testing here. TCP pairing needs direct reachability. DHT advisory in SECURITY.md. UI uses an installed browser.
+Ιδιωτικό Station με Relay, Rendezvous και Bundle, διάγνωση προσκλήσεων, προτεραιότητα στην άμεση σύνδεση, εναλλαγή έμπιστων καρτών, ανάκτηση κατανεμημένων εργασιών CPU και ζωντανή συμμετοχή. Ξεκίνησε σε νέο φάκελο.
 
-Linux x64 CPU verified. Windows x64/ARM64, macOS Intel/Apple Silicon and Linux ARM64 compile only. WebGPU experimental, WebGL2 local test only. Driver version requires manual review. See docs/hardware.json. Community records require human review of version, backend, hardware, units and consent, then a pull request. Self-reports remain distinct from reproduced results.
+Μόνο ιδιωτικές δοκιμές με έμπιστους κόμβους. Ανυπόγραφα αρχεία. Δεν υπάρχει δημόσια υποδομή. Εκκρεμεί το GO-2024-3218. Δοκιμή σε Linux x64 με χωριστές διεργασίες. Άλλα εκτελέσιμα μόνο μεταγλώττιση. Εκκρεμούν φυσικές GPU, λειτουργία Windows και NAT στο Internet.
 
-Unsigned downloads. Start with DEMO-CPU.bat or ./demo.sh.
-
-[Install](https://github.com/dosgr/GRGPU/blob/main/INSTALL.md) · [Security](https://github.com/dosgr/GRGPU/blob/main/SECURITY.md) · [Tests](https://github.com/dosgr/GRGPU/blob/main/BENCHMARKS.md)
-
----
-
-# GRGPU ∞ v0.1.0-alpha.1 — Genesis P2P
-
-**Experimental Developer Preview · Pre-release**
-
-Υπολόγισε μία εικόνα μαζί με έναν φίλο. Ο ίδιος κόμβος ζητά και παρέχει πόρους ταυτόχρονα. Ιδιωτικές ομάδες, τοπικές αποφάσεις, χωρίς προμήθεια, λογαριασμό ή κεντρικό διαχειριστή.
-
-v0.1.0-alpha.1 · Ιδιωτικό P2P, περιορισμένη απόδοση CPU, πειραματικό WebGPU, προσκλήσεις, άδειες, Test Center και χειροκίνητες εξαγωγές. Χρησιμοποίησε νέους φακέλους δεδομένων.
-
-Μόνο ακέραιος υπολογισμός Mandelbrot. Η πλήρης επαλήθευση με CPU κοστίζει χρόνο. Εκκρεμούν CUDA, ROCm, AI, NPU, αυτόνομος κόμβος browser και ενεργειακά όρια ανά χρήστη. Δεν υπάρχει δημόσιο δίκτυο ή αυθαίρετη εκτέλεση. Οι αισθητήρες διαφέρουν. Η ρύθμιση GPU αφορά χρόνο, χωρίς εγγυημένο ποσοστό. Τα Wh εκτιμούν μόνο εργασία παρόχου. Δεν εγκαθίστανται οδηγοί. Δεν ελέγχθηκαν φυσική GPU, δεύτερος υπολογιστής, LAN, WAN, NAT ή παρατεταμένη θερμική λειτουργία. Η πρόσκληση χρειάζεται άμεση πρόσβαση TCP. Δες SECURITY.el.md για DHT. Η διεπαφή χρησιμοποιεί εγκατεστημένο browser.
-
-Linux x64 CPU επαληθευμένο. Windows x64/ARM64, macOS Intel/Apple Silicon και Linux ARM64 μόνο μεταγλώττιση. Πειραματικό WebGPU, WebGL2 μόνο τοπική δοκιμή. Χειροκίνητος έλεγχος έκδοσης οδηγού. Δες docs/hardware.json. Κάθε αναφορά χρειάζεται έλεγχο έκδοσης, μηχανής, υλικού, μονάδων και συναίνεσης πριν από pull request. Οι αυτοαναφορές διακρίνονται από τις επαληθευμένες.
-
-Χωρίς εμπορική υπογραφή. Ξεκίνησε με DEMO-CPU.bat ή ./demo.sh.
-
-[Install](https://github.com/dosgr/GRGPU/blob/main/INSTALL.el.md) · [Security](https://github.com/dosgr/GRGPU/blob/main/SECURITY.el.md) · [Tests](https://github.com/dosgr/GRGPU/blob/main/BENCHMARKS.el.md)
+[Γρήγορη εκκίνηση](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/QUICK_START.el.md) · [Διακομιστής](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/SERVER.el.md) · [Συμβατότητα](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/PORTABLE.el.md) · [Windows Server](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/WINDOWS_SERVER.el.md) · [Docker](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/DOCKER.el.md) · [Αναμετάδοση](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/RELAY.el.md) · [Ανακάλυψη](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/RENDEZVOUS.el.md) · [Κέντρο υποδομών](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/INFRASTRUCTURE.el.md) · [Σύνδεση](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/NETWORKING.el.md) · [Διέλευση NAT](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/NAT_TRAVERSAL.el.md) · [Επίλυση προβλημάτων](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/TROUBLESHOOTING.el.md) · [Ασφάλεια](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/SECURITY.el.md) · [Ιδιωτικότητα](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/PRIVACY.el.md) · [Αρχιτεκτονική](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/ARCHITECTURE.el.md) · [Πρωτόκολλο](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/PROTOCOL.el.md) · [Κατανομή](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/DISTRIBUTED.el.md) · [Μετρήσεις](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/BENCHMARKS.el.md) · [Περιορισμοί](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/KNOWN_LIMITATIONS.el.md) · [Συντελεστές υποδομών](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.2/INFRASTRUCTURE_CONTRIBUTORS.el.md)
 
 **GRGPU ∞ — Global Resources GPU**
 
@@ -52,14 +32,20 @@ Created in Greece. Open to the world.
 
 [🔗 GitHub GRGPU](https://github.com/dosgr/GRGPU)
 
-🇬🇷 Born in Greece. Powered by the World. 🌍
+🇬🇷 **Born in Greece. Powered by the World.** 🌍
 
-Computing Power Without Borders.
+**Computing Power Without Borders.**
 
-Your GPU. Your Power. Your Freedom.
+**Your GPU. Your Power. Your Freedom.**
 
-Share with a friend. Share with a community. Share with the world.
+**Your hardware. Your rules. Your network.**
 
-99% Yours. 1% Ours. 100% Open Source.
+**Share with a friend. Share with a community. Share with the world.**
 
-[Exchange](https://github.com/dosgr/GRGPU/blob/main/EXCHANGE.md)
+**Install. Connect. Share. Compute. Earn.**
+
+**The People's Supercomputer.**
+
+**99% Yours. 1% Ours. 100% Open Source.**
+
+∞

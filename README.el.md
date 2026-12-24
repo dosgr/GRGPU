@@ -1,14 +1,18 @@
-[English](README.md) · [Ελληνικά](README.el.md) · [Pages](https://dosgr.github.io/GRGPU/) · [Downloads](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.1)
+[English](README.md) · [Ελληνικά](README.el.md) · [Pages](https://dosgr.github.io/GRGPU/) · [Downloads](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.2)
 
-# GRGPU ∞ v0.1.0-alpha.1 — Genesis P2P
+# GRGPU ∞ v0.1.0-alpha.2 — Connectivity, Community Infrastructure & Usability Update
 
 **Experimental Developer Preview · Pre-release**
 
 Υπολόγισε μία εικόνα μαζί με έναν φίλο. Ο ίδιος κόμβος ζητά και παρέχει πόρους ταυτόχρονα. Ιδιωτικές ομάδες, τοπικές αποφάσεις, χωρίς προμήθεια, λογαριασμό ή κεντρικό διαχειριστή.
 
-v0.1.0-alpha.1 · Ιδιωτικό P2P, περιορισμένη απόδοση CPU, πειραματικό WebGPU, προσκλήσεις, άδειες, Test Center και χειροκίνητες εξαγωγές. Χρησιμοποίησε νέους φακέλους δεδομένων.
+Ιδιωτικό Station με Relay, Rendezvous και Bundle, διάγνωση προσκλήσεων, προτεραιότητα στην άμεση σύνδεση, εναλλαγή έμπιστων καρτών, ανάκτηση κατανεμημένων εργασιών CPU και ζωντανή συμμετοχή. Ξεκίνησε σε νέο φάκελο.
 
-Μόνο ακέραιος υπολογισμός Mandelbrot. Η πλήρης επαλήθευση με CPU κοστίζει χρόνο. Εκκρεμούν CUDA, ROCm, AI, NPU, αυτόνομος κόμβος browser και ενεργειακά όρια ανά χρήστη. Δεν υπάρχει δημόσιο δίκτυο ή αυθαίρετη εκτέλεση. Οι αισθητήρες διαφέρουν. Η ρύθμιση GPU αφορά χρόνο, χωρίς εγγυημένο ποσοστό. Τα Wh εκτιμούν μόνο εργασία παρόχου. Δεν εγκαθίστανται οδηγοί. Δεν ελέγχθηκαν φυσική GPU, δεύτερος υπολογιστής, LAN, WAN, NAT ή παρατεταμένη θερμική λειτουργία. Η πρόσκληση χρειάζεται άμεση πρόσβαση TCP. Δες SECURITY.el.md για DHT. Η διεπαφή χρησιμοποιεί εγκατεστημένο browser.
+[Γρήγορη εκκίνηση](QUICK_START.el.md) · [Διακομιστής](SERVER.el.md) · [Συμβατότητα](PORTABLE.el.md) · [Windows Server](WINDOWS_SERVER.el.md) · [Docker](DOCKER.el.md) · [Αναμετάδοση](RELAY.el.md) · [Ανακάλυψη](RENDEZVOUS.el.md) · [Κέντρο υποδομών](INFRASTRUCTURE.el.md) · [Σύνδεση](NETWORKING.el.md) · [Διέλευση NAT](NAT_TRAVERSAL.el.md) · [Επίλυση προβλημάτων](TROUBLESHOOTING.el.md) · [Ασφάλεια](SECURITY.el.md) · [Ιδιωτικότητα](PRIVACY.el.md) · [Αρχιτεκτονική](ARCHITECTURE.el.md) · [Πρωτόκολλο](PROTOCOL.el.md) · [Κατανομή](DISTRIBUTED.el.md) · [Μετρήσεις](BENCHMARKS.el.md) · [Περιορισμοί](KNOWN_LIMITATIONS.el.md) · [Συντελεστές υποδομών](INFRASTRUCTURE_CONTRIBUTORS.el.md)
+
+![Station](docs/station.png)
+
+Μόνο ακέραιος υπολογισμός Mandelbrot. Η πλήρης επαλήθευση με CPU κοστίζει χρόνο. Εκκρεμούν CUDA, ROCm, AI, NPU, αυτόνομος κόμβος browser και ενεργειακά όρια ανά χρήστη. Δεν υπάρχει δημόσιο δίκτυο ή αυθαίρετη εκτέλεση. Οι αισθητήρες διαφέρουν. Η ρύθμιση GPU αφορά χρόνο, χωρίς εγγυημένο ποσοστό. Τα Wh εκτιμούν μόνο εργασία παρόχου. Δεν εγκαθίστανται οδηγοί. Δεν ελέγχθηκαν φυσική GPU, δεύτερος υπολογιστής, LAN, WAN, NAT ή παρατεταμένη θερμική λειτουργία. Άμεση σύνδεση ή κοινό Station με Relay. Δες SECURITY.el.md για DHT. Η διεπαφή χρησιμοποιεί εγκατεστημένο browser.
 
 Linux x64 CPU επαληθευμένο. Windows x64/ARM64, macOS Intel/Apple Silicon και Linux ARM64 μόνο μεταγλώττιση. Πειραματικό WebGPU, WebGL2 μόνο τοπική δοκιμή. Χειροκίνητος έλεγχος έκδοσης οδηγού. Δες docs/hardware.json. Κάθε αναφορά χρειάζεται έλεγχο έκδοσης, μηχανής, υλικού, μονάδων και συναίνεσης πριν από pull request. Οι αυτοαναφορές διακρίνονται από τις επαληθευμένες.
 

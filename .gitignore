@@ -13,3 +13,7 @@ __pycache__/
 /station.card
 /stations
 *.partial
+
+/station.card
+/station.key
+*.partial
