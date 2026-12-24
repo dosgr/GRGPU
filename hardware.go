@@ -20,6 +20,8 @@ import (
 
 type Hardware struct {
 	CPU, GPU, OS string
+	Displays     []string
+	Free         uint64
 	Threads      int
 	RAM, VRAM    uint64
 	Temp, Power  float64
@@ -80,13 +82,18 @@ func detect() Hardware {
 	}
 	if m, _ := mem.VirtualMemory(); m != nil {
 		h.RAM = m.Total >> 20
+		h.Free = m.Available >> 20
 	}
 	switch runtime.GOOS {
 	case "windows":
-		s := cmd("powershell.exe", "-NoProfile", "-NonInteractive", "-Command", "Get-CimInstance Win32_VideoController | ForEach-Object { Write-Output ($_.Name + '|' + $_.AdapterRAM) }")
+		s := cmd("powershell.exe", "-NoProfile", "-NonInteractive", "-Command", "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); Get-CimInstance Win32_VideoController | ForEach-Object { Write-Output ($_.Name + '|' + $_.AdapterRAM) }")
 		for _, line := range strings.Split(s, "\n") {
 			a := strings.Split(line, "|")
 			if len(a) == 2 {
+				if virtual(a[0]) {
+					h.Displays = append(h.Displays, a[0])
+					continue
+				}
 				h.GPU += a[0] + " "
 				h.VRAM += uint64(number(a[1])) >> 20
 			}
@@ -215,4 +222,13 @@ func (n *Node) monitor() {
 		}
 		n.Unlock()
 	}
+}
+
+func virtual(name string) bool {
+	for _, s := range []string{"virtual", "remote display", "rdp", "basic render", "software", "swiftshader", "indirect display"} {
+		if strings.Contains(strings.ToLower(name), s) {
+			return true
+		}
+	}
+	return false
 }

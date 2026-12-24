@@ -13,16 +13,23 @@ try:
         wait(lambda:(base/name/'session').exists())
     assert status('a')['Group']!=status('b')['Group']
     before=(base/'b'/'session').read_bytes()
-    def reject(ticket):
+    def reject(ticket,code=None):
         r=sp.run(args('b')+['join','-'],input=ticket,capture_output=True)
         assert r.returncode!=0
+        if code:assert code.encode() in r.stderr
     def issue(**kw):return cmd('a','invite','-',data=json.dumps(kw).encode())
-    reject(issue(ID=status('a')['Self']['ID']))
-    t=issue(Seconds=1);time.sleep(1.2);reject(t)
-    t=issue(Seconds=60);cmd('a','retract');reject(t)
+    reject(b'{"Link":"broken"}','FORMAT')
+    reject(issue(ID=status('a')['Self']['ID']),'ID')
+    t=issue(Seconds=1);time.sleep(1.2);reject(t,"EXPIRED")
+    t=issue(Seconds=60);cmd('a','retract');reject(t,'ROUTE')
+    t=issue(Seconds=60);issue(Seconds=90);reject(t,'ROUTE')
     good=issue(ID=status('b')['Self']['ID'])
     assert b'Group' not in good
-    cmd('b','join','-',data=good)
+    import base64
+    link=json.loads(good)['Link'];data=json.loads(base64.urlsafe_b64decode(link.split('/')[-1]+'==='))
+    data['Expires']+=2
+    reject(json.dumps(dict(Link='grgpu://invite/'+base64.urlsafe_b64encode(json.dumps(data).encode()).decode().rstrip('='))).encode(),'COPY')
+    cmd('b','join','-',data=json.dumps(dict(Link=link[:28]+'\n '+link[28:])).encode())
     wait(lambda:(base/'b'/'session').exists() and (base/'b'/'session').read_bytes()!=before)
     wait(lambda:status('b')['Peers'])
     assert status('a')['Group']==status('b')['Group']

@@ -7,6 +7,7 @@ import (
 	"embed"
 	"encoding/json"
 	"github.com/libp2p/go-libp2p/core/peer"
+	"grgpu/infra"
 	"io/fs"
 	"net/http"
 	"os"
@@ -86,6 +87,39 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	var e error
 	var out any = "ok"
 	switch op {
+	case "stations":
+		var v struct{ Cards string }
+		if e = dec.Decode(&v); e == nil {
+			e = n.configure(v.Cards, true)
+		}
+	case "network":
+		out = n.networkInfo()
+	case "host-start":
+		var cfg infra.Config
+		if e = dec.Decode(&cfg); e == nil {
+			n.guard.Lock()
+			if *cpuOnly {
+				cfg.Listen = "127.0.0.1:0"
+			} else {
+				cfg.Listen = ":0"
+			}
+			if n.local == nil {
+				n.local, e = infra.Start(cfg, file("station.key"))
+			} else {
+				e = infra.Err
+			}
+			if e == nil {
+				out = n.local.Card()
+			}
+			n.guard.Unlock()
+		}
+	case "host-stop":
+		n.guard.Lock()
+		if n.local != nil {
+			n.local.Close()
+			n.local = nil
+		}
+		n.guard.Unlock()
 	case "status":
 		out = n.status()
 	case "memory":
@@ -177,6 +211,22 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		n.Unlock()
+	case "recover":
+		var q struct{ ID string }
+		var prior Job
+		if e = dec.Decode(&q); e == nil {
+			if !validID(q.ID) || json.Unmarshal([]byte(read(q.ID+".json")), &prior) != nil || prior.ID != q.ID {
+				e = denied
+			} else {
+				prior.Resume = q.ID
+				out, e = n.schedule(prior.Manifest, prior.Plan)
+			}
+		}
+	case "dispatch":
+		var task Dispatch
+		if e = dec.Decode(&task); e == nil {
+			out, e = n.schedule(task.Manifest, task.Plan)
+		}
 	case "submit":
 		var m Manifest
 		if e = dec.Decode(&m); e == nil {

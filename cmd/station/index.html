@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRGPU ∞ Station</title>
+<style>body{margin:5vh auto;max-width:760px;background:#071729;color:#e3edf8;font:16px/1.5 system-ui;padding:20px}main{background:#122940;padding:5%;border-radius:24px}b,h2{color:#60e5d4}label{display:flex;justify-content:space-between;margin:9px 0;gap:14px}input,select,button,textarea{font:inherit;border:0;border-radius:8px;padding:8px;background:#243d59;color:white;max-width:45%;box-sizing:border-box}button{background:#58e5ce;color:#0b1730;cursor:pointer;margin:4px}textarea{width:100%;max-width:100%}#stop{background:#ffbcb5}small{color:#aac6e1}</style>
+<b>GRGPU ∞　 /　 STATION　 ·　 ALPHA 2</b><h1>Private infrastructure<br>Ιδιωτική υποδομή</h1>
+<main><form id="form"><label>Role · Ρόλος<select id="role"><option>bundle</option><option>relay</option><option>rendezvous</option></select></label>
+<label>TCP · 0 auto / αυτόματα<input type="number" min="0" max="65535" id="port" value="0"></label>
+<label>Reachable IP or DNS · IP ή DNS<input id="host" placeholder="Auto / Αυτόματα"></label>
+<label>Connections · Συνδέσεις<input type="number" id="limit" value="32" min="2" max="128"></label>
+<label>MiB per run · MiB ανά εκκίνηση<input type="number" id="quota" value="512"></label>
+<label>KiB/s per flow · Ανά ροή<input type="number" id="rate" value="2048"></label>
+<label>Minutes per pair · Λεπτά ανά ζεύγος<input type="number" id="minutes" value="60"></label>
+<p>Start listens on all interfaces. Only give the card to trusted users. No automatic port mapping. / Η έναρξη ανοίγει θύρα σε όλες τις διεπαφές. Μόνο έμπιστα μέλη. Καμία αλλαγή router.</p>
+<button id="start">Start · Έναρξη</button><button type="button" id="pause">Pause · Παύση</button><button type="button" id="stop">Stop · Διακοπή</button><button type="button" id="quit">Quit · Έξοδος</button></form>
+<h2 id="status" role="status">Off · Κλειστό</h2><p id="stats"></p>
+<textarea hidden id="card" readonly rows="4"></textarea><button hidden id="copy">Copy card · Αντιγραφή</button>
+<p>Listening does not confirm Internet reachability. If behind NAT, use an already reachable trusted machine. / Η ακρόαση δεν επιβεβαιώνει πρόσβαση Internet. Σε NAT προτίμησε ήδη προσβάσιμη έμπιστη συσκευή.</p></main>
+<small>One File. One Click. One More Node. · (ↄ) Λυκ · GPT · AGPL v3 · <a style="color:inherit" href="https://github.com/dosgr/GRGPU/blob/main/AUTHORS.md" rel="noreferrer">Authors / Δημιουργοί</a></small>
+<script>
+const $=i=>document.getElementById(i),k=location.hash.slice(1)||sessionStorage.k;sessionStorage.k=k;history.replaceState(null,'','/')
+async function call(op,body={}){
+try{let r=await fetch('/'+op,{method:'POST',headers:{'X-Station':k},body:JSON.stringify(body)})
+if(!r.ok){alert('Check settings and port / Έλεγξε όρια και θύρα');return}
+const {State:s,Card:c}=await r.json()
+$('pause').disabled=!s;$('pause').textContent=s?.Paused?'Resume · Συνέχεια':'Pause · Παύση';$('pause').onclick=()=>call(s?.Paused?'resume':'pause')
+$('status').textContent=s?.Paused?'Paused · Παύση':s?'Listening · Ακρόαση TCP '+s.Port:'Off · Κλειστό'
+$('stats').textContent=s?'Active / Ενεργές '+s.Active+' · Waiting / Αναμονή '+s.Waiting+' · Listings / Εγγραφές '+s.Listings+' · Matches / Ζεύξεις '+s.Matches+' · '+s.Bytes+' B · Rejected / Απορρίψεις '+s.Rejected:''
+$('start').disabled=!!s;$('card').hidden=$('copy').hidden=!s;$('card').value=c||''
+}catch{$('status').textContent='Offline · Εκτός σύνδεσης'}}
+$('form').onsubmit=e=>{e.preventDefault();call('start',{Role:$('role').value,Listen:':'+(+$('port').value),Advertise:$('host').value,Limit:+$('limit').value,Minutes:+$('minutes').value,KiBs:+$('rate').value,MiB:+$('quota').value})}
+$('stop').onclick=()=>call('stop');$('quit').onclick=()=>call('quit');$('copy').onclick=()=>navigator.clipboard.writeText($('card').value)
+call('state');setInterval(()=>call('state'),3000)
+</script>

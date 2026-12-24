@@ -34,7 +34,19 @@ type Event struct {
 	Y, Attempt                                  int
 	MS                                          int64
 }
+type Plan struct {
+	Mode    string
+	Targets []string
+	Resume  string
+}
+type Dispatch struct {
+	Manifest
+	Plan
+}
 type Job struct {
+	Plan
+	Recovered int
+
 	Manifest
 	ID                   string
 	Done, Total, Retries int
@@ -204,6 +216,22 @@ func (n *Node) provide(p string, w Shard) Message {
 	return Message{Kind: "result", Credit: credit, Work: &w, Pixels: b, MS: elapsed}
 }
 func (n *Node) submit(m Manifest) (string, error) {
+	return n.schedule(m, Plan{})
+}
+func (n *Node) schedule(m Manifest, plan Plan) (string, error) {
+	switch plan.Mode {
+	case "", "remote", "cpu", "hybrid", "local", "webgpu":
+	default:
+		return "", fmt.Errorf("mode")
+	}
+	if len(plan.Targets) > 48 || plan.Resume != "" && !validID(plan.Resume) {
+		return "", fmt.Errorf("plan")
+	}
+	for _, p := range plan.Targets {
+		if _, e := peer.Decode(p); e != nil {
+			return "", fmt.Errorf("ID")
+		}
+	}
 	if !m.valid() {
 		return "", fmt.Errorf("manifest")
 	}
@@ -215,7 +243,7 @@ func (n *Node) submit(m Manifest) (string, error) {
 	ctx, c := context.WithCancel(n.ctx)
 	n.outCancel = c
 	n.paused = false
-	j := &Job{Manifest: m, ID: random(16), Total: m.Size / 32, Began: time.Now().UnixMilli()}
+	j := &Job{Plan: plan, Manifest: m, ID: random(16), Total: m.Size / 32, Began: time.Now().UnixMilli()}
 	n.current = j
 	b, _ := json.MarshalIndent(j, "", "  ")
 	if e := write(j.ID+".json", b); e != nil {
@@ -240,6 +268,9 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 	defer cancel()
 	var probes sync.WaitGroup
 	for _, p := range n.h.Network().Peers() {
+		if j.Mode == "local" {
+			break
+		}
 		probes.Add(1)
 		go func() { defer probes.Done(); n.probe(p) }()
 	}
@@ -248,52 +279,135 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 	var wg sync.WaitGroup
 	// Reserve each remote worker once per simultaneous batch.
 	used := map[string]bool{}
-	sem := make(chan struct{}, 4)
+	sem := make(chan struct{}, 8)
+	scores := map[string]float64{}
+	free := make(chan struct{}, 8)
+	checkpoint := map[int][]byte{}
+	if j.Resume != "" {
+		var prior Job
+		if json.Unmarshal([]byte(read(j.Resume+".json")), &prior) == nil && prior.Manifest == j.Manifest {
+			json.Unmarshal([]byte(read(j.Resume+".partial")), &checkpoint)
+		}
+	}
+	if checkpoint == nil {
+		checkpoint = map[int][]byte{}
+	}
+
 	for y := 0; y < j.Size; y += 32 {
 		if ctx.Err() != nil {
 			break
+		}
+		n.Lock()
+		v, ok := checkpoint[y]
+		n.Unlock()
+		if ok && len(v) == 32*j.Size && bytes.Equal(v, render(ctx, Shard{Manifest: j.Manifest, Y: y}, 100)) {
+			copy(im.Pix[y*j.Size:], v)
+			n.Lock()
+			j.Done++
+			j.Recovered++
+			n.Unlock()
+			continue
 		}
 		sem <- struct{}{}
 		wg.Add(1)
 		go func(y int) {
 			defer wg.Done()
-			defer func() { <-sem }()
+			defer func() {
+				<-sem
+				select {
+				case free <- struct{}{}:
+				default:
+				}
+			}()
 			attempt := 0
 			until := time.Now().Add(35 * time.Second)
 			last := ""
 			for ctx.Err() == nil && attempt < 100 && time.Now().Before(until) {
-				ids := n.available()
+				ids := []string{}
+				if j.Mode != "local" {
+					for _, i := range n.peers() {
+						if !i.Authorized || i.Mode != "on" || ((j.Mode == "cpu" || j.Mode == "webgpu") && i.Engine != j.Mode) {
+							continue
+						}
+						permitted := len(j.Targets) == 0
+						for _, id := range j.Targets {
+							if i.ID == id {
+								permitted = true
+							}
+						}
+						if permitted {
+							ids = append(ids, i.ID)
+						}
+					}
+				}
+				if j.Mode == "local" || j.Mode == "hybrid" {
+					ids = append(ids, "local")
+				}
 				p := ""
 				n.Lock()
 				if n.paused {
 					until = time.Now().Add(35 * time.Second)
 				} else {
-					for count := 0; count < len(ids); count++ {
-						s := ids[(y/32+attempt+count)%len(ids)]
-						if !used[s] && (s != last || len(ids) == 1 || count == len(ids)-1) {
-							used[s] = true
-							p = s
-							break
+					best := 1e16
+					for _, candidate := range ids {
+						if used[candidate] {
+							continue
 						}
+						score := scores[candidate]
+						if candidate == last {
+							score += 1e9
+						}
+						if score < best {
+							best = score
+							p = candidate
+						}
+					}
+					if p != "" {
+						used[p] = true
 					}
 				}
 				n.Unlock()
 				if p == "" {
-					time.Sleep(70 * time.Millisecond)
+					select {
+					case <-free:
+					case <-time.After(80 * time.Millisecond):
+					case <-ctx.Done():
+					}
 					continue
 				}
 				attempt++
 				w := Shard{j.Manifest, j.ID, y, attempt}
 				id, _ := peer.Decode(p)
 				start := time.Now()
-				r, e := n.exchange(ctx, id, Message{Kind: "render", Work: &w})
+				var r Message
+				var e error
+				if p == "local" {
+					r = Message{Kind: "result", Work: &w, Pixels: render(ctx, w, 100)}
+				} else {
+					r, e = n.exchange(ctx, id, Message{Kind: "render", Work: &w})
+				}
 				ok := e == nil && r.Kind == "result" && r.Work != nil && *r.Work == w && len(r.Pixels) == 32*w.Size && bytes.Equal(render(ctx, w, 100), r.Pixels)
 				n.Lock()
 				delete(used, p)
 				ev := Event{Direction: "out", Job: j.ID, Peer: p, Y: y, Attempt: attempt, MS: time.Since(start).Milliseconds(), Engine: n.infos[p].Engine}
+				if p == "local" {
+					ev.Engine = "cpu"
+				}
+				ms := float64(ev.MS + 1)
+				if !ok {
+					ms += 1000
+				}
+				scores[p] = 0.7*scores[p] + 0.3*ms
 				if ok && ctx.Err() == nil {
 					copy(im.Pix[y*j.Size:], r.Pixels)
 					j.Done++
+					checkpoint[y] = r.Pixels
+					if j.Done%4 == 0 && j.Done < j.Total {
+						data, _ := json.Marshal(checkpoint)
+						if write(j.ID+".partial", data) != nil {
+							n.reason = "checkpoint disk"
+						}
+					}
 					ev.State = "verified"
 					ev.Digest = digest(r.Pixels)
 					if j.Credits && r.Credit {
@@ -328,6 +442,7 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 	} else if j.Done == j.Total {
 		var buf bytes.Buffer
 		if png.Encode(&buf, im) == nil && write(j.ID+".png", buf.Bytes()) == nil {
+			os.Remove(file(j.ID + ".partial"))
 			ev.State = "complete"
 			ev.Digest = digest(buf.Bytes())
 		}

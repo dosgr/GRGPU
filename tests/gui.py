@@ -22,10 +22,11 @@ try:
         p.click('[data-tab=all]');p.wait_for_selector('#rows td')
         p.screenshot(path='/tmp/ui.png')
         import json
-        p.add_style_tag(content='#network,#con,#rows td:first-child,#rows td:nth-child(3),#rows td:nth-child(4),#recent b{visibility:hidden}')
+        p.add_style_tag(content='#swarm,#network,#con,#rows td:first-child,#rows td:nth-child(3),#rows td:nth-child(4),#recent b{visibility:hidden}')
         p.screenshot(path='/tmp/greek.png',full_page=True)
         p.click('#lang');p.click('[data-tab=peers]')
         p.screenshot(path='/tmp/english.png',full_page=True)
+        p.click('#infra');p.wait_for_selector('#cards');p.screenshot(path='/tmp/infra.png');p.click('#inside summary');p.click('#offer');p.wait_for_selector('#privateCard');p.click('#endoffer');p.wait_for_selector('#offer:enabled');p.click('#close')
         p.click('#invite');p.click('#ok');p.wait_for_selector('#ticket')
         assert p.locator('#inside img').count()==1
         p.click('#close');p.click('#more');p.click('#retract');p.click('#more')

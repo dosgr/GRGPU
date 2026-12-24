@@ -18,12 +18,20 @@ Created in Greece. Open to the world.
 
 [🔗 GitHub GRGPU](https://github.com/dosgr/GRGPU)
 
-🇬🇷 Born in Greece. Powered by the World. 🌍
+🇬🇷 **Born in Greece. Powered by the World.** 🌍
 
-Computing Power Without Borders.
+**Computing Power Without Borders.**
 
-Your GPU. Your Power. Your Freedom.
+**Your GPU. Your Power. Your Freedom.**
 
-Share with a friend. Share with a community. Share with the world.
+**Your hardware. Your rules. Your network.**
 
-99% Yours. 1% Ours. 100% Open Source.
+**Share with a friend. Share with a community. Share with the world.**
+
+**Install. Connect. Share. Compute. Earn.**
+
+**The People's Supercomputer.**
+
+**99% Yours. 1% Ours. 100% Open Source.**
+
+∞

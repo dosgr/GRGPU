@@ -31,7 +31,7 @@ import (
 	"time"
 )
 
-const version = "0.1.0-alpha.1"
+const version = "0.1.0-alpha.2"
 
 var dir = flag.String("dir", "", "private data directory")
 var listen = flag.String("listen", "/ip4/0.0.0.0/tcp/0", "TCP multiaddress")
@@ -52,6 +52,7 @@ var about = flag.Bool("about", false, "credits")
 var ver = flag.Bool("version", false, "version")
 
 type Node struct {
+	Links
 	Gate
 	sync.Mutex
 	ctx                     context.Context
@@ -135,7 +136,7 @@ func main() {
 	}
 	must(os.MkdirAll(*dir, 0700))
 	if flag.Arg(0) == "help" {
-		fmt.Println("GRGPU Genesis P2P 0.1.0-alpha.1\n  grgpu -open  |  grgpu demo  |  grgpu -h\n  grgpu [flags] status | open | link | invite | join - | connect MULTIADDR\n  grgpu [flags] start - | pause | resume | stop | submit - | pause-job | resume-job | cancel | quit\n  - as input reads one JSON value from stdin. Never share link or invite publicly.")
+		fmt.Println("GRGPU Genesis P2P 0.1.0-alpha.2\n  grgpu -open  |  grgpu demo  |  grgpu -h\n  grgpu [flags] status | open | link | invite | join - | connect MULTIADDR\n  grgpu [flags] start - | pause | resume | stop | submit - | pause-job | resume-job | cancel | quit\n  - as input reads one JSON value from stdin. Never share link or invite publicly.")
 		return
 	}
 	if flag.Arg(0) == "demo" {
@@ -218,6 +219,9 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 	}
 	n.hw = detect()
 	opts := []lib.Option{lib.Identity(priv), lib.PrivateNetwork(key(group)), lib.ListenAddrStrings(*listen), lib.Transport(tcp.NewTCPTransport), lib.BandwidthReporter(n.bw), lib.EnableRelay(), lib.EnableHolePunching(), lib.UserAgent("GRGPU/" + version)}
+	if *stationOnly {
+		opts = append(opts, lib.ConnectionGater(relayGate{n}))
+	}
 	if *nat {
 		opts = append(opts, lib.NATPortMap())
 	}
@@ -263,6 +267,8 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 	must(write("session", b))
 	defer os.Remove(file("session"))
 	log.Printf("GRGPU %s ready", version)
+	defer n.shutdownLinks()
+	n.configure(read("stations"), false)
 	go n.discover()
 	go n.monitor()
 	if *ui {
@@ -307,7 +313,7 @@ func call(s Session, path string, body []byte) (string, error) {
 		return "", e
 	}
 	req.Header.Set("X-Genesis", s.Token)
-	client := http.Client{Timeout: 10 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	client := http.Client{Timeout: 40 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	resp, e := client.Do(req)
 	if e != nil {
 		return "", e

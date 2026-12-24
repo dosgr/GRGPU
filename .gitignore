@@ -8,3 +8,8 @@ __pycache__/
 /identity
 /group
 /ledger.json
+
+/station.key
+/station.card
+/stations
+*.partial

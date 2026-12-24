@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122036"><title>GRGPU ∞ · Genesis P2P</title><link rel="icon" href="/mark.svg"><link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/app.css">
 <body>
-<header><img width="38" src="mark.svg"><div><strong>GRGPU ∞</strong><small>GENESIS P2P　/　0.1.0-alpha.1</small></div><div class="grow"></div><span id="con"></span><button id="theme" aria-label="Theme">◑</button><button id="lang">EN</button><button id="quit" data-t="Έξοδος|Quit"></button></header>
+<header><img width="38" src="mark.svg"><div><strong>GRGPU ∞</strong><small>GENESIS P2P　/　0.1.0-alpha.2</small></div><div class="grow"></div><span id="con"></span><button id="theme" aria-label="Theme">◑</button><button id="lang">EN</button><button id="quit" data-t="Έξοδος|Quit"></button></header>
 <div id="alert" role="status" hidden></div>
-<main>
-<div class="between"><div><small id="network">PRIVATE SWARM</small><h1 data-t="Κέντρο δικτύου|Network overview"></h1></div><div class="buttons"><button id="invite" data-t="Πρόσκληση|Invite"></button><button id="join" data-t="Σύνδεση|Connect"></button><button id="create" class="primary" data-t="＋ Νέα εργασία|＋ New job"></button></div></div>
-<div class="buttons tools"><button id="my">My GRGPU ID</button><button id="acl" data-t="Άδειες κόμβων|Peer permissions"></button><button id="lab">Test Center</button><button id="rate" data-t="Αξιολόγηση|Feedback"></button><button id="more" data-t="Για προχωρημένους|Advanced"></button><button id="about" data-t="Σχετικά|About"></button><button id="panic" class="stop" data-t="ΔΙΑΚΟΠΗ ΠΑΡΟΧΗΣ|STOP ALL SHARING"></button></div><p id="active"></p><div hidden id="advanced"><button id="retract" data-t="Ακύρωση πρόσκλησης|Retract invitation"></button><button id="rotate" data-t="Νέα ιδιωτική ομάδα|New private group"></button></div>
+<main><section class="guide"><div><strong>One Job. Many Devices. One Result.</strong><p data-t="1 · Αντάλλαξε πρόσκληση　2 · Έγκρινε το πλήρες ID　3 · Ξεκίνησε την παροχή|1 · Exchange an invite　 2 · Approve the full ID　 3 · Start sharing"></p></div><button id="infra" data-t="Κέντρο υποδομών|Infrastructure Center"></button></section>
+<div class="between"><div><small id="network">PRIVATE SWARM</small><h1 data-t="Η ομάδα μου|My swarm"></h1></div><div class="buttons"><button id="invite" data-t="Πρόσκληση|Invite"></button><button id="join" data-t="Σύνδεση|Connect"></button><button id="create" class="primary" data-t="＋ Νέα εργασία|＋ New job"></button></div></div>
+<div class="buttons tools"><button id="why" data-t="Γιατί δεν συνδέομαι;|Why can’t I connect?"></button><button id="my">My GRGPU ID</button><button id="acl" data-t="Άδειες κόμβων|Peer permissions"></button><button id="lab">Test Center</button><button id="rate" data-t="Αξιολόγηση|Feedback"></button><button id="more" data-t="Για προχωρημένους|Advanced"></button><button id="about" data-t="Σχετικά|About"></button><button id="panic" class="stop" data-t="ΔΙΑΚΟΠΗ ΠΑΡΟΧΗΣ|STOP ALL SHARING"></button></div><p id="active"></p><div hidden id="advanced"><button id="recover" data-t="Ανάκτηση εργασίας|Recover job"></button><button id="retract" data-t="Ακύρωση πρόσκλησης|Retract invitation"></button><button id="rotate" data-t="Νέα ιδιωτική ομάδα|New private group"></button></div>
 <section id="metrics"></section>
 <div class="layout"><aside>
 <h2 data-t="Ο κόμβος μου|My node"></h2><div id="self"></div>
@@ -21,7 +21,7 @@
 <p id="use"></p><div class="buttons"><button id="start" class="primary" data-t="Έναρξη|Start"></button><button id="pause" data-t="Παύση|Pause"></button><button id="stop" class="stop" data-t="Διακοπή|Stop"></button></div>
 <button id="test" data-t="Δοκιμή WebGPU|Test WebGPU"></button><button id="gl" data-t="Δοκιμή WebGL2|Test WebGL2"></button><p id="gpuReport"></p>
 </aside>
-<article>
+<article><div id="swarm" aria-live="polite"></div>
 <nav><button data-tab="peers" data-t="Κόμβοι|Peers"></button><button data-tab="in" data-t="Εισερχόμενα|Incoming"></button><button data-tab="out" data-t="Εξερχόμενα|Outgoing"></button><button data-tab="all" data-t="Ιστορικό|History"></button></nav>
 <div id="job" hidden><div class="between"><b id="progress"></b><div class="buttons"><button id="hold"></button><button id="cancel" class="stop" data-t="Ακύρωση|Cancel"></button></div></div><progress id="bar"></progress></div>
 <div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><div id="blank"></div>
@@ -32,8 +32,7 @@
 </main>
 <dialog id="modal"><div class="between"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">✕</button></div><div id="inside"></div><p id="modalErr" role="alert"></p><button id="ok" class="primary">OK</button></dialog>
 <script src="/gpu.js"></script><script src="/app.js"></script>
-<template id="signature">
-<p><strong>GRGPU ∞ — Global Resources GPU</strong></p>
+<template id="signature"><p><strong>GRGPU ∞ — Global Resources GPU</strong></p>
 <p><strong>The BitTorrent of Computing Power.</strong></p>
 <p>Original concept, design and development by Lykourgos Kekempanos
 (Λυκ) | <a href="https://lyk.gr/">Lyk.Gr</a> · <a
@@ -51,10 +50,14 @@ v3</a> / Λυκ · <a
 href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
 4.0</a></p>
 <p><a href="https://github.com/dosgr/GRGPU">🔗 GitHub GRGPU</a></p>
-<p>🇬🇷 Born in Greece. Powered by the World. 🌍</p>
-<p>Computing Power Without Borders.</p>
-<p>Your GPU. Your Power. Your Freedom.</p>
-<p>Share with a friend. Share with a community. Share with the
-world.</p>
-<p>99% Yours. 1% Ours. 100% Open Source.</p>
-</template><script src="/qr.js"></script><script src="/extra.js"></script></body></html>
+<p>🇬🇷 <strong>Born in Greece. Powered by the World.</strong> 🌍</p>
+<p><strong>Computing Power Without Borders.</strong></p>
+<p><strong>Your GPU. Your Power. Your Freedom.</strong></p>
+<p><strong>Your hardware. Your rules. Your network.</strong></p>
+<p><strong>Share with a friend. Share with a community. Share with the
+world.</strong></p>
+<p><strong>Install. Connect. Share. Compute. Earn.</strong></p>
+<p><strong>The People's Supercomputer.</strong></p>
+<p><strong>99% Yours. 1% Ours. 100% Open Source.</strong></p>
+<p>∞</p>
+</template><script src="/qr.js"></script><script src="/extra.js"></script><script src="/network.js"></script></body></html>

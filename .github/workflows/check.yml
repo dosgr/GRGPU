@@ -17,8 +17,10 @@ jobs:
       - run: |
           export CGO_ENABLED=0
           go vet -mod=vendor ./...
-          go test -mod=vendor -trimpath .
+          go test -mod=vendor -trimpath ./...
           sh build.sh
+          sh stations.sh
+          python3 tests/station.py dist/linux-amd64/grgpu dist/stations/GRGPU-Station-linux-amd64
           for i in join permissions mesh; do python3 tests/$i.py dist/linux-amd64/grgpu; done
           python3 -m json.tool docs/hardware.json >/dev/null
       - name: Security scan with explicit advisory baseline

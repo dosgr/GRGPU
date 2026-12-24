@@ -2,7 +2,7 @@
 // GRGPU ∞ · Lykourgos Kekempanos / Λυκ · GPT · https://github.com/dosgr/GRGPU/blob/main/AUTHORS.md
 const duration='<select id="duration"><option value="900">15 min</option><option value="3600">1 h</option><option value="7200">2 h</option><option value="86400">24 h</option></select>'
 $('panic').onclick=$('stop').onclick
-$('more').onclick=()=>$('advanced').hidden=!$('advanced').hidden
+$('more').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;document.body.classList.toggle('expanded',!$('advanced').hidden);$('more').setAttribute('aria-expanded',String(!$('advanced').hidden))}
 $('about').onclick=()=>dialog('GRGPU ∞ · Genesis P2P',$('signature').innerHTML,'OK',()=>{})
 $('my').onclick=()=>dialog('My GRGPU ID','<textarea readonly>'+esc(state.Self.ID)+'</textarea>',tr('Αντιγραφή','Copy'),()=>navigator.clipboard.writeText(state.Self.ID))
 $('rotate').onclick=()=>dialog(tr('Νέα ομάδα','New group'),tr('Αποχώρηση και επανεκκίνηση. Οι άλλοι μένουν στην παλιά ομάδα.','Leave and restart. Others remain in the old group.'),'OK',()=>api('rotate'))
@@ -14,7 +14,7 @@ $('invite').onclick=()=>dialog(tr('Πρόσκληση μίας χρήσης','On
  try{const q=qrcode(0,'M');q.addData(Link);q.make();img='<img width="300" src="'+q.createDataURL(4)+'">'}catch{}
  setTimeout(()=>dialog(tr('Κράτησέ το ιδιωτικό','Keep private'),img+'<textarea id="ticket" readonly>'+esc(Link)+'</textarea>',tr('Αντιγραφή','Copy'),()=>navigator.clipboard.writeText(Link)),20)
 })
-$('join').onclick=()=>dialog(tr('Σύνδεση και χρήση','Connect & Compute'),tr('Επικόλλησε πρόσκληση έμπιστου κόμβου. Η αλλαγή ομάδας διακόπτει τις εργασίες και επανεκκινεί τον κόμβο. Ή δώσε διεύθυνση /ip4/ της ίδιας ομάδας.','Paste a trusted invitation. Switching groups ends jobs and restarts the node. Or enter a same-group /ip4/ address.')+'<textarea id="link" rows="5"></textarea>',tr('Σύνδεση','Connect'),()=>{const Link=$('link').value.trim();return Link.startsWith('/')?api('connect',{Address:Link}):api('join',{Link})})
+$('join').onclick=()=>dialog(tr('Σύνδεση και χρήση','Connect & Compute'),tr('Επικόλλησε πρόσκληση έμπιστου κόμβου. Η αλλαγή ομάδας διακόπτει τις εργασίες και επανεκκινεί τον κόμβο. Ή δώσε διεύθυνση /ip4/ της ίδιας ομάδας.','Paste a trusted invitation. Switching groups ends jobs and restarts the node. Or enter a same-group /ip4/ address.')+'<textarea id="link" rows="5"></textarea><p id="steps"></p>',tr('Σύνδεση','Connect'),()=>{const Link=$('link').value.trim();$('steps').textContent=tr('Έλεγχος πρόσκλησης → άμεση σύνδεση → διαθέσιμα Relay. Περίμενε έως 30 s.','Checking ticket → direct connection → configured relays. Allow up to 30 s.');return Link.startsWith('/')?api('connect',{Address:Link}):api('join',{Link})})
 $('acl').onclick=()=>{
  const ids=[...new Set([...(state.Peers||[]).map(p=>p.ID),...Object.keys(state.Rules)])]
  dialog(tr('Άδειες κόμβων','Peer permissions'),tr('Έλεγξε το πλήρες ID πριν την έγκριση. Απαιτείται και Έναρξη. Οι άδειες παραμένουν μετά τη Διακοπή.','Verify the full ID before approval. Start is also required. Grants survive Stop.')+'<p><select id="pick">'+ids.map(x=>'<option value="'+esc(x)+'">'+short(x)+'</option>').join('')+'<option value="">+ ID</option></select></p><textarea id="peerid"></textarea><p id="rule"></p><select id="op"><option value="grant">'+tr('Έγκριση','Grant')+'</option><option value="revoke">'+tr('Ανάκληση','Revoke')+'</option><option value="block">'+tr('Αποκλεισμός','Block')+'</option></select><select id="scope"><option>cpu</option><option>webgpu</option><option value="both">CPU + WebGPU</option></select>'+duration.replace('</select>','<option value="0">'+tr('Μόνιμα','Permanent')+'</option></select>'),tr('Εφαρμογή','Apply'),()=>api($('op').value,{ID:$('peerid').value.trim(),Seconds:+$('duration').value,Engine:$('scope').value}))
@@ -24,9 +24,11 @@ $('acl').onclick=()=>{
 const delay=ms=>new Promise(r=>setTimeout(r,ms))
 let abort=false,busy=false
 $('modal').onclose=()=>{abort=true;$('inside').replaceChildren();onOK=null}
-const checks='Hardware CPU RAM VRAM Backend WebGPU WebGL2 P2P LAN Internet NAT Relay Direct Swarm Verification Heap Stability Temperature Power'.split(' ')
+const checks='Discovery Infrastructure Hardware CPU RAM VRAM Backend WebGPU WebGL2 P2P LAN Internet NAT Relay Direct Swarm Verification Heap Stability Temperature Power'.split(' ')
 async function check(k,s){
  const h=s.Self.HW,ps=s.Peers||[],pass=x=>['PASS',x],warn=x=>['WARNING',x],na=['NOT SUPPORTED','—'],skip=['NOT TESTED','requires route evidence or eligible peer']
+ if(k==='Discovery')return [s.Hits||s.PEX?'PASS':'NOT TESTED','DHT '+s.DHT+' · PEX '+s.PEX+' · mDNS '+(s.LAN?'on':'off')]
+ if(k==='Infrastructure'){const a=await api('network'),list=a.Stations||[];return !list.length?['NOT TESTED','No station / Χωρίς υποδομή']:list.some(x=>x.Health.startsWith('Online'))?pass(list.map(x=>x.Role+' '+x.Health).join(' · ')):warn('No verified route / Χωρίς επιβεβαιωμένη διαδρομή')}
  if(k==='Hardware')return h.CPU?pass(h.Threads+' threads'):na
  if(k==='CPU'){
   let count=0
@@ -38,7 +40,7 @@ async function check(k,s){
   return [count===17984?'PASS':'FAIL',count+' primes ≤200000 · browser JS']
  }
  if(k==='RAM'||k==='VRAM')return h[k]?pass(h[k]+' MiB'):na
- if(k==='Backend')return pass(navigator.gpu?'CPU + WebGPU API':'CPU')
+ if(k==='Backend')return navigator.gpu?warn('WebGPU API only · GPU unconfirmed'):pass('CPU only')
  if(k==='WebGL2'||k==='WebGPU'){
   if(s.Self.Engine==='webgpu'&&s.Self.Mode==='on')return ['SKIPPED','busy']
   const result=k==='WebGL2'?glBenchmark():await benchmark()
@@ -115,7 +117,7 @@ $('lab').onclick=()=>{
    }
   }finally{busy=false;if($('progressTest'))$('progressTest').textContent=Object.entries(data.results).map(([k,v])=>k+' '+v.status).join(' · ')}
  }
- $('quick').onclick=()=>run(['Hardware','CPU','RAM','VRAM','Backend','P2P','Heap','Temperature'])
+ $('quick').onclick=()=>run(['Infrastructure','Hardware','CPU','RAM','VRAM','Backend','P2P','Heap','Temperature'])
  $('alltests').onclick=()=>run(checks)
  $('one').onclick=()=>run([$('single').value])
  $('interrupt').onclick=()=>{abort=true}

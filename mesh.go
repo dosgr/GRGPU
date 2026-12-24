@@ -14,6 +14,7 @@ import (
 	"io"
 	"net"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -60,7 +61,7 @@ func address(s string) (*peer.AddrInfo, error) {
 }
 func (n *Node) HandlePeerFound(a peer.AddrInfo) { n.try(a) }
 func (n *Node) try(a peer.AddrInfo) {
-	if n.ctx.Err() != nil || a.ID == n.h.ID() || len(n.h.Network().ConnsToPeer(a.ID)) > 0 || len(n.h.Network().Peers()) >= 48 {
+	if *stationOnly || n.ctx.Err() != nil || a.ID == n.h.ID() || len(n.h.Network().ConnsToPeer(a.ID)) > 0 || len(n.h.Network().Peers()) >= 48 {
 		return
 	}
 	var addrs []ma.Multiaddr
@@ -200,7 +201,10 @@ func (n *Node) probe(p peer.ID) {
 				i.Route = "external"
 			}
 		}
-		if c.Stat().Limited {
+		port, _ := c.RemoteMultiaddr().ValueForProtocol(ma.P_TCP)
+		num, _ := strconv.Atoi(port)
+		_, tunnel := n.tunnels.Load(num)
+		if c.Stat().Limited || tunnel && i.Route == "loopback" {
 			i.Route = "relay"
 			i.Transport = "Relay"
 		} else {

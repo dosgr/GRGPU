@@ -31,7 +31,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.
 function draw(){
  const s=state,me=s.Self,h=me.HW,ps=s.Peers||[],on=ps.filter(p=>p.Mode==='on'&&p.Authorized),busy=on.filter(p=>p.Busy),t=s.Traffic,j=s.Job
  if(!init){for(let k of ['Engine','Duty','Watts','Temp','Wh'])$(k.toLowerCase()).value=s.Policy[k];$('credits').checked=s.Policy.Credits;$('duty').oninput();init=true}
- $('network').textContent='SWARM  /  '+s.Group
+ if(window.swarmView)swarmView(s);$('network').textContent='SWARM  /  '+s.Group
  $('con').textContent='● '+h.OS+'  ·  '+short(me.ID)
  const cards=[
  [tr('ΣΥΝΔΕΣΕΙΣ','CONNECTED'),ps.length,on.length+' '+tr('πάροχοι','providers')],
@@ -53,7 +53,7 @@ function draw(){
  let cols,rows
  if(tab==='peers'){
  cols=['Peer',tr('Παροχή','Sharing'),tr('Μηχανή','Engine'),'GPU','VRAM','CPU','RAM','°C',tr('Κανάλι','Channel')]
- rows=ps.map(p=>[short(p.ID),(p.Authorized?'✓ ':'')+mode(p.Mode)+(p.Busy?' ●':''),p.Engine+' '+p.Duty+'%',p.HW.GPU||'—',mib(p.HW.VRAM),p.HW.CPU,mib(p.HW.RAM),degrees(p.HW),p.Transport==='/tls/1.0.0'?'TLS 1.3':p.Transport])
+ rows=ps.map(p=>[short(p.ID),(p.Authorized?'✓ ':'')+mode(p.Mode)+(p.Busy?' ●':''),p.Engine+' '+p.Duty+'%',p.HW.GPU||'—',mib(p.HW.VRAM),p.HW.CPU,mib(p.HW.RAM),degrees(p.HW),(p.Route==='relay'?'Relay':p.Route==='private'?'LAN / VPN':p.Route==='loopback'?'Loopback':'Direct')+' · '+(p.Transport==='/tls/1.0.0'?'TLS 1.3':p.Transport==='Relay'?'E2E':p.Transport)])
  }else{
  cols=[tr('Ώρα','Time'),tr('Ροή','Flow'),tr('Εργασία','Job'),'Peer',tr('Σειρά','Row'),tr('Κατάσταση','State'),'ms']
  rows=s.History.filter(e=>tab==='all'||e.Direction===tab).map(e=>[new Date(e.At).toLocaleTimeString(),{in:'↓',out:'↑',job:'◆'}[e.Direction],short(e.Job),short(e.Peer),e.Direction==='job'?'—':e.Y,el?({sent:'στάλθηκε',verified:'επαληθεύτηκε',retry:'επανάληψη',complete:'ολοκληρώθηκε',failed:'αποτυχία',cancelled:'ακύρωση'})[e.State]:e.State,e.MS])
@@ -71,7 +71,7 @@ function dialog(title,content,button,fn){
 }
 $('close').onclick=()=>$('modal').close()
 $('ok').onclick=async()=>{try{$('ok').disabled=true;await onOK();$('modal').close();await refresh()}catch(e){$('modalErr').textContent=e.message}finally{$('ok').disabled=false}}
-$('create').onclick=()=>dialog(tr('Νέα εργασία','New job'),'<h3>Mandelbrot · CPU / WebGPU</h3><p>'+tr('Η εικόνα χωρίζεται σε τμήματα 32 γραμμών. Ο υπολογιστής σου επανυπολογίζει κάθε τμήμα για έλεγχο. Χρειάζεται άλλος ενεργός πάροχος.','32-row tiles. This computer recomputes each tile for verification. Requires another active provider.')+'</p><label>Pixels<select id="size"><option>256</option><option selected>512</option><option>1024</option></select></label><label>'+tr('Επαναλήψεις','Iterations')+'<select id="iters"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>Test credits<input type="checkbox" id="charge"></label>',tr('Ανάθεση','Submit'),async()=>{await api('submit',{Type:'mandelbrot-i32-v1',Size:+$('size').value,Iterations:+$('iters').value,Credits:$('charge').checked});tab='out'})
+$('create').onclick=()=>dialog(tr('Νέα εργασία','New job'),'<h3>Mandelbrot</h3><label>'+tr('Τρόπος','Mode')+'<select id="compute"><option value="remote">'+tr('Απομακρυσμένη ομάδα','Remote swarm')+'</option><option value="local">'+tr('Μόνο τοπική CPU','Local CPU only')+'</option><option value="cpu">CPU swarm</option><option value="hybrid">'+tr('Τοπική CPU + ομάδα','Local CPU + swarm')+'</option><option value="webgpu">WebGPU β</option></select></label><p>'+tr('Προαιρετική επιλογή παρόχων','Optional provider filter')+'</p>'+(state.Peers||[]).filter(p=>p.Authorized).map(p=>'<label>'+esc(short(p.ID))+' · '+esc(p.Engine)+'<input type="checkbox" class="selected-peer" value="'+esc(p.ID)+'"></label>').join('')+'<p>'+tr('Η εικόνα χωρίζεται σε τμήματα 32 γραμμών. Ο υπολογιστής σου επανυπολογίζει κάθε τμήμα για έλεγχο. Για απομακρυσμένη εργασία χρειάζεται εγκεκριμένος πάροχος.','32-row tiles. This computer recomputes each tile for verification. Remote jobs require an approved provider.')+'</p><label>Pixels<select id="size"><option>256</option><option selected>512</option><option>1024</option></select></label><label>'+tr('Επαναλήψεις','Iterations')+'<select id="iters"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>Test credits<input type="checkbox" id="charge"></label>',tr('Ανάθεση','Submit'),async()=>{await api('dispatch',{Mode:$('compute').value,Targets:[...document.querySelectorAll('.selected-peer:checked')].map(x=>x.value),Type:'mandelbrot-i32-v1',Size:+$('size').value,Iterations:+$('iters').value,Credits:$('charge').checked});tab='out'})
 $('start').onclick=()=>{if(!$('settings').reportValidity())return
  const p={Duty:+$('duty').value,Temp:+$('temp').value,Wh:+$('wh').value,Watts:+$('watts').value,Engine:$('engine').value,Credits:$('credits').checked}
  dialog(tr('Άδεια διαμοιρασμού','Allow sharing'),'<p>'+tr('Επιτρέπεις στα εγκεκριμένα μέλη της ομάδας να εκτελούν Mandelbrot στη συσκευή σου μέχρι να επιλέξεις Διακοπή ή να κλείσεις τον κόμβο. Το κλείσιμο του παραθύρου δεν τερματίζει την υπηρεσία.','Allow approved group members to render Mandelbrot here until Stop or Quit. Closing this window does not stop the node.')+'</p><b>'+p.Engine+' · '+p.Duty+'% · '+p.Wh+' Wh · '+(p.Temp?p.Temp+' °C':tr('χωρίς θερμικό όριο','no thermal limit'))+'</b><p>'+tr('Εκτίμηση ενέργειας βάσει ισχύος που όρισες. Το όριο χρόνου δεν εγγυάται ποσοστό GPU.','Energy is estimated from your watt setting. Duty cycle does not guarantee GPU utilization.')+'</p>',tr('Επιτρέπω','Allow'),async()=>{if(p.Engine==='webgpu'){await gpuStart()}await api('start',p)})}
@@ -95,7 +95,7 @@ lang()
 if(!token){
  dialog('GRGPU ∞', '<p>'+tr('Επικόλλησε τον τοπικό σύνδεσμο από την εντολή grgpu link. Κράτησέ τον ιδιωτικό.','Paste your local URL from grgpu link. Keep it private.')+'</p><textarea id="code"></textarea>','OK',async()=>{const u=new URL($('code').value.trim());if(u.origin!==location.origin||!/^#[a-f0-9]{64}$/.test(u.hash))throw Error('Local session only');token=u.hash.slice(1);await api('status');sessionStorage.token=token})
 }
-refresh();timer=setInterval(refresh,2000)
+refresh();timer=setInterval(refresh,1500)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 
 $('gl').onclick=()=>{try{$('gpuReport').textContent=glBenchmark()}catch(e){$('gpuReport').textContent=e.message}}
