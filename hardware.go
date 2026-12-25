@@ -130,7 +130,7 @@ func detect() Hardware {
 	return h
 }
 func (p Policy) valid() bool {
-	return (p.Engine == "cpu" || p.Engine == "webgpu") && p.Duty >= 10 && p.Duty <= 100 && p.Watts >= 1 && p.Watts <= 3000 && p.Wh >= 1 && p.Wh <= 50000 && p.Temp >= 0 && p.Temp <= 95
+	return (p.Engine == "cpu" || gpuEngine(p.Engine)) && p.Duty >= 10 && p.Duty <= 100 && p.Watts >= 1 && p.Watts <= 3000 && p.Wh >= 1 && p.Wh <= 50000 && p.Temp >= 0 && p.Temp <= 95
 }
 func (n *Node) day() {
 	day := time.Now().UTC().Format("2006-01-02")
@@ -144,8 +144,8 @@ func (n *Node) risk() string {
 	if n.cfg.Temp > 0 && (n.hw.Temp <= 0 || n.hw.Temp >= float64(n.cfg.Temp)) {
 		return "thermal"
 	}
-	if n.cfg.Engine == "webgpu" && time.Since(n.lastGPU) > 4*time.Second {
-		return "webgpu"
+	if gpuEngine(n.cfg.Engine) && (n.gpu.lease == "" || time.Since(n.lastGPU) > 4*time.Second) {
+		return "heartbeat-timeout"
 	}
 	if n.saved.UsedMS+int64(n.cfg.Watts)*50 > int64(n.cfg.Wh)*3600000 {
 		return "energy"
@@ -153,6 +153,15 @@ func (n *Node) risk() string {
 	return ""
 }
 func (n *Node) halt(mode, reason string) {
+	if gpuEngine(n.cfg.Engine) {
+		if reason != "" {
+			n.gpuLog(reason)
+		} else {
+			n.gpuLog("stopped")
+		}
+		n.gpu.lease = ""
+		n.gpu.job = "inactive"
+	}
 	n.mode = mode
 	n.reason = reason
 	n.epoch++
@@ -164,6 +173,15 @@ func (n *Node) halt(mode, reason string) {
 func (n *Node) control(action string, p Policy) error {
 	n.Lock()
 	defer n.Unlock()
+	if action == "start" && (gpuEngine(p.Engine) || n.mode != "off") || action == "resume" && gpuEngine(n.cfg.Engine) {
+		return denied
+	}
+	if action == "start" {
+		n.epoch++
+	}
+	return n.controlLocked(action, p)
+}
+func (n *Node) controlLocked(action string, p Policy) error {
 	switch action {
 	case "start", "resume":
 		if action == "start" {

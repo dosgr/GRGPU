@@ -65,7 +65,7 @@ var denied = errors.New("Access denied / Άρνηση πρόσβασης")
 
 func (n *Node) allowed(id string) bool {
 	a, ok := n.acl[id]
-	return ok && !a.Block && (a.Engine == n.cfg.Engine || a.Engine == "both") && (a.Until == 0 || a.Until > time.Now().Unix())
+	return ok && !a.Block && (a.Engine == n.cfg.Engine || a.Engine == "all" || a.Engine == "both" && n.cfg.Engine != "webgl2") && (a.Until == 0 || a.Until > time.Now().Unix())
 }
 func (n *Node) rule(op string, a Access) error {
 	p, e := peer.Decode(a.ID)
@@ -75,7 +75,7 @@ func (n *Node) rule(op string, a Access) error {
 	n.Lock()
 	defer n.Unlock()
 	if op == "grant" {
-		if a.Seconds < 0 || a.Seconds > 31536000 || a.Engine != "cpu" && a.Engine != "webgpu" && a.Engine != "both" {
+		if a.Seconds < 0 || a.Seconds > 31536000 || a.Engine != "cpu" && !gpuEngine(a.Engine) && a.Engine != "all" && a.Engine != "both" {
 			return denied
 		}
 		a.Block = false

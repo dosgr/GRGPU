@@ -97,6 +97,16 @@ func (n *Node) self() Info {
 	n.Lock()
 	defer n.Unlock()
 	i := Info{ID: n.h.ID().String(), Mode: n.mode, Engine: n.cfg.Engine, HW: n.hw, Busy: n.active > 0, Duty: n.cfg.Duty}
+	if gpuEngine(i.Engine) && n.gpu.adapter != "" {
+		// Hardware inventory alone does not identify the browser's rendering path.
+		i.HW.GPU = "[" + n.gpu.adapter + "] " + i.HW.GPU
+		if len(i.HW.GPU) > 256 {
+			i.HW.GPU = "[" + n.gpu.adapter + "]"
+		}
+		if n.gpu.adapter == "software" {
+			i.HW.VRAM = 0
+		}
+	}
 	for _, a := range n.h.Addrs() {
 		if usable(a) {
 			i.Addresses = append(i.Addresses, a.String()+"/p2p/"+i.ID)
@@ -317,7 +327,11 @@ func (n *Node) inbound(s network.Stream) {
 		if q.Work == nil {
 			return
 		}
-		r = n.provide(s.Conn().RemotePeer().String(), *q.Work)
+		want := ""
+		if q.Info != nil {
+			want = q.Info.Engine
+		}
+		r = n.provide(s.Conn().RemotePeer().String(), *q.Work, want)
 	case "receipt":
 		if q.Work == nil {
 			return

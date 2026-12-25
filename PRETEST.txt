@@ -1,0 +1,152 @@
+GRGPU ∞ — Global Resources GPU — The BitTorrent of Computing Power
+v0.1.0-alpha.5b · GPU Fix, WebGL2 Backend & Stability Update
+Private Windows x64 pretest · 25 December 2026
+Base v0.1.0-alpha.4 · 9851dfbb0ab0cf15374b1ca6525f0fe23a709549
+
+Diagnosis
+
+The alpha.4 local WebGPU check ran one 8192-pixel kernel. It did not exercise ongoing communication, permissions, remote dispatch or PNG return. In ui/app.js gpuLoop threw whenever document.hidden was true. Its shared catch also covered device, compute and local API failures. Every exception invoked action('pause'), which hardware.go labeled manual. A separate four-second watchdog used a different reason. A fixed 60-second threshold was not found on this path.
+
+With unchanged alpha.4 on Linux Chromium SwiftShader, an 8/8 remote WebGPU job succeeded and the provider stayed on after 61 seconds. Overriding document.hidden to true reproduced paused manual. This was an injected visibility condition. It identifies the mislabeling mechanism, but the original GT 730 trigger cannot be reconstructed from that label alone.
+
+Implementation and safety
+
+A dedicated browser worker probes and runs the same built-in kernel on one adapter per activation. WebGPU uses static WGSL. WebGL2 uses OffscreenCanvas, an integer GLSL fragment shader, size, row offset and iteration uniforms, RGBA readback and one byte per pixel. The requester recomputes all pixels on CPU before assembly. No arbitrary remote code. A worker lease, control revision and per-tile ID bind work to the current session. A one-second local long poll wakes on dispatch. Hardware monitor, four-second heartbeat, daily Wh estimate, duty pacing, grant checks, revoke, Stop and cancellation still apply. Visibility and focus are diagnostic only. An OS freeze can still trigger the watchdog. Resume deliberately reprobes. GPU commands already submitted may finish after cancellation, but late output is discarded.
+
+P2P protocol ID, pairing, Station and Relay are unchanged. Explicit selection uses the existing Info.Engine field in render requests and results. Use the same alpha.5b on both PCs. Legacy both grants still cover only CPU and WebGPU. Use webgl2 or the new all scope for WebGL2. Prefer time-limited single-engine grants.
+
+Two-PC checklist
+
+1. Quit the old clients. Keep their folders intact. Verify the unsigned archive with Get-FileHash and SHA256SUMS.txt. Extract into a fresh private directory on each PC. Do not copy data between machines. Open START.bat, check the version and leave the provider window open. Use the existing authorized private Station route. Fresh data creates a new ID. Exchange ID and full temporary code privately. Check both identities and Direct/Relay status. Do not change router or firewall for this test.
+2. Run CPU in both directions first. Grant cpu to the requester under Peer permissions, set limits and confirm Start. On the requester select CPU swarm, 512 × 512 and 256 iterations. Expect 16/16 and a PNG. Reverse roles, then Stop before changing engines.
+3. PC A is the Windows 10 Ryzen 1700X and GT 730 provider. PC B in VirtualBox can request GPU jobs without passing a local GPU check. On A use a current local Edge or Chrome session. Run both local tests. PASS verifies pixels. Hardware-reported is a browser hint, not proof of physical acceleration. Check the adapter and the matching GPU engine in Task Manager. Decline software, SwiftShader, WARP and unconfirmed prompts when testing physical hardware. Never enable unsafe flags for normal operation.
+4. Grant B webgpu on A and start GPU — WebGPU with conservative limits. On B select GPU — WebGPU and A only. Try 256 × 256 at 128 iterations, then 512 × 512 at 256. Avoid generic Remote swarm for this check as it permits CPU participants.
+5. Idle for 90 s before submitting again. Repeat after switching windows and separately after minimizing for 90 s. Test Pause, Resume, Stop during work, a new start and a temporary B disconnect. Test RDP separately only with alternate access. Recheck the adapter after changing sessions.
+6. Stop, grant webgl2 and repeat with GPU — WebGL2 on both selectors. Hybrid can use B's CPU and A remotely. Two remote providers require a third device.
+7. On failure select Export GPU diagnostics on A before restarting. Record OS, browser version, RDP status, route class, backend, tiles and duration separately. The JSON retains up to 24 events per source in this session. Inspect before sharing. Never send keys, IDs, cards, session URLs, codes or data folders.
+
+manual indicates an explicit pause request. heartbeat-timeout indicates a missed local worker heartbeat, which cannot identify an Internet fault. device-lost and context-lost indicate WebGPU and WebGL2 loss respectively. local-api indicates a local browser/agent issue. Close duplicate windows and use Resume. Investigate thermal and energy before retrying. Missing readings with an active thermal limit block execution. Duty is pacing and Wh is estimated from configured watts.
+
+Trusted private groups only. The base GO-2024-3218 warning remains. See SECURITY.md. Nothing was published or deployed.
+Lykourgos Kekempanos · GPT · AUTHORS.md · AGPL v3 code · CC BY-SA 4.0 documentation
+
+Test record · Linux x64, Go 1.27.5, Chrome headless shell 159.0.8154.112. Separate native processes communicating over loopback. SwiftShader software throughout. No Windows execution or physical GPU measurement.
+
+The original 60 s symptom was investigated as described above. A preliminary direct run completed 28 remote jobs in 69.1 s with the provider pages in a separate tab and document.hidden injected. A later forced Station run completed 34 jobs in 68.3 s. Two development runs encountered a connection reset reading local HTTP status, including one after WebGL2 context recovery. No provider crash was established. The final agent drains bounded status request bodies. A missing poll can retry once. The test records any status retry. Root cause of the earlier resets remains unconfirmed.
+
+Unit and integration tests covered lease expiry, stale attempts, disabled implicit software, thermal threshold and missing sensor, simulated energy exhaustion, no grant, expiry, revoke, block, active stop, invitation replay, CPU bidirectional 16/16, interrupted provider with retry, reconnect, independent Station fallback, short and full codes. Hardware limits were tested with controlled inputs, not heat or power measurements. GUI and five Test Center exports passed during development. A regression test had to follow the alpha.4 expanded hosting section and full code text instead of a QR image. Station address exposure was corrected in the report. Selected raw results follow. Numbers after tile counts in the GPU run are requester job milliseconds, not end-to-end Internet benchmarks. No long-term guarantee. Hardware and browser support must be established separately on each PC.
+
+reg3
+unit+vet PASS
+join 0
+permissions 0
+mesh 0
+station 0
+meet 0
+
+fgjoin
+PASS: ID restriction, timeout, withdrawal, replay
+PASS: independent private networks, invite, restart, connected with sharing off
+
+fgpermissions
+PASS HTTP token/origin/host, no grant, wrong engine, expiry, block, active revoke, active stop
+
+fgmesh
+binary {"bytes": 26738848, "host": "Linux-6.18.64-x86_64-with-glibc2.41"}
+transport "/tls/1.0.0"
+bidirectional [{"image": "ba16d274e9d63be4b0ccacc71bee7ee60667b713e8c527f771d2ebc2d89c22d0", "tiles": 16, "providers": 1, "retry": 0, "ms": 333, "wall_ms": 353}, {"image": "ba16d274e9d63be4b0ccacc71bee7ee60667b713e8c527f771d2ebc2d89c22d0", "tiles": 16, "providers": 1, "retry": 0, "ms": 318, "wall_ms": 331}]
+swarm {"image": "d98a821692c908ddc14b4ed0496a440f7275f102f6b430a77f662fd80aabb7bf", "tiles": 32, "providers": 2, "retry": 0, "ms": 1184, "wall_ms": 1215}
+failover {"image": "e72f865f3df235e4f6d404820f3af245b63eed5bf8bf772c7ec7fc7d8da4f727", "tiles": 32, "providers": 2, "retry": 1, "ms": 3393, "wall_ms": 3493}
+rejoined {"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 2, "retry": 0, "ms": 30, "wall_ms": 46}
+discovery {"Hits": 5, "DHT": 6, "PEX": 12}
+traffic_A {"TotalIn": 3216700, "TotalOut": 415166, "RateIn": 324160.0391226114, "RateOut": 5767.495085222913}
+credits_A [20, 80]
+PASS "real TCP loopback, CPU"
+
+fgstation
+Route relay relay
+relay_bidirectional [{"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 1, "retry": 0, "ms": 146, "wall_ms": 179}, {"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 1, "retry": 0, "ms": 142, "wall_ms": 175}]
+Primary loss confirmed
+backup bundle {"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 1, "retry": 0, "ms": 85, "wall_ms": 128}
+direct preferred PASS
+integrated PASS
+RSS_MB [9.74, 11.65]
+
+fgmeet
+full code PASS relay
+short code PASS relay
+fixed port PASS 45117
+
+gpu4
+local ['cpu'] 16 292
+webgl2 webgl2 · ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) · software · 8192 px · 830.30 ms · PASS
+webgl2 ['webgl2'] 16 1411
+webgl2 ['webgl2'] 16 796
+webgpu webgpu · google swiftshader fallback · software · 8192 px · 19.70 ms · PASS
+webgpu ['webgpu'] 16 486
+webgpu ['webgpu'] 16 460
+Station forced relay PASS
+remote ['cpu', 'webgl2', 'webgpu'] 16 321
+hybrid ['cpu', 'webgl2', 'webgpu'] 16 173
+webgl2 ['webgl2'] 16 519
+webgpu ['webgpu'] 16 498
+webgl2 ['webgl2'] 16 520
+webgpu ['webgpu'] 16 629
+webgl2 ['webgl2'] 16 463
+webgpu ['webgpu'] 16 424
+webgl2 ['webgl2'] 16 526
+webgpu ['webgpu'] 16 497
+webgl2 ['webgl2'] 16 449
+webgpu ['webgpu'] 16 433
+webgl2 ['webgl2'] 16 471
+webgpu ['webgpu'] 16 573
+webgl2 ['webgl2'] 16 712
+webgpu ['webgpu'] 16 676
+webgl2 ['webgl2'] 16 663
+webgpu ['webgpu'] 16 659
+webgl2 ['webgl2'] 16 480
+webgpu ['webgpu'] 16 486
+webgl2 ['webgl2'] 16 576
+webgpu ['webgpu'] 16 574
+webgl2 ['webgl2'] 16 494
+webgpu ['webgpu'] 16 463
+webgl2 ['webgl2'] 16 476
+webgpu ['webgpu'] 16 523
+webgl2 ['webgl2'] 16 1179
+webgpu ['webgpu'] 16 735
+webgl2 ['webgl2'] 16 661
+webgpu ['webgpu'] 16 470
+webgl2 ['webgl2'] 16 571
+webgpu ['webgpu'] 16 714
+webgl2 ['webgl2'] 16 713
+webgpu ['webgpu'] 16 593
+webgl2 ['webgl2'] 16 669
+webgpu ['webgpu'] 16 583
+webgl2 ['webgl2'] 16 567
+webgpu ['webgpu'] 16 468
+webgl2 ['webgl2'] 16 625
+webgpu ['webgpu'] 16 446
+webgl2 ['webgl2'] 16 543
+webgpu ['webgpu'] 16 483
+webgl2 ['webgl2'] 16 616
+webgpu ['webgpu'] 16 507
+soak PASS 42 67.2
+loss recovery PASS webgl2
+webgl2 ['webgl2'] 16 509
+recovery, export, stop PASS webgl2
+loss recovery PASS webgpu
+webgpu ['webgpu'] 16 811
+recovery, export, stop PASS webgpu
+
+Reproduction · Αναπαραγωγή
+Go 1.27.5 · Python 3 · Playwright · Chrome headless shell
+export CGO_ENABLED=0 GOPROXY=off
+go test -mod=vendor -trimpath ./...
+go vet -mod=vendor ./...
+go build -mod=vendor -trimpath -buildvcs=false -ldflags "-s -w" -o grgpu .
+go build -mod=vendor -trimpath -buildvcs=false -ldflags "-s -w" -o station ./cmd/station
+GOOS=windows GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -ldflags "-s -w" -o grgpu.exe .
+python tests/gpu.py ./grgpu "$CH" ./station
+
+Use only in isolated automation. The test launches a software browser with reduced sandboxing.
+Μόνο σε απομονωμένο περιβάλλον αυτοματισμού. Το τεστ ανοίγει browser λογισμικού με μειωμένη απομόνωση.

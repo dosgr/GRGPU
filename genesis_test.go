@@ -28,7 +28,7 @@ func TestWhitelist(t *testing.T) {
 	}
 	n := &Node{mode: "off"}
 	w := Shard{Manifest{"mandelbrot-i32-v1", 128, 32, false}, random(16), 0, 1}
-	if n.provide("a", w).Error != "unavailable" {
+	if n.provide("a", w, "").Error != "unavailable" {
 		t.Fatal("requires opt-in")
 	}
 	for _, bad := range []string{"{\"cmd\":\"no\"}", "{}{}", strings.Repeat("x", 131073)} {
@@ -66,7 +66,7 @@ func TestLimits(t *testing.T) {
 	}
 	n.saved.UsedMS = 0
 	n.cfg.Engine = "webgpu"
-	if n.risk() != "webgpu" {
+	if n.risk() != "heartbeat-timeout" {
 		t.Fatal("no gpu browser")
 	}
 }

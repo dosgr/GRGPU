@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122036"><title>GRGPU ∞ · Genesis P2P</title><link rel="icon" href="/mark.svg"><link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/app.css">
 <body>
-<header><img width="38" src="mark.svg"><div><strong>GRGPU ∞</strong><small>GENESIS P2P　/　0.1.0-alpha.4</small></div><div class="grow"></div><span id="con"></span><button id="theme" aria-label="Theme">◑</button><button id="lang">EN</button><button id="quit" data-t="Έξοδος|Quit"></button></header>
+<header><img width="38" src="mark.svg"><div><strong>GRGPU ∞</strong><small>GENESIS P2P　/　0.1.0-alpha.5b</small></div><div class="grow"></div><span id="con"></span><button id="theme" aria-label="Theme">◑</button><button id="lang">EN</button><button id="quit" data-t="Έξοδος|Quit"></button></header>
 <div id="alert" role="status" hidden></div>
 <main><section class="guide"><div><strong>One Job. Many Devices. One Result.</strong><p data-t="1 · Δες το ID σου　2 · Δημιούργησε κωδικό　3 · Σύνδεσε με ID και κωδικό　4 · Έγκρινε τον διαμοιρασμό|1 · See your ID　 2 · Create a code　 3 · Connect with ID and code　 4 · Approve sharing"></p></div><button id="infra" data-t="Κέντρο υποδομών|Infrastructure Center"></button></section>
 <div class="between"><div><small id="network">PRIVATE SWARM</small><h1 data-t="Η ομάδα μου|My swarm"></h1></div><div class="buttons"><button id="invite" data-t="Κωδικός σύνδεσης|Connection code"></button><button id="join" data-t="Σύνδεση|Connect"></button><button id="create" class="primary" data-t="＋ Νέα εργασία|＋ New job"></button></div></div>
@@ -11,7 +11,7 @@
 <h2 data-t="Ο κόμβος μου|My node"></h2><div id="self"></div>
 <h3 data-t="Διαμοιρασμός|Sharing"></h3><div id="status"></div>
 <form id="settings">
-<label><span data-t="Μηχανή|Engine"></span><select id="engine"><option value="cpu">CPU · 1 thread</option><option value="webgpu">WebGPU · β</option></select></label>
+<label><span data-t="Μηχανή|Engine"></span><select id="engine"><option value="cpu">CPU</option><option value="webgpu">GPU — WebGPU</option><option value="webgl2">GPU — WebGL2</option></select></label>
 <label><span data-t="Χρόνος εκτέλεσης|Duty cycle"></span><output id="pct">50%</output></label><input id="duty" type="range" min="10" max="100" step="10" value="50">
 <label><span data-t="Όριο °C · 0 = ανενεργό|Limit °C · 0 = off"></span><input id="temp" type="number" min="0" max="95" value="0" required></label>
 <label><span data-t="Εκτίμηση ισχύος W|Assumed power W"></span><input type="number" id="watts" value="250" min="1" max="3000" required></label>
@@ -19,7 +19,7 @@
 <label><span data-t="Δοκιμαστικά credits|Test credits"></span><input type="checkbox" id="credits"></label>
 </form>
 <p id="use"></p><div class="buttons"><button id="start" class="primary" data-t="Έναρξη|Start"></button><button id="pause" data-t="Παύση|Pause"></button><button id="stop" class="stop" data-t="Διακοπή|Stop"></button></div>
-<button id="test" data-t="Δοκιμή WebGPU|Test WebGPU"></button><button id="gl" data-t="Δοκιμή WebGL2|Test WebGL2"></button><p id="gpuReport"></p>
+<button id="test" data-t="Δοκιμή WebGPU|Test WebGPU"></button><button id="gl" data-t="Δοκιμή WebGL2|Test WebGL2"></button><p id="gpuReport"></p><p id="gpuState"></p><button id="gpuExport" data-t="Εξαγωγή διάγνωσης GPU|Export GPU diagnostics"></button><small data-t="Κράτησε ανοιχτό το παράθυρο GPU. Αν ο browser αναστείλει τον worker, πάτησε Συνέχεια μετά την επιστροφή.|Keep the GPU window open. If the browser suspends the worker, resume after returning."></small>
 </aside>
 <article><div id="swarm" aria-live="polite"></div>
 <nav><button data-tab="peers" data-t="Κόμβοι|Peers"></button><button data-tab="in" data-t="Εισερχόμενα|Incoming"></button><button data-tab="out" data-t="Εξερχόμενα|Outgoing"></button><button data-tab="all" data-t="Ιστορικό|History"></button></nav>

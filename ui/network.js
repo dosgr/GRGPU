@@ -9,7 +9,7 @@ function swarmView(s){
  const rate=progress&&elapsed>0?progress*1000/elapsed:0
  const ttl=j.ID&&progress>4&&rate&&elapsed>1500&&!s.Paused?Math.ceil((j.Total-progress)/rate):0
  const eligible=ps.filter(p=>p.Mode==='on'&&p.Authorized)
- const ram=eligible.reduce((t,p)=>t+(p.HW.Free||0),0),vram=eligible.reduce((t,p)=>t+(p.Engine==='webgpu'?p.HW.VRAM:0),0)
+ const ram=eligible.reduce((t,p)=>t+(p.HW.Free||0),0),vram=eligible.reduce((t,p)=>t+(['webgpu','webgl2'].includes(p.Engine)?p.HW.VRAM:0),0)
  const dual=tr('Δηλωμένη RAM στην ανίχνευση','Free RAM at detection')+' '+mib(ram)+' · Σ VRAM '+mib(vram)+' '+tr('(ξεχωριστές συσκευές)','(separate devices)')
  $('swarm').innerHTML='<b>'+tr('Ιδιωτική ομάδα','Private swarm')+'</b> · '+dual+'<br>'+[...counts].map(([p,n])=>esc(short(p))+' '+n+' ('+Math.round(n*100/history.length)+'%)').join('　')+(rate?' · '+rate.toFixed(1)+' '+tr('τμήματα/s','tiles/s'):'')+(ttl?' · ETA ≈ '+ttl+'s':'')+(j.Recovered?' · ↻ '+j.Recovered:'')
  if(s.Self.HW.Displays?.length)$('self').insertAdjacentHTML('beforeend','<br>'+tr('Εικονική οθόνη','Virtual display')+' · '+esc(s.Self.HW.Displays.join(', ')))

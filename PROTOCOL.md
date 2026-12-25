@@ -1,3 +1,14 @@
+## v0.1.0-alpha.5b · GPU Fix, WebGL2 Backend & Stability Update
+
+Private pretest based exclusively on v0.1.0-alpha.4 (9851dfb). No public release.
+
+- Dedicated browser worker per activation with a verified tile, revision guard, four-second heartbeat, event-driven task delivery, bounded diagnostics and explicit restart.
+- CPU, WebGPU and WebGL2 sharing, separate grants, remote engine filters, CPU verification and mixed scheduling. No automatic software switch. Existing both grants exclude WebGL2.
+- Device/context loss and local communication failures have separate reasons. Background visibility no longer calls Pause. Redact Station endpoints in Test Center exports.
+- Windows x64 cross-build only. Hardware GPU, RDP and Internet validation pending. Read [field guide and QA](PRETEST.txt) first. Prior release documentation and screenshots below are historical.
+
+---
+
 # GRGPU ∞ · PROTOCOL
 
 Station v1 is a separate private gateway. Signed grgpu://station/ cards carry Address, Pin, Token, Role, optional Candidates, Expires, Signature. Address remains the first dial target. Candidates are additional host:port values covered by the same signature. Authenticate the card out of band. Pin TLS 1.3 to its Ed25519 key. Send one JSON object up to 8192 bytes containing Token, Op, Room, Slot, Value. ping checks service, list exchanges encrypted rendezvous records, wait and dial pair matching slots. Reply OK and optional Values precede raw stream forwarding. Use [wire implementation](infra/infra.go) and [inner bridge](bridge.go) for exact encoding. Station never grants compute permission. See [dispatch](DISTRIBUTED.md).

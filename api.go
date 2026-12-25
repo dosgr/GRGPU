@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"github.com/libp2p/go-libp2p/core/peer"
 	"grgpu/infra"
+	"io"
 	"io/fs"
 	"net/http"
 	"os"
@@ -60,7 +61,7 @@ func (n *Node) status() any {
 	for k, v := range n.acl {
 		rules[k] = v
 	}
-	return map[string]any{"Rules": rules, "Owner": n.owner, "Since": n.began, "Expiry": n.expiry, "Version": version, "Self": me, "Group": n.tag, "Peers": ps, "DHT": n.kad.RoutingTable().Size(), "Hits": n.hits, "PEX": n.pexHits, "Policy": n.cfg, "Reason": n.reason, "Job": job, "Paused": n.paused, "History": append([]Event{}, n.saved.History...), "Plus": n.saved.Plus, "Minus": n.saved.Minus, "UsedWh": float64(n.saved.UsedMS) / 3600000, "Traffic": stats, "Relay": *serveRelay, "LAN": n.mdnsOK}
+	return map[string]any{"Revision": n.epoch, "GPUState": n.gpuSnapshot(n.reason), "GPUEvents": append([]gpuEvent{}, n.gpu.events...), "Rules": rules, "Owner": n.owner, "Since": n.began, "Expiry": n.expiry, "Version": version, "Self": me, "Group": n.tag, "Peers": ps, "DHT": n.kad.RoutingTable().Size(), "Hits": n.hits, "PEX": n.pexHits, "Policy": n.cfg, "Reason": n.reason, "Job": job, "Paused": n.paused, "History": append([]Event{}, n.saved.History...), "Plus": n.saved.Plus, "Minus": n.saved.Minus, "UsedWh": float64(n.saved.UsedMS) / 3600000, "Traffic": stats, "Relay": *serveRelay, "LAN": n.mdnsOK}
 }
 func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; img-src 'self' blob: data:")
@@ -183,7 +184,10 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		n.guard.Unlock()
 	case "status":
-		out = n.status()
+		// Drain the bounded POST before a large history response on short-lived sockets.
+		if _, e = io.Copy(io.Discard, r.Body); e == nil {
+			out = n.status()
+		}
 	case "memory":
 		var m runtime.MemStats
 		runtime.ReadMemStats(&m)
@@ -308,30 +312,10 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		}
-	case "gpu":
-		n.Lock()
-		n.lastGPU = time.Now()
-		if n.pending != nil {
-			out = n.pending
-		} else {
-			out = nil
-		}
-		n.Unlock()
-	case "gpu-result":
-		var v struct {
-			ID     string
-			Pixels []byte
-		}
+	case "gpu", "gpu-open", "gpu-result", "gpu-error":
+		var v gpuRequest
 		if e = dec.Decode(&v); e == nil {
-			n.Lock()
-			if n.pending != nil && n.pending.ID == v.ID {
-				select {
-				case n.pending.result <- v.Pixels:
-					n.pending = nil
-				default:
-				}
-			}
-			n.Unlock()
+			out, e = n.gpuAPI(r.Context(), op, v)
 		}
 	default:
 		w.WriteHeader(404)

@@ -126,12 +126,12 @@ func (n *Node) receipt(p string, w Shard) {
 		n.persist()
 	}
 }
-func (n *Node) provide(p string, w Shard) Message {
+func (n *Node) provide(p string, w Shard, want string) Message {
 	if !w.valid() {
 		return Message{Error: "manifest"}
 	}
 	n.Lock()
-	if !n.allowed(p) || n.mode != "on" || n.active > 0 || n.ctx.Err() != nil {
+	if want != "" && n.cfg.Engine != want || !n.allowed(p) || n.mode != "on" || n.active > 0 || n.ctx.Err() != nil {
 		n.Unlock()
 		return Message{Error: "unavailable"}
 	}
@@ -173,6 +173,11 @@ func (n *Node) provide(p string, w Shard) Message {
 		n.Lock()
 		if ctx.Err() == nil {
 			n.pending = t
+			n.gpu.job = "queued"
+			select {
+			case n.gpu.notify <- struct{}{}:
+			default:
+			}
 		}
 		n.Unlock()
 		select {
@@ -190,6 +195,14 @@ func (n *Node) provide(p string, w Shard) Message {
 	n.Lock()
 	defer n.Unlock()
 	defer cancel()
+	if gpuEngine(cfg.Engine) && epoch == n.epoch {
+		if ctx.Err() != nil {
+			n.gpuLog("tile-cancelled")
+			n.gpu.job = "cancelled"
+		} else {
+			n.gpu.job = "sent"
+		}
+	}
 	n.pending = nil
 	n.owner = ""
 	n.began = 0
@@ -213,14 +226,14 @@ func (n *Node) provide(p string, w Shard) Message {
 	}
 	e.Digest = digest(b)
 	n.event(e)
-	return Message{Kind: "result", Credit: credit, Work: &w, Pixels: b, MS: elapsed}
+	return Message{Kind: "result", Info: &Info{Engine: cfg.Engine}, Credit: credit, Work: &w, Pixels: b, MS: elapsed}
 }
 func (n *Node) submit(m Manifest) (string, error) {
 	return n.schedule(m, Plan{})
 }
 func (n *Node) schedule(m Manifest, plan Plan) (string, error) {
 	switch plan.Mode {
-	case "", "remote", "cpu", "hybrid", "local", "webgpu":
+	case "", "remote", "cpu", "hybrid", "local", "webgpu", "webgl2":
 	default:
 		return "", fmt.Errorf("mode")
 	}
@@ -326,7 +339,7 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 				ids := []string{}
 				if j.Mode != "local" {
 					for _, i := range n.peers() {
-						if !i.Authorized || i.Mode != "on" || ((j.Mode == "cpu" || j.Mode == "webgpu") && i.Engine != j.Mode) {
+						if !i.Authorized || i.Mode != "on" || ((j.Mode == "cpu" || gpuEngine(j.Mode)) && i.Engine != j.Mode) {
 							continue
 						}
 						permitted := len(j.Targets) == 0
@@ -384,7 +397,14 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 				if p == "local" {
 					r = Message{Kind: "result", Work: &w, Pixels: render(ctx, w, 100)}
 				} else {
-					r, e = n.exchange(ctx, id, Message{Kind: "render", Work: &w})
+					q := Message{Kind: "render", Work: &w}
+					if gpuEngine(j.Mode) || j.Mode == "cpu" {
+						q.Info = &Info{Engine: j.Mode}
+					}
+					r, e = n.exchange(ctx, id, q)
+					if q.Info != nil && ((r.Info != nil && r.Info.Engine != j.Mode) || (gpuEngine(j.Mode) && r.Info == nil)) {
+						e = fmt.Errorf("backend mismatch")
+					}
 				}
 				ok := e == nil && r.Kind == "result" && r.Work != nil && *r.Work == w && len(r.Pixels) == 32*w.Size && bytes.Equal(render(ctx, w, 100), r.Pixels)
 				n.Lock()
@@ -392,6 +412,8 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 				ev := Event{Direction: "out", Job: j.ID, Peer: p, Y: y, Attempt: attempt, MS: time.Since(start).Milliseconds(), Engine: n.infos[p].Engine}
 				if p == "local" {
 					ev.Engine = "cpu"
+				} else if r.Info != nil && (gpuEngine(r.Info.Engine) || r.Info.Engine == "cpu") {
+					ev.Engine = r.Info.Engine
 				}
 				ms := float64(ev.MS + 1)
 				if !ok {

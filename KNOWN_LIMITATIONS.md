@@ -1,3 +1,14 @@
+## v0.1.0-alpha.5b · GPU Fix, WebGL2 Backend & Stability Update
+
+Private pretest based exclusively on v0.1.0-alpha.4 (9851dfb). No public release.
+
+- Dedicated browser worker per activation with a verified tile, revision guard, four-second heartbeat, event-driven task delivery, bounded diagnostics and explicit restart.
+- CPU, WebGPU and WebGL2 sharing, separate grants, remote engine filters, CPU verification and mixed scheduling. No automatic software switch. Existing both grants exclude WebGL2.
+- Device/context loss and local communication failures have separate reasons. Background visibility no longer calls Pause. Redact Station endpoints in Test Center exports.
+- Windows x64 cross-build only. Hardware GPU, RDP and Internet validation pending. Read [field guide and QA](PRETEST.txt) first. Prior release documentation and screenshots below are historical.
+
+---
+
 # GRGPU ∞ · KNOWN LIMITATIONS
 
 Trusted private testing only. Unsigned. No public infrastructure. GO-2024-3218 remains open.

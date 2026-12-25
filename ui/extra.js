@@ -22,7 +22,7 @@ $('join').onclick=()=>dialog(tr('Σύνδεση','Connect'),tr('Βάλε το ID
 })
 $('acl').onclick=()=>{
  const ids=[...new Set([...(state.Peers||[]).map(p=>p.ID),...Object.keys(state.Rules)])]
- dialog(tr('Άδειες κόμβων','Peer permissions'),tr('Έλεγξε το πλήρες ID πριν την έγκριση. Απαιτείται και Έναρξη. Οι άδειες παραμένουν μετά τη Διακοπή.','Verify the full ID before approval. Start is also required. Grants survive Stop.')+'<p><select id="pick">'+ids.map(x=>'<option value="'+esc(x)+'">'+short(x)+'</option>').join('')+'<option value="">+ ID</option></select></p><textarea id="peerid"></textarea><p id="rule"></p><select id="op"><option value="grant">'+tr('Έγκριση','Grant')+'</option><option value="revoke">'+tr('Ανάκληση','Revoke')+'</option><option value="block">'+tr('Αποκλεισμός','Block')+'</option></select><select id="scope"><option>cpu</option><option>webgpu</option><option value="both">CPU + WebGPU</option></select>'+duration.replace('</select>','<option value="0">'+tr('Μόνιμα','Permanent')+'</option></select>'),tr('Εφαρμογή','Apply'),()=>api($('op').value,{ID:$('peerid').value.trim(),Seconds:+$('duration').value,Engine:$('scope').value}))
+ dialog(tr('Άδειες κόμβων','Peer permissions'),tr('Έλεγξε το πλήρες ID πριν την έγκριση. Απαιτείται και Έναρξη. Οι άδειες παραμένουν μετά τη Διακοπή.','Verify the full ID before approval. Start is also required. Grants survive Stop.')+'<p><select id="pick">'+ids.map(x=>'<option value="'+esc(x)+'">'+short(x)+'</option>').join('')+'<option value="">+ ID</option></select></p><textarea id="peerid"></textarea><p id="rule"></p><select id="op"><option value="grant">'+tr('Έγκριση','Grant')+'</option><option value="revoke">'+tr('Ανάκληση','Revoke')+'</option><option value="block">'+tr('Αποκλεισμός','Block')+'</option></select><select id="scope"><option>cpu</option><option>webgpu</option><option>webgl2</option><option value="all">CPU + WebGPU + WebGL2</option><option value="both">CPU + WebGPU</option></select>'+duration.replace('</select>','<option value="0">'+tr('Μόνιμα','Permanent')+'</option></select>'),tr('Εφαρμογή','Apply'),()=>api($('op').value,{ID:$('peerid').value.trim(),Seconds:+$('duration').value,Engine:$('scope').value}))
  $('pick').onchange=()=>{const x=$('peerid').value=$('pick').value,r=state.Rules[x];$('rule').textContent=!r?'—':r.Block?tr('Αποκλεισμός','Blocked'):r.Engine+' · '+(r.Until?new Date(r.Until*1000).toLocaleString():'∞')}
  $('pick').onchange()
 }
@@ -33,7 +33,7 @@ const checks='Discovery Infrastructure Hardware CPU RAM VRAM Backend WebGPU WebG
 async function check(k,s){
  const h=s.Self.HW,ps=s.Peers||[],pass=x=>['PASS',x],warn=x=>['WARNING',x],na=['NOT SUPPORTED','—'],skip=['NOT TESTED','requires route evidence or eligible peer']
  if(k==='Discovery')return [s.Hits||s.PEX?'PASS':'NOT TESTED','DHT '+s.DHT+' · PEX '+s.PEX+' · mDNS '+(s.LAN?'on':'off')]
- if(k==='Infrastructure'){const a=await api('network'),list=a.Stations||[];return !list.length?['NOT TESTED','No station / Χωρίς υποδομή']:list.some(x=>x.Health.startsWith('Online'))?pass(list.map(x=>x.Role+' '+x.Health).join(' · ')):warn('No verified route / Χωρίς επιβεβαιωμένη διαδρομή')}
+ if(k==='Infrastructure'){const a=await api('network'),list=a.Stations||[];return !list.length?['NOT TESTED','No station / Χωρίς υποδομή']:list.some(x=>x.Health.startsWith('Online'))?pass(list.map(x=>x.Role+' '+(x.Health.startsWith('Online')?'Online':'Offline')).join(' · ')):warn('No verified route / Χωρίς επιβεβαιωμένη διαδρομή')}
  if(k==='Hardware')return h.CPU?pass(h.Threads+' threads'):na
  if(k==='CPU'){
   let count=0
@@ -47,8 +47,8 @@ async function check(k,s){
  if(k==='RAM'||k==='VRAM')return h[k]?pass(h[k]+' MiB'):na
  if(k==='Backend')return navigator.gpu?warn('WebGPU API only · GPU unconfirmed'):pass('CPU only')
  if(k==='WebGL2'||k==='WebGPU'){
-  if(s.Self.Engine==='webgpu'&&s.Self.Mode==='on')return ['SKIPPED','busy']
-  const result=k==='WebGL2'?glBenchmark():await benchmark()
+  if(s.Self.Engine!=='cpu'&&s.Self.Mode==='on')return ['SKIPPED','busy']
+  const result=k==='WebGL2'?await glBenchmark():await benchmark()
   return warn((/swiftshader|llvmpipe|fallback|software|lavapipe|warp/i.test(result)?'software':'physical adapter unconfirmed')+' · pixel check PASS '+(result.match(/\d+\.\d+ ms/)?.[0]||''))
  }
  if(k==='Heap')return pass((await api('memory'))+' B Go heap')

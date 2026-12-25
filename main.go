@@ -31,7 +31,7 @@ import (
 	"time"
 )
 
-const version = "0.1.0-alpha.4"
+const version = "0.1.0-alpha.5b"
 
 var dir = flag.String("dir", "", "private data directory")
 var listen = flag.String("listen", "/ip4/0.0.0.0/tcp/0", "TCP multiaddress")
@@ -78,6 +78,7 @@ type Node struct {
 	wake                    chan struct{}
 	pending                 *Task
 	lastGPU                 time.Time
+	gpu                     gpuState
 	hits, pexHits           int
 	mdnsOK                  bool
 }
@@ -136,7 +137,7 @@ func main() {
 	}
 	must(os.MkdirAll(*dir, 0700))
 	if flag.Arg(0) == "help" {
-		fmt.Println("GRGPU Genesis P2P 0.1.0-alpha.4\n  grgpu -open  |  grgpu demo  |  grgpu -h\n  grgpu [flags] status | open | link | invite | code | join - | meet - | connect MULTIADDR\n  grgpu [flags] start - | pause | resume | stop | submit - | pause-job | resume-job | cancel | quit\n  - as input reads one JSON value from stdin. Never share link, invite or connection code publicly.")
+		fmt.Println("GRGPU Genesis P2P 0.1.0-alpha.5b\n  grgpu -open  |  grgpu demo  |  grgpu -h\n  grgpu [flags] status | open | link | invite | code | join - | meet - | connect MULTIADDR\n  grgpu [flags] start - | pause | resume | stop | submit - | pause-job | resume-job | cancel | quit\n  - as input reads one JSON value from stdin. Never share link, invite or connection code publicly.")
 		return
 	}
 	if flag.Arg(0) == "demo" {

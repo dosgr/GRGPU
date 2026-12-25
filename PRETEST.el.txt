@@ -1,0 +1,161 @@
+GRGPU ∞ — Global Resources GPU — The BitTorrent of Computing Power
+v0.1.0-alpha.5b · GPU Fix, WebGL2 Backend & Stability Update
+Ιδιωτική δοκιμή Windows x64 · 25 Δεκεμβρίου 2026
+Βάση v0.1.0-alpha.4 · 9851dfbb0ab0cf15374b1ca6525f0fe23a709549
+
+1. Τι βρήκαμε
+
+Ο τοπικός έλεγχος της alpha.4 εκτελούσε έναν σταθερό υπολογισμό 8192 pixel. Δεν δοκίμαζε διαρκή επικοινωνία, δικαιώματα, ουρά απομακρυσμένων τμημάτων ή επιστροφή PNG. Στο ui/app.js το gpuLoop έριχνε σφάλμα όταν document.hidden ήταν true. Το κοινό catch για κρυφή καρτέλα, αποτυχία API και σφάλμα GPU καλούσε action('pause'). Στο hardware.go αυτή η εντολή σημαίνει manual. Το ανεξάρτητο όριο heartbeat ήταν 4 s και είχε διαφορετική αιτιολογία.
+
+Σε Linux με Chromium και SwiftShader η αμετάβλητη alpha.4 πέρασε απομακρυσμένο WebGPU 8/8 και παρέμενε on μετά από 61 s. Η ελεγχόμενη αλλαγή της τιμής document.hidden σε true έδωσε paused manual. Πρόκειται για αναπαραγωγή με προσομοίωση της ορατότητας. Δεν τεκμηριώθηκε σταθερό όριο 60 s ούτε ο συγκεκριμένος εκλυτικός παράγοντας στους υπολογιστές Windows. Η αρχική ένδειξη είχε χάσει αυτή την πληροφορία.
+
+2. Αλλαγές
+
+Ο browser εκτελεί τον σταθερό αλγόριθμο σε Dedicated Worker. Η τοπική δοκιμή και ο πάροχος χρησιμοποιούν την ίδια υλοποίηση. Η έναρξη κάνει νέο έλεγχο στον ίδιο worker που θα λάβει εργασία. Το WebGPU χρησιμοποιεί WGSL. Το WebGL2 χρησιμοποιεί OffscreenCanvas, ακέραιο fragment shader, δυναμικό μέγεθος, μετατόπιση γραμμής και επαναλήψεις, ανάγνωση RGBA και εξαγωγή ενός byte ανά pixel. Ο αιτών επανυπολογίζει όλα τα byte με CPU και συναρμολογεί PNG. Δεν μεταφέρεται κώδικας από τον αιτούντα.
+
+Η τοπική σύνοδος worker συνδέεται με συγκεκριμένο backend, γενιά ελέγχου και τυχαίο αναγνωριστικό. Η αλλαγή παρόχου ακυρώνει παλιές απαντήσεις. Η αναμονή στο τοπικό API διαρκεί έως 1 s και ξυπνά με νέο τμήμα. Παραμένουν ενεργά το watchdog 4 s, η θερμική προστασία όταν έχει οριστεί, το ημερήσιο όριο εκτιμώμενων Wh, η ανάκληση, η ακύρωση και η μείωση ρυθμού. Η παύση δεν εξαρτάται από focus ή visibility. Ο browser ή το λειτουργικό μπορεί να αναστείλει πραγματικά τον worker. Τότε απαιτείται ρητή Συνέχεια με νέο έλεγχο. Εντολές που έχουν ήδη σταλεί στην GPU μπορεί να ολοκληρωθούν, αλλά ακυρωμένο αποτέλεσμα δεν γίνεται δεκτό.
+
+Δεν άλλαξε το αναγνωριστικό πρωτοκόλλου P2P, η σύζευξη ή ο κώδικας Station. Για ρητή επιλογή μηχανής χρησιμοποιείται το υπάρχον πεδίο Info.Engine στην ανάθεση και στην απάντηση. Χρησιμοποίησε alpha.5b και στα δύο άκρα. Η παλιά άδεια both παραμένει CPU + WebGPU. Για WebGL2 δώσε ρητά webgl2 ή τη νέα τριπλή άδεια all. Σε νέα δοκιμή προτίμησε άδεια μίας μηχανής μικρής διάρκειας.
+
+3. Δοκιμή σε Α και Β
+
+Α. Windows 10, Ryzen 7 1700X, GT 730 4 GB. Αυτός θα δίνει GPU.
+Β. Windows 11 σε VirtualBox, Microsoft Basic Display Adapter. Αυτός θα ζητά GPU. Δεν χρειάζεται να περάσει ο Β τοπικό τεστ GPU για να ζητήσει απομακρυσμένη εργασία.
+
+• Σταμάτησε την προηγούμενη εφαρμογή με Έξοδο. Φύλαξε τον παλιό φάκελο και αντέγραψε το ZIP σε νέο προσωπικό φάκελο ανά PC. Το εκτελέσιμο είναι ανυπόγραφο. Έλεγξε το SHA256SUMS.txt με Get-FileHash πριν την εκτέλεση. Μην αντιγράψεις το data του ενός PC στον άλλο. Άνοιξε START.bat και επιβεβαίωσε την ένδειξη alpha.5b. Κράτησε ανοιχτό το παράθυρο του παρόχου.
+• Χρησιμοποίησε την ίδια εγκεκριμένη ιδιωτική διαδρομή Station/Relay της alpha.4. Με νέο data θα δημιουργηθεί νέο ID. Στείλε ιδιωτικά ID και πλήρη προσωρινό κωδικό. Έλεγξε τα ID και τη διαδρομή Relay ή Direct. Δεν χρειάζεται αλλαγή firewall ή αυτόματο άνοιγμα θύρας για τη συγκεκριμένη δοκιμή μέσω ήδη προσβάσιμου Relay.
+• Έλεγξε πρώτα CPU και προς τις δύο κατευθύνσεις. Στον πάροχο επίλεξε cpu στις Άδειες κόμβων, Έναρξη και επιβεβαίωση. Στον αιτούντα επίλεξε νέα εργασία CPU swarm, 512 × 512 και 256 επαναλήψεις. Αναμένονται 16/16 και PNG. Αντέστρεψε τους ρόλους. Σταμάτησε την παροχή CPU πριν αλλάξεις μηχανή.
+• Στον Α χρησιμοποίησε ενημερωμένο Edge ή Chrome στην τοπική συνεδρία. Έλεγξε χωριστά Δοκιμή WebGPU και Δοκιμή WebGL2. Ένδειξη PASS σημαίνει σωστά pixel. Η ένδειξη hardware-reported είναι αναφορά του browser, χωρίς ανεξάρτητη πιστοποίηση φυσικής εκτέλεσης. Επιβεβαίωσε το όνομα προσαρμογέα και τη δραστηριότητα της σωστής GPU στη Διαχείριση Εργασιών. Αν γράφει software, SwiftShader, WARP ή unconfirmed, ακύρωσε για δοκιμή φυσικής GPU. Μην ενεργοποιήσεις πειραματικά flags. Αν γράφει unsupported, δοκίμασε το άλλο backend χειροκίνητα.
+• Στον Α δώσε στον Β άδεια webgpu, επίλεξε GPU — WebGPU, όρισε συντηρητικό ποσοστό και όρια, πάτησε Έναρξη. Στον Β διάλεξε ρητά GPU — WebGPU και μόνο τον Α. Δοκίμασε 256 × 256 με 128 επαναλήψεις, έπειτα 512 × 512 με 256. Απόφυγε το γενικό Remote swarm για αυτή τη μέτρηση επειδή μπορεί να συμμετάσχει CPU.
+• Περίμενε 90 s χωρίς εργασία. Κάνε νέα ανάθεση. Άλλαξε ενεργό παράθυρο για 90 s, δοκίμασε νέα εργασία, έπειτα ελαχιστοποίησε για 90 s και επανάλαβε. Έλεγξε Παύση, Συνέχεια, διακοπή στη μέση και νέα έναρξη. Δοκίμασε ιδιωτικά αποσύνδεση και επανασύνδεση του Β. Κάνε χωριστή δοκιμή RDP μόνο αν έχεις εναλλακτική πρόσβαση. Μετά από αλλαγή προσαρμογέα σταμάτησε και έλεγξε ξανά τη μηχανή πριν συνεχίσεις.
+• Σταμάτησε, δώσε στον Β άδεια webgl2 και επανάλαβε με GPU — WebGL2 στα δύο μενού. Με δύο μόνο PC μπορείς να δοκιμάσεις Hybrid με τοπική CPU του Β και απομακρυσμένο Α. Για δύο απομακρυσμένους παρόχους απαιτείται τρίτος κόμβος.
+• Σε σφάλμα πάτησε Εξαγωγή διάγνωσης GPU στον Α πριν από επανεκκίνηση. Σημείωσε χωριστά λειτουργικό, έκδοση browser, αν ήταν RDP, διαδρομή, backend, αναλογία τμημάτων και χρόνο. Η αναφορά περιέχει τις τελευταίες 24 μεταβάσεις ανά πηγή της τρέχουσας συνεδρίας. Έλεγξέ την πριν τη στείλεις. Ποτέ κλειδιά, ID, κάρτες, κωδικούς, URL διαχείρισης ή φακέλους data.
+
+4. Ερμηνεία
+
+manual σημαίνει ρητό αίτημα παύσης. heartbeat-timeout σημαίνει ότι ο τοπικός worker δεν επικοινώνησε εγκαίρως. Δεν αποδεικνύει βλάβη της κάρτας ή διακοπή Internet. device-lost και context-lost δηλώνουν απώλεια WebGPU και WebGL2 αντίστοιχα. local-api σημαίνει αποτυχία επικοινωνίας browser και τοπικού client. Κλείσε διπλά παράθυρα, επανάφερε την εφαρμογή και δοκίμασε Συνέχεια. Σε thermal ή energy έλεγξε ψύξη, μετρήσεις και όρια. Μην παρακάμπτεις την προστασία. Η απουσία αισθητήρα με ενεργό θερμικό όριο εμποδίζει την εκτέλεση. Το ποσοστό είναι ρύθμιση χρόνου και τα Wh εκτίμηση με βάση δηλωμένα W.
+
+Μόνο έμπιστες ιδιωτικές ομάδες. Παραμένει η προειδοποίηση GO-2024-3218 της βάσης. Βλ. SECURITY.el.md. Δεν έγινε δημοσίευση ούτε εγκατάσταση υποδομής.
+
+Λυκούργος Κεκεμπάνος · GPT · AUTHORS.md · Κώδικας AGPL v3 · Τεκμηρίωση CC BY-SA 4.0
+
+Καταγραφή δοκιμών · Linux x64, Go 1.27.5, Chrome headless shell 159.0.8154.112. Χωριστές εγγενείς διεργασίες σε loopback. Αποκλειστικά λογισμικό SwiftShader. Δεν εκτελέστηκε Windows ή φυσική GPU.
+
+Στην αρχική άμεση δοκιμή ολοκληρώθηκαν 28 απομακρυσμένες εργασίες σε 69,1 s με ξεχωριστή καρτέλα και προσομοίωση document.hidden. Σε επόμενη δοκιμή μέσω υποχρεωτικού Station ολοκληρώθηκαν 34 σε 68,3 s. Δύο αναπτυξιακές δοκιμές συνάντησαν reset σε τοπική ανάγνωση HTTP status, η μία μετά από ανάκτηση WebGL2. Δεν διαπιστώθηκε κατάρρευση παρόχου. Ο τελικός client διαβάζει πλήρως το περιορισμένο σώμα του αιτήματος status πριν απαντήσει. Χαμένη ανάγνωση του worker μπορεί να επαναληφθεί μία φορά. Το τεστ καταγράφει τυχόν επανάληψη status. Η ακριβής αιτία των προηγούμενων reset παραμένει ανεπιβεβαίωτη.
+
+Οι έλεγχοι κάλυψαν λήξη συνεδρίας, παλιές απαντήσεις, άρνηση αυτόματης χρήσης λογισμικού, όριο θερμοκρασίας και απουσία αισθητήρα, εξάντληση προϋπολογισμού, άρνηση χωρίς άδεια, λήξη, ανάκληση, αποκλεισμό, ενεργή διακοπή, επαναχρησιμοποίηση πρόσκλησης, αμφίδρομη CPU 16/16, αποχώρηση παρόχου με επανάληψη, επανασύνδεση, εφεδρικό Station, σύντομο και πλήρη κωδικό. Τα όρια ελέγχθηκαν με ελεγχόμενες εισόδους χωρίς πραγματική θέρμανση ή μέτρηση ρεύματος. Πέρασαν το GUI και πέντε εξαγωγές Test Center κατά την ανάπτυξη. Το παλιό τεστ προσαρμόστηκε στην ήδη ανοιχτή ενότητα υποδομής και στο κείμενο κωδικού αντί QR. Διορθώθηκε έκθεση διεύθυνσης Station στην αναφορά. Ακολουθούν επιλεγμένα πραγματικά αποτελέσματα. Οι αριθμοί μετά τα τμήματα στο τεστ GPU είναι ms εργασίας του αιτούντος. Δεν αποτελούν μετρήσεις Internet ή εγγύηση πολύωρης λειτουργίας.
+
+reg3
+unit+vet PASS
+join 0
+permissions 0
+mesh 0
+station 0
+meet 0
+
+fgjoin
+PASS: ID restriction, timeout, withdrawal, replay
+PASS: independent private networks, invite, restart, connected with sharing off
+
+fgpermissions
+PASS HTTP token/origin/host, no grant, wrong engine, expiry, block, active revoke, active stop
+
+fgmesh
+binary {"bytes": 26738848, "host": "Linux-6.18.64-x86_64-with-glibc2.41"}
+transport "/tls/1.0.0"
+bidirectional [{"image": "ba16d274e9d63be4b0ccacc71bee7ee60667b713e8c527f771d2ebc2d89c22d0", "tiles": 16, "providers": 1, "retry": 0, "ms": 333, "wall_ms": 353}, {"image": "ba16d274e9d63be4b0ccacc71bee7ee60667b713e8c527f771d2ebc2d89c22d0", "tiles": 16, "providers": 1, "retry": 0, "ms": 318, "wall_ms": 331}]
+swarm {"image": "d98a821692c908ddc14b4ed0496a440f7275f102f6b430a77f662fd80aabb7bf", "tiles": 32, "providers": 2, "retry": 0, "ms": 1184, "wall_ms": 1215}
+failover {"image": "e72f865f3df235e4f6d404820f3af245b63eed5bf8bf772c7ec7fc7d8da4f727", "tiles": 32, "providers": 2, "retry": 1, "ms": 3393, "wall_ms": 3493}
+rejoined {"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 2, "retry": 0, "ms": 30, "wall_ms": 46}
+discovery {"Hits": 5, "DHT": 6, "PEX": 12}
+traffic_A {"TotalIn": 3216700, "TotalOut": 415166, "RateIn": 324160.0391226114, "RateOut": 5767.495085222913}
+credits_A [20, 80]
+PASS "real TCP loopback, CPU"
+
+fgstation
+Route relay relay
+relay_bidirectional [{"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 1, "retry": 0, "ms": 146, "wall_ms": 179}, {"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 1, "retry": 0, "ms": 142, "wall_ms": 175}]
+Primary loss confirmed
+backup bundle {"image": "7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d", "tiles": 8, "providers": 1, "retry": 0, "ms": 85, "wall_ms": 128}
+direct preferred PASS
+integrated PASS
+RSS_MB [9.74, 11.65]
+
+fgmeet
+full code PASS relay
+short code PASS relay
+fixed port PASS 45117
+
+gpu4
+local ['cpu'] 16 292
+webgl2 webgl2 · ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) · software · 8192 px · 830.30 ms · PASS
+webgl2 ['webgl2'] 16 1411
+webgl2 ['webgl2'] 16 796
+webgpu webgpu · google swiftshader fallback · software · 8192 px · 19.70 ms · PASS
+webgpu ['webgpu'] 16 486
+webgpu ['webgpu'] 16 460
+Station forced relay PASS
+remote ['cpu', 'webgl2', 'webgpu'] 16 321
+hybrid ['cpu', 'webgl2', 'webgpu'] 16 173
+webgl2 ['webgl2'] 16 519
+webgpu ['webgpu'] 16 498
+webgl2 ['webgl2'] 16 520
+webgpu ['webgpu'] 16 629
+webgl2 ['webgl2'] 16 463
+webgpu ['webgpu'] 16 424
+webgl2 ['webgl2'] 16 526
+webgpu ['webgpu'] 16 497
+webgl2 ['webgl2'] 16 449
+webgpu ['webgpu'] 16 433
+webgl2 ['webgl2'] 16 471
+webgpu ['webgpu'] 16 573
+webgl2 ['webgl2'] 16 712
+webgpu ['webgpu'] 16 676
+webgl2 ['webgl2'] 16 663
+webgpu ['webgpu'] 16 659
+webgl2 ['webgl2'] 16 480
+webgpu ['webgpu'] 16 486
+webgl2 ['webgl2'] 16 576
+webgpu ['webgpu'] 16 574
+webgl2 ['webgl2'] 16 494
+webgpu ['webgpu'] 16 463
+webgl2 ['webgl2'] 16 476
+webgpu ['webgpu'] 16 523
+webgl2 ['webgl2'] 16 1179
+webgpu ['webgpu'] 16 735
+webgl2 ['webgl2'] 16 661
+webgpu ['webgpu'] 16 470
+webgl2 ['webgl2'] 16 571
+webgpu ['webgpu'] 16 714
+webgl2 ['webgl2'] 16 713
+webgpu ['webgpu'] 16 593
+webgl2 ['webgl2'] 16 669
+webgpu ['webgpu'] 16 583
+webgl2 ['webgl2'] 16 567
+webgpu ['webgpu'] 16 468
+webgl2 ['webgl2'] 16 625
+webgpu ['webgpu'] 16 446
+webgl2 ['webgl2'] 16 543
+webgpu ['webgpu'] 16 483
+webgl2 ['webgl2'] 16 616
+webgpu ['webgpu'] 16 507
+soak PASS 42 67.2
+loss recovery PASS webgl2
+webgl2 ['webgl2'] 16 509
+recovery, export, stop PASS webgl2
+loss recovery PASS webgpu
+webgpu ['webgpu'] 16 811
+recovery, export, stop PASS webgpu
+
+Reproduction · Αναπαραγωγή
+Go 1.27.5 · Python 3 · Playwright · Chrome headless shell
+export CGO_ENABLED=0 GOPROXY=off
+go test -mod=vendor -trimpath ./...
+go vet -mod=vendor ./...
+go build -mod=vendor -trimpath -buildvcs=false -ldflags "-s -w" -o grgpu .
+go build -mod=vendor -trimpath -buildvcs=false -ldflags "-s -w" -o station ./cmd/station
+GOOS=windows GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -ldflags "-s -w" -o grgpu.exe .
+python tests/gpu.py ./grgpu "$CH" ./station
+
+Use only in isolated automation. The test launches a software browser with reduced sandboxing.
+Μόνο σε απομονωμένο περιβάλλον αυτοματισμού. Το τεστ ανοίγει browser λογισμικού με μειωμένη απομόνωση.

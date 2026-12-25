@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id)
 let token=location.hash.slice(1)||sessionStorage.token||''
 if(token){sessionStorage.token=token;history.replaceState(null,'','/')}
-let el=localStorage.lang?localStorage.lang==='el':navigator.language.startsWith('el'), state, tab='peers', onOK,last='',timer,gpuActive=false,online=true,init=false
+let el=localStorage.lang?localStorage.lang==='el':navigator.language.startsWith('el'), state, tab='peers', onOK,last='',timer,online=true,init=false
 const tr=(a,b)=>el?a:b,esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const mib=x=>x?(x/1024).toFixed(1)+' GiB':'—',short=s=>s?s.slice(-10):'—',degrees=h=>h.Temp?h.Temp.toFixed(1)+' °C':'—'
 const mode=s=>({on:tr('Ενεργό','On'),paused:tr('Σε παύση','Paused'),off:tr('Κλειστό','Off')})[s]||'—'
@@ -35,13 +35,13 @@ function draw(){
  $('con').textContent='● '+h.OS+'  ·  '+short(me.ID)
  const cards=[
  [tr('ΣΥΝΔΕΣΕΙΣ','CONNECTED'),ps.length,on.length+' '+tr('πάροχοι','providers')],
- [tr('ΘΕΣΕΙΣ GPU / CPU','GPU / CPU SLOTS'),on.filter(p=>p.Engine==='webgpu').length+' / '+on.filter(p=>p.Engine==='cpu').length,busy.length+' '+tr('απασχολημένες','busy')],
+ [tr('ΘΕΣΕΙΣ GPU / CPU','GPU / CPU SLOTS'),on.filter(p=>['webgpu','webgl2'].includes(p.Engine)).length+' / '+on.filter(p=>p.Engine==='cpu').length,busy.length+' '+tr('απασχολημένες','busy')],
  [tr('RAM ΠΑΡΟΧΩΝ','PROVIDER RAM'),mib(on.reduce((a,p)=>a+p.HW.RAM,0)),tr('εγκατεστημένη','installed')],
  [tr('ΚΙΝΗΣΗ','TRAFFIC'),'↓ '+(t.RateIn/1024).toFixed(1),'↑ '+(t.RateOut/1024).toFixed(1)+' KiB/s'],
  ['TEST CREDITS',s.Plus-s.Minus,'+'+s.Plus+' / −'+s.Minus+' · '+tr('χωρίς αξία','no cash value')]]
  $('metrics').innerHTML=cards.map(([a,b,c])=>'<div><small>'+a+'</small><b>'+b+'</b><span>'+c+'</span></div>').join('')
  $('self').innerHTML='<b>'+tr('Το ID μου','My ID')+'</b><br><span title="'+esc(me.ID)+'">'+esc(me.ID)+'</span><br><b>'+esc(h.CPU||h.OS)+'</b><br>'+h.Threads+' threads · '+mib(h.RAM)+' RAM<br>'+esc(h.GPU||tr('Άγνωστη GPU','Unknown GPU'))+' · '+mib(h.VRAM)+' VRAM<br>'+degrees(h)+' · '+(h.Power?h.Power.toFixed(1)+' W GPU':'— W')
- $('status').textContent=mode(me.Mode)+' · '+me.Engine.toUpperCase()+' '+(me.Busy?tr('· Εκτέλεση','· Running'):'')+' '+(s.Reason||'')
+ $('status').textContent=mode(me.Mode)+' · '+me.Engine.toUpperCase()+' '+(me.Busy?tr('· Εκτέλεση','· Running'):'')+' '+reasonText(s.Reason);displayGPU(s)
  $('use').textContent=tr('Εκτίμηση','Estimate')+' '+s.UsedWh.toFixed(3)+' / '+s.Policy.Wh+' Wh · '+tr('εργασίες παρόχου','provider jobs')
  $('start').disabled=me.Mode!=='off';$('pause').disabled=me.Mode==='off';$('stop').disabled=me.Mode==='off'
  $('pause').textContent=me.Mode==='paused'?tr('Συνέχεια','Resume'):tr('Παύση','Pause')
@@ -71,25 +71,24 @@ function dialog(title,content,button,fn){
 }
 $('close').onclick=()=>$('modal').close()
 $('ok').onclick=async()=>{try{$('ok').disabled=true;await onOK();$('modal').close();await refresh()}catch(e){$('modalErr').textContent=e.message}finally{$('ok').disabled=false}}
-$('create').onclick=()=>dialog(tr('Νέα εργασία','New job'),'<h3>Mandelbrot</h3><label>'+tr('Τρόπος','Mode')+'<select id="compute"><option value="remote">'+tr('Απομακρυσμένη ομάδα','Remote swarm')+'</option><option value="local">'+tr('Μόνο τοπική CPU','Local CPU only')+'</option><option value="cpu">CPU swarm</option><option value="hybrid">'+tr('Τοπική CPU + ομάδα','Local CPU + swarm')+'</option><option value="webgpu">WebGPU β</option></select></label><p>'+tr('Προαιρετική επιλογή παρόχων','Optional provider filter')+'</p>'+(state.Peers||[]).filter(p=>p.Authorized).map(p=>'<label>'+esc(short(p.ID))+' · '+esc(p.Engine)+'<input type="checkbox" class="selected-peer" value="'+esc(p.ID)+'"></label>').join('')+'<p>'+tr('Η εικόνα χωρίζεται σε τμήματα 32 γραμμών. Ο υπολογιστής σου επανυπολογίζει κάθε τμήμα για έλεγχο. Για απομακρυσμένη εργασία χρειάζεται εγκεκριμένος πάροχος.','32-row tiles. This computer recomputes each tile for verification. Remote jobs require an approved provider.')+'</p><label>Pixels<select id="size"><option>256</option><option selected>512</option><option>1024</option></select></label><label>'+tr('Επαναλήψεις','Iterations')+'<select id="iters"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>Test credits<input type="checkbox" id="charge"></label>',tr('Ανάθεση','Submit'),async()=>{await api('dispatch',{Mode:$('compute').value,Targets:[...document.querySelectorAll('.selected-peer:checked')].map(x=>x.value),Type:'mandelbrot-i32-v1',Size:+$('size').value,Iterations:+$('iters').value,Credits:$('charge').checked});tab='out'})
+$('create').onclick=()=>dialog(tr('Νέα εργασία','New job'),'<h3>Mandelbrot</h3><label>'+tr('Τρόπος','Mode')+'<select id="compute"><option value="remote">'+tr('Απομακρυσμένη ομάδα','Remote swarm')+'</option><option value="local">'+tr('Μόνο τοπική CPU','Local CPU only')+'</option><option value="cpu">CPU swarm</option><option value="hybrid">'+tr('Τοπική CPU + ομάδα','Local CPU + swarm')+'</option><option value="webgpu">GPU — WebGPU</option><option value="webgl2">GPU — WebGL2</option></select></label><p>'+tr('Προαιρετική επιλογή παρόχων','Optional provider filter')+'</p>'+(state.Peers||[]).filter(p=>p.Authorized).map(p=>'<label>'+esc(short(p.ID))+' · '+esc(p.Engine)+'<input type="checkbox" class="selected-peer" value="'+esc(p.ID)+'"></label>').join('')+'<p>'+tr('Η εικόνα χωρίζεται σε τμήματα 32 γραμμών. Ο υπολογιστής σου επανυπολογίζει κάθε τμήμα για έλεγχο. Για απομακρυσμένη εργασία χρειάζεται εγκεκριμένος πάροχος.','32-row tiles. This computer recomputes each tile for verification. Remote jobs require an approved provider.')+'</p><label>Pixels<select id="size"><option>256</option><option selected>512</option><option>1024</option></select></label><label>'+tr('Επαναλήψεις','Iterations')+'<select id="iters"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>Test credits<input type="checkbox" id="charge"></label>',tr('Ανάθεση','Submit'),async()=>{await api('dispatch',{Mode:$('compute').value,Targets:[...document.querySelectorAll('.selected-peer:checked')].map(x=>x.value),Type:'mandelbrot-i32-v1',Size:+$('size').value,Iterations:+$('iters').value,Credits:$('charge').checked});tab='out'})
 $('start').onclick=()=>{if(!$('settings').reportValidity())return
  const p={Duty:+$('duty').value,Temp:+$('temp').value,Wh:+$('wh').value,Watts:+$('watts').value,Engine:$('engine').value,Credits:$('credits').checked}
- dialog(tr('Άδεια διαμοιρασμού','Allow sharing'),'<p>'+tr('Επιτρέπεις στα εγκεκριμένα μέλη της ομάδας να εκτελούν Mandelbrot στη συσκευή σου μέχρι να επιλέξεις Διακοπή ή να κλείσεις τον κόμβο. Το κλείσιμο του παραθύρου δεν τερματίζει την υπηρεσία.','Allow approved group members to render Mandelbrot here until Stop or Quit. Closing this window does not stop the node.')+'</p><b>'+p.Engine+' · '+p.Duty+'% · '+p.Wh+' Wh · '+(p.Temp?p.Temp+' °C':tr('χωρίς θερμικό όριο','no thermal limit'))+'</b><p>'+tr('Εκτίμηση ενέργειας βάσει ισχύος που όρισες. Το όριο χρόνου δεν εγγυάται ποσοστό GPU.','Energy is estimated from your watt setting. Duty cycle does not guarantee GPU utilization.')+'</p>',tr('Επιτρέπω','Allow'),async()=>{if(p.Engine==='webgpu'){await gpuStart()}await api('start',p)})}
-$('pause').onclick=async()=>{try{if(state.Self.Mode==='paused'&&state.Policy.Engine==='webgpu')await gpuStart();await action(state.Self.Mode==='paused'?'resume':'pause')}catch(e){alertText(e.message)}}
-$('stop').onclick=()=>{gpuActive=false;action('stop')}
+ dialog(tr('Άδεια διαμοιρασμού','Allow sharing'),'<p>'+tr('Επιτρέπεις στα εγκεκριμένα μέλη της ομάδας να εκτελούν Mandelbrot στη συσκευή σου μέχρι να επιλέξεις Διακοπή ή να κλείσεις τον κόμβο. Το κλείσιμο του παραθύρου δεν τερματίζει την υπηρεσία.','Allow approved group members to render Mandelbrot here until Stop or Quit. Closing this window does not stop the node.')+'</p><b>'+p.Engine+' · '+p.Duty+'% · '+p.Wh+' Wh · '+(p.Temp?p.Temp+' °C':tr('χωρίς θερμικό όριο','no thermal limit'))+'</b><p>'+tr('Εκτίμηση ενέργειας βάσει ισχύος που όρισες. Το όριο χρόνου δεν εγγυάται ποσοστό GPU.','Energy is estimated from your watt setting. Duty cycle does not guarantee GPU utilization.')+'</p>',tr('Επιτρέπω','Allow'),async()=>{if(['webgpu','webgl2'].includes(p.Engine))await gpuStart(p);else await api('start',p)})}
+$('pause').onclick=async()=>{
+ const resume=state.Self.Mode==='paused'
+ try{
+  if(resume&&state.Policy.Engine!=='cpu')await gpuStart(state.Policy,true)
+  else await api(resume?'resume':'pause')
+  if(!resume)disposeGPU()
+  await refresh()
+ }catch(e){alertText(e.message)}
+}
+$('stop').onclick=async()=>{await action('stop');disposeGPU()}
+$('gpuExport').onclick=gpuExport
 $('hold').onclick=()=>action(state.Paused?'resume-job':'pause-job')
 $('cancel').onclick=()=>action('cancel')
 $('quit').onclick=()=>dialog(tr('Τερματισμός κόμβου','Quit node'),'<p>'+tr('Διακοπή και των δύο ρόλων.','Stop both roles.')+'</p>',tr('Έξοδος','Quit'),async()=>{await api('quit');setTimeout(()=>window.close(),450)})
-async function gpuStart(){
- if(!gpuPipeline)$('gpuReport').textContent=await benchmark()
- await api('gpu');if(!gpuActive){gpuActive=true;gpuLoop()}
-}
-async function gpuLoop(){
- if(!gpuActive)return
- try{if(document.hidden)throw Error('WebGPU paused')
- const t=await api('gpu');if(t){const b=await tile(t.Work);await api('gpu-result',{ID:t.ID,Pixels:btoa(String.fromCharCode(...b))})}
- setTimeout(gpuLoop,220)}catch(e){gpuActive=false;$('gpuReport').textContent=e.message;await action('pause')}
-}
 $('test').onclick=async()=>{try{$('gpuReport').textContent='WebGPU…';$('gpuReport').textContent=await benchmark()}catch(e){$('gpuReport').textContent=e.message}}
 lang()
 if(!token){
@@ -98,4 +97,4 @@ if(!token){
 refresh();timer=setInterval(refresh,1500)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 
-$('gl').onclick=()=>{try{$('gpuReport').textContent=glBenchmark()}catch(e){$('gpuReport').textContent=e.message}}
+$('gl').onclick=async()=>{try{$('gpuReport').textContent=await glBenchmark()}catch(e){$('gpuReport').textContent=e.message}}

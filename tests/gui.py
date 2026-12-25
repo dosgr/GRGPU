@@ -26,9 +26,9 @@ try:
         p.screenshot(path='/tmp/greek.png',full_page=True)
         p.click('#lang');p.click('[data-tab=peers]')
         p.screenshot(path='/tmp/english.png',full_page=True)
-        p.click('#infra');p.wait_for_selector('#cards');p.screenshot(path='/tmp/infra.png');p.click('#inside summary');p.click('#offer');p.wait_for_selector('#privateCard');p.click('#endoffer');p.wait_for_selector('#offer:enabled');p.click('#close')
+        p.click('#infra');p.wait_for_selector('#cards');p.screenshot(path='/tmp/infra.png');p.click('#offer');p.wait_for_selector('#privateCard');p.click('#endoffer');p.wait_for_selector('#offer:enabled');p.click('#close')
         p.click('#invite');p.click('#ok');p.wait_for_selector('#ticket')
-        assert p.locator('#inside img').count()==1
+        assert p.input_value('#ticket') and p.locator('#inside textarea').first.input_value()==a.id
         p.click('#close');p.click('#more');p.click('#retract');p.click('#more')
         p.click('#acl');p.wait_for_selector('#pick');p.click('#close')
         p.click('#lab');p.click('#alltests');p.wait_for_selector('#progressTest:text("Power")',timeout=40000)
@@ -51,11 +51,12 @@ try:
         p.screenshot(path='/tmp/mobile.png',full_page=True)
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print('GUI PASS')
-        p.click('#gl');print('GL test:',p.inner_text('#gpuReport'));p.click('#test')
+        p.click('#gl');p.wait_for_selector('#gpuReport:text("PASS")');print('GL test:',p.inner_text('#gpuReport'));p.click('#test')
         p.wait_for_timeout(2500)
         result=p.inner_text('#gpuReport')
         print('adapter test:',result,flush=True)
         if 'PASS' in result:
+            p.on('dialog',lambda dialog:dialog.accept())
             p.select_option('#engine','webgpu')
             p.click('#start');p.click('#ok')
             p.wait_for_selector('#stop:enabled')
