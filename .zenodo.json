@@ -1,0 +1,30 @@
+{
+  "title": "GRGPU ∞ — Global Resources GPU",
+  "upload_type": "software",
+  "description": "<p><strong>The BitTorrent of Computing Power.</strong></p><p><strong>English</strong></p><p>GRGPU ∞ (Global Resources GPU), v0.1.0-alpha.5b, GPU Fix, WebGL2 Backend &amp; Stability Update. Experimental open-source software for requesting and supplying verified Mandelbrot tiles in a trusted private peer group. Code is licensed under AGPL-3.0-only. Original documentation is licensed under CC BY-SA 4.0.</p><p><strong>Ελληνικά</strong></p><p>GRGPU ∞ (Global Resources GPU), v0.1.0-alpha.5b, GPU Fix, WebGL2 Backend &amp; Stability Update. Πειραματικό λογισμικό ανοιχτού κώδικα για αίτηση και παροχή επαληθευμένων τμημάτων Mandelbrot σε έμπιστη ιδιωτική ομάδα. Ο κώδικας διατίθεται με AGPL-3.0-only. Η πρωτότυπη τεκμηρίωση διατίθεται με CC BY-SA 4.0.</p>",
+  "creators": [
+    {
+      "name": "Kekempanos, Lykourgos",
+      "affiliation": "Lyk.Gr · dOs.Gr"
+    }
+  ],
+  "access_right": "open",
+  "license": "AGPL-3.0-only",
+  "version": "v0.1.0-alpha.5b",
+  "language": "eng",
+  "keywords": [
+    "GRGPU",
+    "GPU",
+    "WebGPU",
+    "WebGL2",
+    "Mandelbrot"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/dosgr/GRGPU",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "The conventional GitHub–Zenodo webhook stays disabled. This file is metadata for a later manual archive draft. It does not publish a record and it does not create a second DOI series by itself."
+}

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use GRGPU ∞, please cite the Concept DOI for the project and the Version DOI for the release you used."
+title: "GRGPU ∞ — Global Resources GPU"
+abstract: "The BitTorrent of Computing Power. Experimental open-source software for requesting and supplying verified Mandelbrot tiles in a trusted private peer group."
+type: software
+authors:
+  - family-names: Kekempanos
+    given-names: Lykourgos
+    alias: Lyk
+version: "v0.1.0-alpha.5b"
+date-released: "2026-12-25"
+license: AGPL-3.0-only
+repository-code: "https://github.com/dosgr/GRGPU"
+url: "https://dosgr.github.io/GRGPU/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25638791"
+    description: "Concept DOI for all GRGPU versions"
+  - type: doi
+    value: "10.5281/zenodo.25638792"
+    description: "Version DOI for v0.1.0-alpha.5b"
+  - type: swh
+    value: "swh:1:rev:7a279308dac5b0d0fad0de3833087004799e83fa;origin=https://github.com/dosgr/GRGPU"
+    description: "Software Heritage revision of the v0.1.0-alpha.5b publication commit"
+keywords:
+  - GRGPU
+  - GPU
+  - WebGPU
+  - WebGL2
+  - Mandelbrot

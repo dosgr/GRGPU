@@ -1,6 +1,6 @@
 # GRGPU ∞ · v0.1.0-alpha.5b
 
-[![Genesis checks](https://github.com/dosgr/GRGPU/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/dosgr/GRGPU/actions/workflows/check.yml) [![Release](https://img.shields.io/badge/pre--release-alpha.5b-087e81)](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.5b) [![AGPL](https://img.shields.io/badge/code-AGPLv3-206483)](LICENSE) [![CC](https://img.shields.io/badge/docs-CC_BY--SA_4.0-34669a)](LICENSE-DOCS)
+[![Genesis checks](https://github.com/dosgr/GRGPU/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/dosgr/GRGPU/actions/workflows/check.yml) [![Release](https://img.shields.io/badge/pre--release-alpha.5b-087e81)](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.5b) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25638791.svg)](https://doi.org/10.5281/zenodo.25638791) [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/dosgr/GRGPU/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dosgr/GRGPU) [![AGPL](https://img.shields.io/badge/code-AGPLv3-206483)](LICENSE) [![CC](https://img.shields.io/badge/docs-CC_BY--SA_4.0-34669a)](LICENSE-DOCS)
 
 [English](README.md) · [Ελληνικά](README.el.md) · [GitHub Pages](https://dosgr.github.io/GRGPU/) · [Downloads](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.5b) · [Discussions](https://github.com/dosgr/GRGPU/discussions)
 
@@ -26,6 +26,20 @@ Client Windows x64 δοκιμασμένος από τον δημιουργό. Cl
 | 1024 × 1024 | 1024 | 32/32 · 100% | — | 4.9 | PASS |
 
 Δεν αναφέρθηκε χρόνος για τη δεύτερη εργασία. Οι μετρήσεις του δημιουργού αφορούν τη συγκεκριμένη εγκατάσταση. Χωριστά έγιναν αυτοματοποιημένες δοκιμές λογισμικού Linux Chromium SwiftShader (42 εργασίες σε 67,2 s, υποχρεωτικό Relay, δύο μηχανές browser, ανάκτηση συσκευής και context).
+
+## Archive and citation · Αρχείο και αναφορά
+
+**English**
+
+The Concept DOI [10.5281/zenodo.25638791](https://doi.org/10.5281/zenodo.25638791) identifies GRGPU ∞ across versions. The Version DOI for v0.1.0-alpha.5b is [10.5281/zenodo.25638792](https://doi.org/10.5281/zenodo.25638792). The Zenodo record is [https://zenodo.org/records/25638792](https://zenodo.org/records/25638792). Cite the software with [CITATION.cff](CITATION.cff).
+
+The publication commit `7a279308dac5b0d0fad0de3833087004799e83fa` is archived by Software Heritage as `swh:1:rev:7a279308dac5b0d0fad0de3833087004799e83fa;origin=https://github.com/dosgr/GRGPU`.
+
+**Ελληνικά**
+
+Το Concept DOI [10.5281/zenodo.25638791](https://doi.org/10.5281/zenodo.25638791) αναγνωρίζει το GRGPU ∞ σε όλες τις εκδόσεις. Το Version DOI της v0.1.0-alpha.5b είναι το [10.5281/zenodo.25638792](https://doi.org/10.5281/zenodo.25638792). Η εγγραφή Zenodo είναι η [https://zenodo.org/records/25638792](https://zenodo.org/records/25638792). Η αναφορά γίνεται με το [CITATION.cff](CITATION.cff).
+
+Το commit δημοσίευσης `7a279308dac5b0d0fad0de3833087004799e83fa` αρχειοθετείται στο Software Heritage ως `swh:1:rev:7a279308dac5b0d0fad0de3833087004799e83fa;origin=https://github.com/dosgr/GRGPU`.
 
 **GRGPU ∞ — Global Resources GPU**
 
