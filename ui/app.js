@@ -40,7 +40,7 @@ function draw(){
  [tr('ΚΙΝΗΣΗ','TRAFFIC'),'↓ '+(t.RateIn/1024).toFixed(1),'↑ '+(t.RateOut/1024).toFixed(1)+' KiB/s'],
  ['TEST CREDITS',s.Plus-s.Minus,'+'+s.Plus+' / −'+s.Minus+' · '+tr('χωρίς αξία','no cash value')]]
  $('metrics').innerHTML=cards.map(([a,b,c])=>'<div><small>'+a+'</small><b>'+b+'</b><span>'+c+'</span></div>').join('')
- $('self').innerHTML='<b>'+esc(h.CPU||h.OS)+'</b><br>'+h.Threads+' threads · '+mib(h.RAM)+' RAM<br>'+esc(h.GPU||tr('Άγνωστη GPU','Unknown GPU'))+' · '+mib(h.VRAM)+' VRAM<br>'+degrees(h)+' · '+(h.Power?h.Power.toFixed(1)+' W GPU':'— W')
+ $('self').innerHTML='<b>'+tr('Το ID μου','My ID')+'</b><br><span title="'+esc(me.ID)+'">'+esc(me.ID)+'</span><br><b>'+esc(h.CPU||h.OS)+'</b><br>'+h.Threads+' threads · '+mib(h.RAM)+' RAM<br>'+esc(h.GPU||tr('Άγνωστη GPU','Unknown GPU'))+' · '+mib(h.VRAM)+' VRAM<br>'+degrees(h)+' · '+(h.Power?h.Power.toFixed(1)+' W GPU':'— W')
  $('status').textContent=mode(me.Mode)+' · '+me.Engine.toUpperCase()+' '+(me.Busy?tr('· Εκτέλεση','· Running'):'')+' '+(s.Reason||'')
  $('use').textContent=tr('Εκτίμηση','Estimate')+' '+s.UsedWh.toFixed(3)+' / '+s.Policy.Wh+' Wh · '+tr('εργασίες παρόχου','provider jobs')
  $('start').disabled=me.Mode!=='off';$('pause').disabled=me.Mode==='off';$('stop').disabled=me.Mode==='off'
@@ -61,7 +61,7 @@ function draw(){
  $('head').innerHTML='<tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'
  const body=rows.map(row=>'<tr>'+row.map(c=>'<td title="'+esc(c)+'">'+esc(c)+'</td>').join('')+'</tr>').join('')
  if($('rows').innerHTML!==body)$('rows').innerHTML=body
- $('blank').innerHTML=rows.length?'':tab==='peers'?tr('<b>Σύνδεσε δεύτερο υπολογιστή</b>Στείλε την πρόσκληση ιδιωτικά. Στη δεύτερη συσκευή επίλεξε Σύνδεση.','<b>Connect another computer</b>Share a private invite. Choose Connect on the second device.'):tr('Δεν υπάρχουν εγγραφές.','No activity yet.')
+ $('blank').innerHTML=rows.length?'':tab==='peers'?tr('<b>Σύνδεσε δεύτερο υπολογιστή</b>Δημιούργησε κωδικό και στείλε το ID σου μαζί με τον κωδικό. Ο άλλος υπολογιστής ανοίγει Σύνδεση.','<b>Connect another computer</b>Create a code and send your ID with the code. The other computer opens Connect.'):tr('Δεν υπάρχουν εγγραφές.','No activity yet.')
  $('foot').textContent='DHT '+s.DHT+' · PEX '+s.PEX+' · mDNS '+(s.LAN?'ON':'OFF')+' · Relay '+(s.Relay?'ON':'OFF')+' · '+tr('Μόνο ιδιωτική ομάδα','Private group only')
  const done=s.History.find(e=>e.State==='complete')
  if(done&&last!==done.Job){last=done.Job;api('output',{ID:last}).then(b=>{const url=URL.createObjectURL(b);let prev=$('recent').querySelector('img');if(prev)URL.revokeObjectURL(prev.src);$('recent').innerHTML='<img alt="Mandelbrot" src="'+url+'"><div><b>Mandelbrot · '+short(done.Job)+'</b><p>'+done.MS+' ms</p></div><a download="'+done.Job+'.png" href="'+url+'"><button>↓ PNG</button></a>'}).catch(()=>{})}

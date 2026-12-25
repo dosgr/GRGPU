@@ -28,6 +28,7 @@ func main() {
 	role := flag.String("role", "", "relay | rendezvous | bundle (explicit start / άμεση έναρξη)")
 	addr := flag.String("listen", ":0", "listen / ακρόαση")
 	host := flag.String("advertise", "", "reachable host / προσβάσιμος κόμβος")
+	mapPort := flag.Bool("map-port", false, "opt in to UPnP or NAT-PMP / προαιρετική χαρτογράφηση")
 	home, _ := os.UserConfigDir()
 	dir := flag.String("dir", filepath.Join(home, "GRGPU-Station"), "private folder / ιδιωτικός φάκελος")
 	limit := flag.Int("limit", 32, "connections / συνδέσεις")
@@ -55,7 +56,7 @@ func main() {
 		return nil
 	}
 	if *role != "" {
-		if start(infra.Config{Role: *role, Listen: *addr, Advertise: *host, Limit: *limit, Minutes: *duration, MiB: *quota, KiBs: *rate}) != nil {
+		if start(infra.Config{Role: *role, Listen: *addr, Advertise: *host, MapPort: *mapPort, Limit: *limit, Minutes: *duration, MiB: *quota, KiBs: *rate}) != nil {
 			panic(infra.Err)
 		}
 		select {}
@@ -93,14 +94,14 @@ func main() {
 		case "/start":
 			var cfg infra.Config
 			if hub != nil || json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&cfg) != nil {
-				w.WriteHeader(400)
+				http.Error(w, "Station already running or settings invalid / Το Station ήδη τρέχει ή οι ρυθμίσεις είναι άκυρες", 400)
 				return
 			}
 			if strings.HasPrefix(*addr, "127.0.0.1:") {
 				cfg.Listen = *addr
 			}
-			if start(cfg) != nil {
-				w.WriteHeader(400)
+			if err := start(cfg); err != nil {
+				http.Error(w, err.Error(), 400)
 				return
 			}
 		case "/pause", "/resume":
@@ -118,10 +119,10 @@ func main() {
 			}
 		}
 		if hub == nil {
-			fmt.Fprint(w, "{}")
+			json.NewEncoder(w).Encode(map[string]any{"PublicIP": infra.Observe()})
 			return
 		}
-		json.NewEncoder(w).Encode(map[string]any{"State": hub.State(), "Card": hub.Card()})
+		json.NewEncoder(w).Encode(map[string]any{"State": hub.State(), "Card": hub.Card(), "PublicIP": hub.State().Mapped})
 	})
 	switch runtime.GOOS {
 	case "windows":

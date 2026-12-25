@@ -27,6 +27,7 @@ import (
 
 type Card struct {
 	Address, Pin, Token, Role string
+	Candidates                []string `json:",omitempty"`
 	Expires                   int64
 	Signature                 string
 }
@@ -42,10 +43,14 @@ type Stats struct {
 	Port, Active, Waiting, Listings int
 	Bytes, Matches, Rejected        int64
 	Since                           int64
+	NAT, NATConfidence, Mapped      string
+	Address, Map, Reach             string
+	Candidates, Probes              []string
 }
 type Config struct {
 	Role, Listen, Advertise   string
 	Limit, Minutes, MiB, KiBs int
+	MapPort                   bool
 }
 type entry struct {
 	data  string
@@ -60,6 +65,7 @@ type Hub struct {
 	Stats
 	cfg     Config
 	card    Card
+	mapped  *mapping
 	l       net.Listener
 	all     map[net.Conn]bool
 	waiting map[string]chan handoff
@@ -78,6 +84,22 @@ func token() string {
 func hash(s string) string          { return fmt.Sprintf("%x", sha256.Sum256([]byte(s))) }
 func Slot(secret, id string) string { return hash("GRGPU2:" + secret + ":" + id) }
 func (c Card) bytes() []byte        { c.Signature = ""; b, _ := json.Marshal(c); return b }
+func (c Card) endpoints() []string {
+	seen := map[string]bool{}
+	var out []string
+	add := func(addr string) {
+		if addr == "" || seen[addr] || !validHostPort(addr) {
+			return
+		}
+		seen[addr] = true
+		out = append(out, addr)
+	}
+	add(c.Address)
+	for _, addr := range c.Candidates {
+		add(addr)
+	}
+	return out
+}
 func (c Card) String() string {
 	b, _ := json.Marshal(c)
 	return "grgpu://station/" + base64.RawURLEncoding.EncodeToString(b)
@@ -85,15 +107,18 @@ func (c Card) String() string {
 func Parse(s string) (Card, error) {
 	var c Card
 	b, e := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(strings.TrimSpace(s), "grgpu://station/"))
-	if e != nil || len(b) > 2048 || json.Unmarshal(b, &c) != nil {
+	if e != nil || len(b) > 4096 || json.Unmarshal(b, &c) != nil {
 		return c, Err
 	}
 	pub, _ := hex.DecodeString(c.Pin)
 	sig, _ := hex.DecodeString(c.Signature)
-	host, p, e := net.SplitHostPort(c.Address)
-	port, _ := strconv.Atoi(p)
-	if e != nil || host == "" || port < 1 || port > 65535 || len(pub) != 32 || len(c.Token) != 64 || c.Expires <= time.Now().Unix() || !ed25519.Verify(pub, c.bytes(), sig) {
+	if !validHostPort(c.Address) || len(c.Candidates) > 8 || len(pub) != 32 || len(c.Token) != 64 || c.Expires <= time.Now().Unix() || !ed25519.Verify(pub, c.bytes(), sig) {
 		return c, Err
+	}
+	for _, addr := range c.Candidates {
+		if !validHostPort(addr) {
+			return c, Err
+		}
 	}
 	return c, nil
 }
@@ -128,34 +153,110 @@ func Start(cfg Config, path string) (*Hub, error) {
 	if e != nil {
 		return nil, e
 	}
+	if strings.TrimSpace(cfg.Listen) == "" {
+		cfg.Listen = ":0"
+	}
 	l, e := tls.Listen("tcp", cfg.Listen, &tls.Config{MinVersion: tls.VersionTLS13, Certificates: []tls.Certificate{{Certificate: [][]byte{der}, PrivateKey: priv}}})
 	if e != nil {
-		return nil, e
+		return nil, fmt.Errorf("LISTEN · port unavailable / η θύρα δεν είναι διαθέσιμη: %v", e)
 	}
-	port := l.Addr().(*net.TCPAddr).Port
-	host := strings.TrimSpace(cfg.Advertise)
-	if host == "" {
-		host = "127.0.0.1"
-		if !l.Addr().(*net.TCPAddr).IP.IsLoopback() {
-			as, _ := net.InterfaceAddrs()
-			for _, a := range as {
-				ip, _, _ := net.ParseCIDR(a.String())
-				if ip.To4() != nil && !ip.IsLoopback() && !ip.IsLinkLocalUnicast() {
-					host = ip.String()
-					break
-				}
+	addr := l.Addr().(*net.TCPAddr)
+	port := addr.Port
+	loopbackListen := addr.IP.IsLoopback() || strings.HasPrefix(cfg.Listen, "127.0.0.1:")
+	locals := localIPv4()
+	mappedIP := ""
+	if !loopbackListen {
+		mappedIP = Observe()
+	}
+	var mapped *mapping
+	mapState := "off"
+	mappedPort := 0
+	mapIP := ""
+	if cfg.MapPort && !loopbackListen {
+		mapped = mapPort(port)
+		if mapped != nil {
+			mapState = mapped.kind
+			mapIP = mapped.externalIP
+			mappedPort = mapped.externalPort
+			if mappedIP == "" {
+				mappedIP = mapped.externalIP
 			}
+		} else {
+			mapState = "failed"
 		}
 	}
-	card := Card{Address: net.JoinHostPort(host, strconv.Itoa(port)), Pin: hex.EncodeToString(pub), Token: token(), Role: cfg.Role, Expires: now.Add(7 * 24 * time.Hour).Unix()}
-	card.Signature = hex.EncodeToString(ed25519.Sign(priv, card.bytes()))
-	if _, err := Parse(card.String()); err != nil {
+	primary, candidates, err := PlanCandidates(cfg.Advertise, port, mappedIP, 0, locals, loopbackListen)
+	if mapIP != "" && mappedPort > 0 {
+		candidates = addCandidate(candidates, net.JoinHostPort(mapIP, strconv.Itoa(mappedPort)))
+		if strings.TrimSpace(cfg.Advertise) == "" {
+			primary = net.JoinHostPort(mapIP, strconv.Itoa(mappedPort))
+			ordered := []string{primary}
+			for _, c := range candidates {
+				if c != primary {
+					ordered = append(ordered, c)
+				}
+			}
+			candidates = ordered
+		}
+	}
+	if err != nil || primary == "" {
+		if mapped != nil {
+			mapped.close()
+		}
 		l.Close()
 		return nil, Err
 	}
-	h := &Hub{Stats: Stats{Online: true, Role: cfg.Role, Port: port, Since: now.Unix()}, l: l, cfg: cfg, card: card, all: map[net.Conn]bool{}, waiting: map[string]chan handoff{}, records: map[string]map[string]entry{}}
+	card := Card{Address: primary, Candidates: candidates, Pin: hex.EncodeToString(pub), Token: token(), Role: cfg.Role, Expires: now.Add(7 * 24 * time.Hour).Unix()}
+	card.Signature = hex.EncodeToString(ed25519.Sign(priv, card.bytes()))
+	if _, err := Parse(card.String()); err != nil {
+		if mapped != nil {
+			mapped.close()
+		}
+		l.Close()
+		return nil, Err
+	}
+	nat, confidence := Assess(locals, mappedIP, loopbackListen)
+	h := &Hub{Stats: Stats{Online: true, Role: cfg.Role, Port: port, Since: now.Unix(), NAT: nat, NATConfidence: confidence, Mapped: mappedIP, Address: primary, Map: mapState, Candidates: append([]string{}, candidates...)}, l: l, cfg: cfg, card: card, mapped: mapped, all: map[net.Conn]bool{}, waiting: map[string]chan handoff{}, records: map[string]map[string]entry{}}
 	go h.accept()
+	h.probe()
 	return h, nil
+}
+
+func (h *Hub) probe() {
+	port := strconv.Itoa(h.cardPort())
+	local := net.JoinHostPort("127.0.0.1", port)
+	var probes []string
+	reach := "unconfirmed"
+	if h.pingAddr(local) {
+		probes = append(probes, "local-ok "+local)
+		reach = "local-confirmed"
+	} else {
+		probes = append(probes, "local-fail "+local)
+	}
+	advertised := h.card.Address
+	if advertised != local {
+		if h.pingAddr(advertised) {
+			probes = append(probes, "advertised-dial-ok "+advertised)
+			reach = "advertised-dial-ok"
+		} else {
+			probes = append(probes, "advertised-unconfirmed "+advertised)
+		}
+	}
+	h.Reach = reach
+	h.Probes = probes
+}
+
+func (h *Hub) cardPort() int { return h.Port }
+
+func (h *Hub) pingAddr(addr string) bool {
+	ctx, cancel := context.WithTimeout(context.Background(), 800*time.Millisecond)
+	defer cancel()
+	conn, _, err := dialCard(ctx, h.card, addr, Request{Op: "ping"})
+	if err != nil {
+		return false
+	}
+	conn.Close()
+	return true
 }
 func (h *Hub) Card() string { return h.card.String() }
 func (h *Hub) State() Stats {
@@ -165,6 +266,11 @@ func (h *Hub) State() Stats {
 	s := h.Stats
 	s.Active = len(h.all)
 	s.Waiting = len(h.waiting)
+	s.Candidates = append([]string{}, h.card.Candidates...)
+	s.Probes = append([]string{}, h.Probes...)
+	s.Address = h.card.Address
+	s.Reach = h.Reach
+	s.NATConfidence = h.NATConfidence
 	return s
 }
 func (h *Hub) Pause(state bool) {
@@ -184,6 +290,10 @@ func (h *Hub) Close() {
 	h.Lock()
 	defer h.Unlock()
 	h.Online = false
+	if h.mapped != nil {
+		h.mapped.close()
+		h.mapped = nil
+	}
 	h.l.Close()
 	for c := range h.all {
 		c.SetDeadline(time.Now())
@@ -354,11 +464,62 @@ func (h *Hub) handle(c net.Conn) {
 		}
 	}
 }
+
+// DialOrder prefers loopback when this computer owns one of the card addresses.
+// A remote peer still tries the advertised address first. Loopback is never treated
+// as proof that another network can connect.
+func DialOrder(c Card) []string {
+	order := c.endpoints()
+	if !sameHostCard(c) {
+		return order
+	}
+	_, port, err := net.SplitHostPort(c.Address)
+	if err != nil {
+		return order
+	}
+	local := net.JoinHostPort("127.0.0.1", port)
+	out := []string{local}
+	for _, addr := range order {
+		if addr != local {
+			out = append(out, addr)
+		}
+	}
+	return out
+}
+
+func sameHostCard(c Card) bool {
+	locals := map[string]bool{}
+	for _, ip := range localIPv4() {
+		locals[ip.String()] = true
+	}
+	for _, addr := range c.endpoints() {
+		host, _, err := net.SplitHostPort(addr)
+		if err == nil && locals[host] {
+			return true
+		}
+	}
+	return false
+}
+
 func Open(ctx context.Context, c Card, q Request) (net.Conn, Reply, error) {
 	var r Reply
 	if _, e := Parse(c.String()); e != nil {
 		return nil, r, Err
 	}
+	for _, addr := range DialOrder(c) {
+		conn, reply, err := dialCard(ctx, c, addr, q)
+		if err == nil {
+			return conn, reply, nil
+		}
+		if ctx.Err() != nil {
+			return nil, r, Err
+		}
+	}
+	return nil, r, Err
+}
+
+func dialCard(ctx context.Context, c Card, addr string, q Request) (net.Conn, Reply, error) {
+	var r Reply
 	d := tls.Dialer{Config: &tls.Config{MinVersion: tls.VersionTLS13, InsecureSkipVerify: true, VerifyConnection: func(s tls.ConnectionState) error {
 		if len(s.PeerCertificates) != 1 {
 			return Err
@@ -369,9 +530,9 @@ func Open(ctx context.Context, c Card, q Request) (net.Conn, Reply, error) {
 		}
 		return nil
 	}}}
-	sub, cancel := context.WithTimeout(ctx, 4*time.Second)
-	defer cancel()
-	conn, e := d.DialContext(sub, "tcp", c.Address)
+	dialCtx, stopDial := context.WithTimeout(ctx, 2*time.Second)
+	conn, e := d.DialContext(dialCtx, "tcp", addr)
+	stopDial()
 	if e != nil {
 		return nil, r, Err
 	}

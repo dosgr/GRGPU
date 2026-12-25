@@ -88,30 +88,92 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	var out any = "ok"
 	switch op {
 	case "stations":
-		var v struct{ Cards string }
+		var v struct {
+			Cards   string
+			Replace bool
+		}
 		if e = dec.Decode(&v); e == nil {
-			e = n.configure(v.Cards, true)
+			if !v.Replace && strings.TrimSpace(v.Cards) != "" {
+				var lines []string
+				seen := map[string]bool{}
+				for _, c := range n.stations() {
+					lines = append(lines, c.String())
+					seen[c.Pin] = true
+				}
+				for _, line := range strings.Fields(v.Cards) {
+					card, err := infra.Parse(line)
+					if err != nil {
+						e = err
+						break
+					}
+					if !seen[card.Pin] {
+						lines = append(lines, card.String())
+						seen[card.Pin] = true
+					}
+				}
+				if e == nil {
+					e = n.configure(strings.Join(lines, "\n"), true)
+				}
+			} else {
+				e = n.configure(v.Cards, true)
+			}
 		}
 	case "network":
 		out = n.networkInfo()
+		if info, ok := out.(map[string]any); ok {
+			info["PublicIP"] = infra.Observe()
+		}
+	case "map-port":
+		var v struct{ Enable bool }
+		if e = dec.Decode(&v); e == nil {
+			if *cpuOnly && v.Enable {
+				e = denied
+			} else {
+				n.guard.Lock()
+				n.mapPort = v.Enable
+				n.guard.Unlock()
+			}
+		}
 	case "host-start":
 		var cfg infra.Config
 		if e = dec.Decode(&cfg); e == nil {
-			n.guard.Lock()
-			if *cpuOnly {
-				cfg.Listen = "127.0.0.1:0"
-			} else {
-				cfg.Listen = ":0"
-			}
-			if n.local == nil {
-				n.local, e = infra.Start(cfg, file("station.key"))
-			} else {
-				e = infra.Err
+			out, e = n.startHost(cfg)
+		}
+	case "code":
+		var req MeetRequest
+		if r.ContentLength != 0 {
+			e = dec.Decode(&req)
+		}
+		if e == nil {
+			out, e = n.createCode(req)
+		}
+	case "meet":
+		var req MeetRequest
+		if e = dec.Decode(&req); e == nil {
+			var v Pair
+			v, e = n.redeemCode(req)
+			if e == nil {
+				if raw := read("stations"); raw != "" {
+					_ = write("stations", []byte(raw))
+				}
+				var seeds []string
+				for _, a := range v.Addresses {
+					if _, x := address(a); x == nil {
+						seeds = append(seeds, a)
+					}
+				}
+				if len(seeds) > 0 {
+					e = write("peers-"+groupTag(v.Group), []byte(strings.Join(seeds, ",")))
+				}
 			}
 			if e == nil {
-				out = n.local.Card()
+				time.AfterFunc(300*time.Millisecond, func() {
+					select {
+					case n.quit <- v.Group:
+					default:
+					}
+				})
 			}
-			n.guard.Unlock()
 		}
 	case "host-stop":
 		n.guard.Lock()
@@ -167,6 +229,9 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				v, e = n.redeem(t)
 			}
 			if e == nil {
+				if raw := read("stations"); raw != "" {
+					_ = write("stations", []byte(raw))
+				}
 				var seeds []string
 				for _, a := range v.Addresses {
 					if _, x := address(a); x == nil {

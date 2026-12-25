@@ -11,6 +11,7 @@ import (
 	"github.com/libp2p/go-libp2p/core/peer"
 	routing "github.com/libp2p/go-libp2p/p2p/discovery/routing"
 	ma "github.com/multiformats/go-multiaddr"
+	"grgpu/infra"
 	"io"
 	"net"
 	"sort"
@@ -89,12 +90,34 @@ func (n *Node) try(a peer.AddrInfo) {
 	}()
 }
 func (n *Node) self() Info {
+	mapped := ""
+	if !*cpuOnly {
+		mapped = infra.Observe()
+	}
 	n.Lock()
 	defer n.Unlock()
 	i := Info{ID: n.h.ID().String(), Mode: n.mode, Engine: n.cfg.Engine, HW: n.hw, Busy: n.active > 0, Duty: n.cfg.Duty}
 	for _, a := range n.h.Addrs() {
 		if usable(a) {
 			i.Addresses = append(i.Addresses, a.String()+"/p2p/"+i.ID)
+		}
+	}
+	if mapped != "" {
+		for _, a := range n.h.Addrs() {
+			if p, err := a.ValueForProtocol(ma.P_TCP); err == nil {
+				cand := "/ip4/" + mapped + "/tcp/" + p + "/p2p/" + i.ID
+				if _, err := address(cand); err == nil && len(i.Addresses) < 12 {
+					dup := false
+					for _, have := range i.Addresses {
+						if have == cand {
+							dup = true
+						}
+					}
+					if !dup {
+						i.Addresses = append(i.Addresses, cand)
+					}
+				}
+			}
 		}
 	}
 	return i
@@ -178,7 +201,7 @@ func (n *Node) discover() {
 	}
 }
 func (n *Node) probe(p peer.ID) {
-	ctx, c := context.WithTimeout(n.ctx, 4*time.Second)
+	ctx, c := context.WithTimeout(n.ctx, 8*time.Second)
 	defer c()
 	r, e := n.exchange(ctx, p, Message{Kind: "caps"})
 	if e != nil || r.Info == nil || r.Info.ID != p.String() {

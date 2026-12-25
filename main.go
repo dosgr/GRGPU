@@ -31,7 +31,7 @@ import (
 	"time"
 )
 
-const version = "0.1.0-alpha.2"
+const version = "0.1.0-alpha.4"
 
 var dir = flag.String("dir", "", "private data directory")
 var listen = flag.String("listen", "/ip4/0.0.0.0/tcp/0", "TCP multiaddress")
@@ -136,7 +136,7 @@ func main() {
 	}
 	must(os.MkdirAll(*dir, 0700))
 	if flag.Arg(0) == "help" {
-		fmt.Println("GRGPU Genesis P2P 0.1.0-alpha.2\n  grgpu -open  |  grgpu demo  |  grgpu -h\n  grgpu [flags] status | open | link | invite | join - | connect MULTIADDR\n  grgpu [flags] start - | pause | resume | stop | submit - | pause-job | resume-job | cancel | quit\n  - as input reads one JSON value from stdin. Never share link or invite publicly.")
+		fmt.Println("GRGPU Genesis P2P 0.1.0-alpha.4\n  grgpu -open  |  grgpu demo  |  grgpu -h\n  grgpu [flags] status | open | link | invite | code | join - | meet - | connect MULTIADDR\n  grgpu [flags] start - | pause | resume | stop | submit - | pause-job | resume-job | cancel | quit\n  - as input reads one JSON value from stdin. Never share link, invite or connection code publicly.")
 		return
 	}
 	if flag.Arg(0) == "demo" {
@@ -151,7 +151,12 @@ func main() {
 	if raw := read("session"); raw != "" {
 		var s Session
 		if json.Unmarshal([]byte(raw), &s) == nil && s.Port > 0 {
-			if _, e := call(s, "status", nil); e == nil {
+			if out, e := call(s, "status", nil); e == nil {
+				var st struct{ Version string }
+				_ = json.Unmarshal([]byte(out), &st)
+				if st.Version != "" && st.Version != version {
+					log.Fatal("another GRGPU version is running / τρέχει άλλη έκδοση GRGPU: ", st.Version)
+				}
 				if *ui {
 					openUI(s.url() + "#" + s.Token)
 					return
@@ -268,7 +273,9 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 	defer os.Remove(file("session"))
 	log.Printf("GRGPU %s ready", version)
 	defer n.shutdownLinks()
+	n.mapPort = *nat
 	n.configure(read("stations"), false)
+	n.adoptLocalStation()
 	go n.discover()
 	go n.monitor()
 	if *ui {
@@ -339,7 +346,7 @@ func cli(a []string) {
 	var b []byte
 	if len(a) > 1 {
 		if a[1] == "-" {
-			b, _ = io.ReadAll(io.LimitReader(os.Stdin, 8192))
+			b, _ = io.ReadAll(io.LimitReader(os.Stdin, 131072))
 		} else if a[0] == "connect" {
 			b, _ = json.Marshal(map[string]string{"Address": a[1]})
 		} else {

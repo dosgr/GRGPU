@@ -4,6 +4,7 @@
 ```sh
 sh stations.sh
 python3 tests/station.py dist/linux-amd64/grgpu dist/stations/GRGPU-Station-linux-amd64
+python3 tests/meet.py dist/linux-amd64/grgpu dist/stations/GRGPU-Station-linux-amd64
 python3 tests/swarm.py dist/linux-amd64/grgpu
 sha256sum -c BINARY-SHA256.txt
 ```

@@ -1,6 +1,12 @@
 # GRGPU ∞ · INFRASTRUCTURE
 
-Use Infrastructure Center for up to four manually trusted cards, one per line. Saving replaces the list and tears down Station routes. Reissue invitations after changes. Integrated hosting is independent of CPU sharing. Its card is displayed on start, copy it before closing. Community infrastructure is private and opt-in. No official registry, public relay, automatic trust, rewards or accounting. Contributions require consent and verification.
+Everyday connection uses the ID and the temporary connection code. Infrastructure Center remains available for a private or community Station.
+
+Start private infrastructure from the GUI. Choose bundle, relay or rendezvous, a fixed TCP port or 0 for an automatic port, and an optional public IP, DNS name or `host:port`. GRGPU shows the detected public IP when STUN answers, checks the local listener, and offers one-click copy of the Station link. A same-computer check confirms the listener. Another network remains the reachability check.
+
+The client on the same computer reads `station.card` from the Station folder automatically. A new connection code carries that card, so the other computer does not paste it. Saving a card in Infrastructure Center adds it and keeps cards already stored, up to four. Remove all clears the list.
+
+Router port mapping stays off until you tick the box. GRGPU does not change the firewall or the router silently. Community Stations stay private and opt-in. There is no mandatory central server.
 
 ![Panel](docs/infra.png)
 

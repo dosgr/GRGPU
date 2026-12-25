@@ -6,6 +6,9 @@ No forks. Vendored unmodified modules. Direct dependencies integrated as package
 - https://github.com/libp2p/go-libp2p-kad-dht v0.43.1, MIT, Protocol Labs and contributors. Custom network prefix and routing discovery. No IPFS public bootstrap.
 - https://github.com/multiformats/go-multiaddr v0.16.1, see original LICENSE. Peer addresses.
 - https://github.com/shirou/gopsutil v4.26.11, BSD family, see original LICENSE. CPU, system memory and sensors. Vendor-specific readings are best effort.
+- https://github.com/pion/stun v3.1.5, MIT. STUN Binding requests that learn a mapped IPv4 address. No TURN allocation.
+- https://github.com/huin/goupnp v1.3.1, BSD-2-Clause. Optional UPnP port mapping after consent.
+- https://github.com/jackpal/go-nat-pmp v1.1.0, Apache-2.0. Optional NAT-PMP port mapping after consent.
 - Go standard library and runtime, Go authors. LICENSE and PATENTS reproduced in the notice file. All exact third-party attributions are preserved in source and the notice bundle.
 
 Reviewed as architecture references, no source imported

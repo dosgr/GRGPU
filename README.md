@@ -1,31 +1,33 @@
-[English](README.md) · [Ελληνικά](README.el.md) · [Pages](https://dosgr.github.io/GRGPU/) · [Downloads](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.2)
+[English](README.md) · [Ελληνικά](README.el.md) · [Pages](https://dosgr.github.io/GRGPU/) · [Downloads](https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.4)
 
-# GRGPU ∞ v0.1.0-alpha.2 — Connectivity, Community Infrastructure & Usability Update
+# GRGPU ∞ v0.1.0-alpha.4 — Simplified Connectivity
 
 **Experimental Developer Preview · Pre-release**
 
 Render an image with a friend. One agent can request and supply work at the same time. Private groups, local decisions, zero direct-sharing fees. No account or central scheduler.
 
-Private Station with Relay, Rendezvous and Bundle roles, invitation diagnostics, direct-first routing, fallback between trusted cards, CPU swarm recovery and live participation. Start in a fresh folder.
+Alpha 4 keeps private Station roles and simplifies connection to an ID and a temporary code. The client finds a local Station card, can start private infrastructure from the GUI, and puts the infrastructure details inside the connection code. Direct paths stay preferred. Start in a fresh folder. Published downloads are v0.1.0-alpha.4.
+
+The owner connected two Windows computers over the Internet. Computer A ran Windows 10 on an AMD Ryzen 7 1700X. Computer B ran Windows 11 in VirtualBox on a remote Linux server. Internet connection, Relay, bidirectional CPU sharing, remote jobs, result verification, PNG return and sharing permissions succeeded. Both directions completed 16/16 tiles, about 8.6 tiles/sec, in about 1.86 seconds. On the GT 730, WebGPU sharing auto-paused and the interface labeled it “Σε παύση · WEBGPU manual”. See [Known Limitations](KNOWN_LIMITATIONS.md).
 
 [Quick Start](QUICK_START.md) · [Server](SERVER.md) · [Portable](PORTABLE.md) · [Windows Server](WINDOWS_SERVER.md) · [Docker](DOCKER.md) · [Relay](RELAY.md) · [Rendezvous](RENDEZVOUS.md) · [Infrastructure](INFRASTRUCTURE.md) · [Networking](NETWORKING.md) · [Nat Traversal](NAT_TRAVERSAL.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Architecture](ARCHITECTURE.md) · [Protocol](PROTOCOL.md) · [Distributed](DISTRIBUTED.md) · [Benchmarks](BENCHMARKS.md) · [Known Limitations](KNOWN_LIMITATIONS.md) · [Infrastructure Contributors](INFRASTRUCTURE_CONTRIBUTORS.md)
 
 ![Station](docs/station.png)
 
-Only Mandelbrot integer rendering. Full CPU recomputation costs time. No CUDA, ROCm, AI, NPU, arbitrary tasks, autonomous web peer, per-peer power quotas or public network. Sensor coverage varies. GPU duty approximates time, never a hard utilization cap. Wh estimates cover provider work only. No driver installation. No physical GPU, second computer, real LAN, WAN, NAT or sustained thermal testing here. Use direct TCP or shared Station relay. DHT advisory in SECURITY.md. UI uses an installed browser.
+Only Mandelbrot integer rendering. Full CPU recomputation costs time. No CUDA, ROCm, AI, NPU, arbitrary tasks, autonomous web peer, per-peer power quotas or public network. Sensor coverage varies. GPU duty approximates time, never a hard utilization cap. Wh estimates cover provider work only. No driver installation. This publication environment did not run a second physical computer. The owner’s Internet test is recorded above. DHT advisory in SECURITY.md. UI uses an installed browser.
 
-Linux x64 CPU verified. Windows x64/ARM64, macOS Intel/Apple Silicon and Linux ARM64 compile only. WebGPU experimental, WebGL2 local test only. Driver version requires manual review. See docs/hardware.json. Community records require human review of version, backend, hardware, units and consent, then a pull request. Self-reports remain distinct from reproduced results.
+Linux x64 CPU verified here. The owner verified Windows 10 and Windows 11 CPU sharing over the Internet. Windows ARM64, macOS Intel/Apple Silicon and Linux ARM64 compile only. WebGPU experimental. WebGPU sharing on the tested GT 730 auto-paused. WebGL2 local test only. Driver version requires manual review. See docs/hardware.json. Community records require human review of version, backend, hardware, units and consent, then a pull request. Self-reports remain distinct from reproduced results.
 
 Unsigned downloads. Start with DEMO-CPU.bat or ./demo.sh.
 
 ![Genesis](docs/english.png)
 
-1. Start separate installations on A and B on one trusted IPv4 LAN. Never copy data between machines. Compare My GRGPU ID over a second trusted channel.
-2. A chooses Invite, enters B’s full ID, sets 15 minutes and creates a ticket. Send the link privately or transfer its QR with a trusted reader. Leave A running. No public rendezvous or automatic URI handler. A short ID alone cannot connect.
-3. B chooses Connect, pastes and confirms. The agent restarts with sharing off. Look for each other in Peers. If pairing fails, check isolation, firewall and address reachability. Pairing uses a separate temporary TCP port. Generate a fresh ticket. Advanced can retract an unused one.
-4. A opens Peer permissions, verifies B’s full ID, selects Grant, cpu, 15 minutes, Apply. Select CPU, 10–50% duty, realistic watts and Wh. Start and confirm. B chooses New job → 256 pixels → 128 iterations → Submit. Inspect verified rows, history and PNG. Reverse the grant and repeat in the opposite direction. Both may run at once.
-5. For a swarm invite C separately. A and C grant B and start. Let B run 1024 pixels. Compare the providers in Outgoing. The requester chooses eligible members automatically. To restrict to one provider leave only that provider active.
-6. Pause stops local supply until Resume. Stop cancels supply and pending invitation. Revoke removes a grant. Block denies compute. Grants survive Stop until expiry. Neither action removes a known group key. To exclude a member form a new group and re-invite only retained peers. Quit also ends requests. No commission.
+1. Extract the client to a new private folder. Run START.bat on Windows or ./start.sh on Unix. The main screen shows your GRGPU ID. Sharing stays off. Never copy the data folder between computers.
+2. On the computer that can host, or on either computer when a reachable Station already exists, choose Connection code → Create. Copy the ID and the code separately and send them privately. The Copy button also places labels on the clipboard. The Connect code field accepts the code itself. A first connection needs the full code. A short code works after both computers can reach the same Station.
+3. On the other computer choose Connect, enter the ID and the code, then Connect. Allow up to 30 seconds. GRGPU tries LAN and a direct path first, then Relay. Both computers must run Alpha 4. If Windows asks to allow the app on the network, that choice stays yours.
+4. After both sides show the peer, approve the full ID under Peer permissions and press Start only if you want to share compute. A connection code does not grant sharing. Grant CPU, set limits, submit a job, and inspect verified rows and the PNG. Reverse the grant to test the other direction.
+5. For a swarm, connect each extra computer with its own ID and code, then grant the requester. The requester chooses eligible members automatically.
+6. Pause stops local supply until Resume. Stop cancels supply. Revoke removes a grant. Block denies compute. Grants survive Stop until expiry. Quit ends both roles. Stop a Station you started separately. Never post IDs, codes, cards or session URLs. No commission.
 
 Each agent owns both roles. Go embeds the local UI. mesh.go handles discovery, access.go pairs devices, api.go enforces local sessions, hardware.go monitors limits, work.go schedules, renders and verifies. Optional relays carry ciphertext. The website can disappear without stopping existing peers.
 

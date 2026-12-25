@@ -4,23 +4,23 @@
 
 | Station | MB | EN / EL |
 |---|---:|---|
-| [GRGPU-Station-darwin-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-darwin-amd64) | 7.17 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-darwin-arm64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-darwin-arm64) | 6.64 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-freebsd-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-freebsd-amd64) | 6.97 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-freebsd-arm64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-freebsd-arm64) | 6.42 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-linux-386](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-linux-386) | 6.87 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-linux-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-linux-amd64) | 7.04 | Tested / Δοκιμή Linux x64 |
-| [GRGPU-Station-linux-arm](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-linux-arm) | 6.95 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-linux-arm64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-linux-arm64) | 6.49 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-linux-mipsle](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-linux-mipsle) | 7.80 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-linux-riscv64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-linux-riscv64) | 6.23 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-netbsd-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-netbsd-amd64) | 6.93 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-openbsd-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-openbsd-amd64) | 6.97 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-windows-386.exe](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-windows-386.exe) | 7.07 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-windows-amd64.exe](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-windows-amd64.exe) | 7.25 | Build only / Μόνο μεταγλώττιση |
-| [GRGPU-Station-windows-arm64.exe](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.2/GRGPU-Station-windows-arm64.exe) | 6.56 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-darwin-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-darwin-amd64) | 8.37 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-darwin-arm64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-darwin-arm64) | 7.76 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-freebsd-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-freebsd-amd64) | 8.13 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-freebsd-arm64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-freebsd-arm64) | 7.54 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-linux-386](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-linux-386) | 7.93 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-linux-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-linux-amd64) | 8.21 | Tested / Δοκιμή Linux x64 |
+| [GRGPU-Station-linux-arm](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-linux-arm) | 8.06 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-linux-arm64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-linux-arm64) | 7.54 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-linux-mipsle](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-linux-mipsle) | 9.04 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-linux-riscv64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-linux-riscv64) | 7.21 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-netbsd-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-netbsd-amd64) | 8.09 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-openbsd-amd64](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-openbsd-amd64) | 8.13 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-windows-386.exe](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-windows-386.exe) | 8.15 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-windows-amd64.exe](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-windows-amd64.exe) | 8.44 | Build only / Μόνο μεταγλώττιση |
+| [GRGPU-Station-windows-arm64.exe](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.4/GRGPU-Station-windows-arm64.exe) | 7.65 | Build only / Μόνο μεταγλώττιση |
 
-Client tested on Linux amd64 only. Client builds also for Linux arm64, Windows amd64/arm64 and both macOS targets. Station uses Go 1.27.5 standard library only. GOARM=7, MIPS little-endian hard float. See [Go ports](https://go.dev/doc/install/source). Experimental mappings below require OS and CPU checks, executable permissions and private writable storage.
+Client tested on Linux amd64 here. The owner tested Windows amd64 CPU sharing over the Internet. Client builds also for Linux arm64, Windows arm64 and both macOS targets. Station uses Go 1.27.5 standard library only. GOARM=7, MIPS little-endian hard float. See [Go ports](https://go.dev/doc/install/source). Experimental mappings below require OS and CPU checks, executable permissions and private writable storage.
 
 | Target | Status and choice |
 |---|---|

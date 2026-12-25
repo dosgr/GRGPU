@@ -36,11 +36,71 @@ type Links struct {
 	targets   map[string]bool
 	local     *infra.Hub
 	health    map[string]string
+	tried     []string
+	route     string
+	natView   string
+	mapPort   bool
+	pairMaps  []func()
+	reconnect map[string]int
+	pairWait  map[string]bool
 }
 type record struct {
 	ID        string
 	Addresses []string
 	Until     int64
+}
+
+func (n *Node) rememberHost() {
+	n.guard.Lock()
+	local := n.local
+	n.guard.Unlock()
+	if local == nil {
+		return
+	}
+	_ = n.adopt([]string{local.Card()})
+}
+
+func (n *Node) adopt(lines []string) error {
+	n.guard.Lock()
+	have := append([]infra.Card{}, n.cards...)
+	n.guard.Unlock()
+	seen := map[string]bool{}
+	var raw []string
+	for _, c := range have {
+		seen[c.Pin] = true
+		raw = append(raw, c.String())
+	}
+	for _, line := range lines {
+		c, err := infra.Parse(line)
+		if err != nil || seen[c.Pin] || len(raw) >= 4 {
+			continue
+		}
+		seen[c.Pin] = true
+		raw = append(raw, c.String())
+	}
+	if len(raw) == len(have) {
+		return nil
+	}
+	return n.configure(strings.Join(raw, "\n"), true)
+}
+
+func (n *Node) workingRelays(pins []string) []infra.Card {
+	var live, rest []infra.Card
+	for _, station := range n.relayOrder(pins) {
+		if station.Role == "rendezvous" {
+			continue
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		conn, _, err := infra.Open(ctx, station, infra.Request{Op: "ping"})
+		cancel()
+		if err == nil {
+			conn.Close()
+			live = append(live, station)
+			continue
+		}
+		rest = append(rest, station)
+	}
+	return append(live, rest...)
 }
 
 func (n *Node) stations() []infra.Card {
@@ -50,14 +110,27 @@ func (n *Node) stations() []infra.Card {
 }
 func (n *Node) networkInfo() map[string]any {
 	n.guard.Lock()
-	defer n.guard.Unlock()
 	var list []map[string]string
 	for _, c := range n.cards {
-		list = append(list, map[string]string{"Pin": c.Pin, "Role": c.Role, "Health": n.health[c.Pin]})
+		health := n.health[c.Pin]
+		if n.pairWait[c.Pin] && strings.HasPrefix(health, "Online") {
+			health += " · pairing reconnecting"
+		} else if n.pairWait[c.Pin] && health == "" {
+			health = "Reconnecting / Επανασύνδεση"
+		}
+		list = append(list, map[string]string{"Pin": c.Pin, "Role": c.Role, "Health": health})
 	}
-	out := map[string]any{"Stations": list}
-	if n.local != nil {
-		out["Host"] = n.local.State()
+	host := n.local
+	out := map[string]any{"Stations": list, "Tried": append([]string{}, n.tried...), "Route": n.route, "NAT": n.natView, "MapPort": n.mapPort || *nat}
+	n.guard.Unlock()
+	if host != nil {
+		st := host.State()
+		out["Host"] = st
+		out["NAT"] = st.NAT
+		out["Candidates"] = st.Candidates
+		out["Card"] = host.Card()
+	} else if out["NAT"] == "" {
+		out["NAT"] = infra.Classify(nil, infra.Observe(), *cpuOnly)
 	}
 	return out
 }
@@ -83,9 +156,12 @@ func (n *Node) configure(raw string, save bool) error {
 			return infra.Err
 		}
 		if *cpuOnly {
-			ip, _, _ := net.SplitHostPort(c.Address)
-			if !net.ParseIP(ip).IsLoopback() {
-				return infra.Err
+			for _, addr := range append([]string{c.Address}, c.Candidates...) {
+				ip, _, _ := net.SplitHostPort(addr)
+				parsed := net.ParseIP(ip)
+				if parsed == nil || !parsed.IsLoopback() {
+					return infra.Err
+				}
 			}
 		}
 		if seen[c.Pin] || len(cards) >= 4 {
@@ -106,6 +182,8 @@ func (n *Node) configure(raw string, save bool) error {
 	}
 	n.cards = cards
 	n.health = map[string]string{}
+	n.reconnect = map[string]int{}
+	n.pairWait = map[string]bool{}
 	n.targets = map[string]bool{}
 	for _, s := range strings.Split(read("peers-"+n.tag), ",") {
 		if a, e := address(s); e == nil {
@@ -148,13 +226,23 @@ func (n *Node) reserve(ctx context.Context, c infra.Card, h host.Host, secret st
 	for ctx.Err() == nil {
 		remote, _, e := infra.Open(ctx, c, infra.Request{Op: "wait", Slot: infra.Slot(secret, h.ID().String())})
 		if e != nil {
+			n.guard.Lock()
+			n.reconnect[c.Pin]++
+			wait := time.Duration(1<<min(n.reconnect[c.Pin], 4)) * 400 * time.Millisecond
+			n.pairWait[c.Pin] = true
+			n.guard.Unlock()
 			select {
 			case <-ctx.Done():
 				return
-			case <-time.After(800 * time.Millisecond):
+			case <-time.After(wait):
 			}
 			continue
 		}
+		n.guard.Lock()
+		n.reconnect[c.Pin] = 0
+		n.pairWait[c.Pin] = false
+		n.route = "station"
+		n.guard.Unlock()
 		local, e := net.DialTimeout("tcp4", addr, 2*time.Second)
 		if e != nil {
 			remote.Close()
@@ -213,7 +301,27 @@ func (n *Node) track(ctx context.Context, c infra.Card, index int) {
 			status := "Offline / Εκτός"
 			if e == nil {
 				conn.Close()
-				status = fmt.Sprintf("Online · %d ms", time.Since(start).Milliseconds())
+				status = fmt.Sprintf("Online · %d ms · %s", time.Since(start).Milliseconds(), c.Address)
+				n.guard.Lock()
+				n.reconnect[c.Pin] = 0
+				if n.route == "" {
+					n.route = "station"
+				}
+				n.guard.Unlock()
+			} else {
+				n.guard.Lock()
+				n.reconnect[c.Pin]++
+				n.tried = append(n.tried, "station "+c.Address)
+				if len(c.Candidates) > 0 {
+					n.tried = append(n.tried, c.Candidates...)
+				}
+				if len(n.tried) > 16 {
+					n.tried = n.tried[len(n.tried)-16:]
+				}
+				status = "Offline / Εκτός · tried " + c.Address
+				n.guard.Unlock()
+			}
+			if e == nil {
 				for _, v := range r.Values {
 					data, x := base64.RawStdEncoding.DecodeString(v)
 					if x != nil || len(data) < aead.NonceSize() {
@@ -259,10 +367,16 @@ func (n *Node) track(ctx context.Context, c infra.Card, index int) {
 				}
 			}
 		}
+		wait := 3 * time.Second
+		n.guard.Lock()
+		if n.reconnect[c.Pin] > 0 {
+			wait = time.Duration(1<<min(n.reconnect[c.Pin], 4)) * time.Second
+		}
+		n.guard.Unlock()
 		select {
 		case <-ctx.Done():
 			return
-		case <-time.After(3 * time.Second):
+		case <-time.After(wait):
 		}
 	}
 }
