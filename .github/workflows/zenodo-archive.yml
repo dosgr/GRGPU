@@ -1,0 +1,29 @@
+name: Zenodo archive draft
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: dry-run validates metadata and stops. draft-probe stays refused until production credentials are approved.
+        type: choice
+        options:
+          - dry-run
+          - draft-probe
+        default: dry-run
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate metadata and refuse publication
+        run: python3 .github/scripts/zenodo-archive.py dry-run
+      - name: Create an unpublished draft only when explicitly requested
+        if: ${{ inputs.mode == 'draft-probe' }}
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_ALLOW_DRAFT: "yes"
+        run: python3 .github/scripts/zenodo-archive.py draft-probe
