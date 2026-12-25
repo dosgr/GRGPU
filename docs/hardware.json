@@ -1,5 +1,21 @@
 [
   {
+    "source": "Owner \u00b7 Relay E2E",
+    "manufacturer": "NVIDIA",
+    "GPU": "GeForce GT 730",
+    "CPU": "Ryzen 7 1700X",
+    "OS": "Windows 10 x64",
+    "driver": "unknown",
+    "backend": "WebGPU",
+    "VRAM": "4 GB",
+    "version": "0.1.0-alpha.5b",
+    "suite": "Mandelbrot",
+    "status": "PASS",
+    "performance": "16/16 \u00b7 2497 ms \u00b7 32/32 \u00b7 4.9 tiles/s",
+    "stability": "2 jobs",
+    "reports": 1
+  },
+  {
     "source": "Developer",
     "manufacturer": "CPU Computing",
     "GPU": "unknown",

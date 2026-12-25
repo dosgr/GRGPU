@@ -1,10 +1,17 @@
-# GRGPU ∞ · QUICK START
+# GRGPU ∞ · QUICK START · v0.1.0-alpha.5b
 
-1. Extract the client to a new private folder. Run START.bat on Windows or ./start.sh on Unix. The main screen shows your GRGPU ID. Sharing stays off.
-2. On the computer that can host, or on either computer when a reachable Station already exists, choose Connection code → Create. GRGPU reads a local Station card if Station is already running, and starts private infrastructure only when you leave that option enabled. Copy the ID and the code separately. Keep them private. Copy also places labels on the clipboard. The Connect code field accepts the code itself. The full code is required for a first connection because it carries the infrastructure card. A short code appears when the Station can store it, and it works after both computers can reach that Station.
-3. On the other computer choose Connect, enter the first computer’s ID and the code, then Connect. Allow up to 30 seconds. GRGPU tries LAN and a direct path first, then Relay. Both computers must run Alpha 4. If Windows asks to allow the app on the network, that choice stays yours.
-4. After both sides show the peer, approve the full ID under Peer permissions and press Start only if you want to share compute. A connection code does not grant sharing.
-5. Use Infrastructure Center when you want a fixed port, a public address, a reachability check, or a copied Station link. Port mapping stays off until you tick the box. A check on the same computer does not prove that another network can connect.
-6. Stop sharing, revoke grants and Quit. Stop a separate Station if you started one. Never post IDs, codes, cards or session URLs.
+[Manual](MANUAL.md) · [Install](INSTALL.md) · [Relay](DIRECT_SHARING.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Security](SECURITY.md) · [Benchmarks](BENCHMARKS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-[ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.md)
+
+1. Confirm alpha.5b on both PCs. Inspect CPU, threads, RAM, display adapters and sensor readings. A missing value does not mean zero power. Compare inventory with the operating system.
+2. Select New job → Local CPU only → 256 × 256 at 128 iterations. Expect eight verified tiles. Sharing stays off.
+3. Run Test WebGPU and Test WebGL2 separately on the provider. Browser and driver support are required. WebGL2 uses OffscreenCanvas in a worker. PASS verifies sample pixels. Hardware-reported is a browser hint. Check the actual adapter and activity in Task Manager. Software, SwiftShader and WARP indicate software rendering. Unconfirmed means acceleration is uncertain. Decline the extra confirmation when testing physical hardware. Do not enable unsafe flags.
+
+
+
+1. On A select CPU, GPU — WebGPU or GPU — WebGL2. Set duty, thermal cap, assumed W and daily Wh budget. A 50% duty setting controls pacing and cannot guarantee utilization. The Wh estimate tracks provider work per UTC day. Missing temperature readings block computation when a thermal cap is active.
+2. Review previous grants before Start. Start and confirm. Keep the GPU window open. In Peer permissions verify B, select Grant, the matching backend and a short duration such as 15 minutes. Apply. Legacy both covers CPU and WebGPU only. Use webgl2 or the explicit three-engine scope for WebGL2.
+3. On B select New job, the specific engine and A as provider. Try 512 × 512 at 256 iterations. Submit. Inspect incoming work on A, outgoing work on B, 16/16 verified tiles and PNG output. B recomputes every 32-row tile on CPU before assembly and needs no GPU. Remote swarm may mix engines. Hybrid adds a local CPU lane.
+4. Pause suspends supply. Resume reprobes a browser worker. Stop ends supply but does not revoke all grants. Revoke or block separately. Requester jobs have separate controls. Stop the Station separately when finished.
+
+[Manual](MANUAL.md) · [Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md)

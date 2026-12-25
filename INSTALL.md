@@ -1,10 +1,22 @@
-# GRGPU ∞ · INSTALL
+# GRGPU ∞ · INSTALL · v0.1.0-alpha.5b
 
-Use a private writable folder. Compare SHA-256 against SHA256SUMS.txt before extracting. No commercial signing, Apple notarization or installer. Keep platform protections enabled. Linux x64 ran here. The owner ran Alpha 4 on Windows 10 and on Windows 11. The Windows packages in this release were rebuilt from that source. Other binaries were cross-built.
+Client Windows x64 tested by owner. Linux x64 client and Station tested automatically on loopback. Windows ARM64, Linux ARM64 and both macOS clients are compilation-only. All standalone Stations other than Linux x64 are compilation-only. The Windows field setup used the integrated Bundle.
 
-1. Windows x64 or ARM64. In PowerShell run `Get-FileHash .\GRGPU*Portable.zip -Algorithm SHA256`. Extract all files. Run DEMO-CPU.bat and confirm Y to launch two temporary peers. Expect PASS and two matching renders. Then run START.bat. Allow local network access only on a trusted network. No administrator account required by the client.
-2. Linux or macOS. Check with `sha256sum` or `shasum -a 256`, extract with `tar -xzf FILE`, enter the folder. Run `./demo.sh` then `./start.sh`. On macOS build from source if local policy rejects unsigned downloads.
-3. If the desktop window does not open, run `grgpu.exe -dir data link` or `./grgpu -dir data link` locally. Treat the URL like a password. Use a fixed -web port for repeat PWA access. Closing the window leaves the agent running. Quit ends both roles. STOP.bat or ./stop.sh exits the agent.
-4. Start with Quick Test and CPU. On legacy GPUs run WebGL2 and WebGPU separately before considering GPU sharing. Never enable unsafe browser flags for ordinary use. Missing sensors are unknown. Do not rely on an assumed wattage as a meter.
 
-[ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.md)
+Use a private writable directory with space for extraction, history and PNGs, a recent browser for the local dashboard and a route to your peers. No minimum RAM or OS release has been certified. Obtain the correct archive and SHA256SUMS.txt. Binaries are unsigned. Compare the entire hash with a trusted copy before launch. Stop on any mismatch.
+
+| Platform | Verification and launch |
+|---|---|
+| Windows x64 or ARM64 | PowerShell `Get-FileHash .\FILE.zip -Algorithm SHA256`. Extract all, open START.bat. DEMO-CPU.bat starts temporary local peers. |
+| Linux x64 or ARM64 | `sha256sum FILE.tar.gz`, then `tar -xzf FILE.tar.gz`. Run `./start.sh` inside GRGPU. |
+| macOS Intel or Apple Silicon | `shasum -a 256 FILE.tar.gz`. Extract and open START.command or run `./start.sh` in Terminal. Respect OS security controls. |
+
+Replace FILE with the actual name. Quit the old client and back up its directory privately. Extract to a separate directory per device. Never copy data between machines. It contains identity, permissions, secrets and history. Empty data creates a new peer and requires pairing again. Keep the agent running. Closing the dashboard alone does not quit the node.
+
+
+
+1. Confirm alpha.5b on both PCs. Inspect CPU, threads, RAM, display adapters and sensor readings. A missing value does not mean zero power. Compare inventory with the operating system.
+2. Select New job → Local CPU only → 256 × 256 at 128 iterations. Expect eight verified tiles. Sharing stays off.
+3. Run Test WebGPU and Test WebGL2 separately on the provider. Browser and driver support are required. WebGL2 uses OffscreenCanvas in a worker. PASS verifies sample pixels. Hardware-reported is a browser hint. Check the actual adapter and activity in Task Manager. Software, SwiftShader and WARP indicate software rendering. Unconfirmed means acceleration is uncertain. Decline the extra confirmation when testing physical hardware. Do not enable unsafe flags.
+
+[Manual](MANUAL.md) · [Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md)

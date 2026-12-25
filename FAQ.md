@@ -1,5 +1,7 @@
-# GRGPU ∞ · FAQ
+# GRGPU ∞ · FAQ · v0.1.0-alpha.5b
 
-Can I earn money? No. Can I run other programs? No. Why zero providers? Check group, grants, expiry, Start and selected engine. Can I close the window? CPU continues until Quit or Stop. Keep WebGPU visible. Can I use a phone? The responsive UI still requires a local agent.
+- **Online but zero peers?** Infrastructure responded. You still need membership and a working peer route. See [troubleshooting](TROUBLESHOOTING.md).
+- **Always a new code?** No, if saved identities and group reconnect. After a Station restart refresh the card first.
+- **Can I run my own program?** Only the built-in Mandelbrot workload is accepted. Test credits have no cash value.
 
-[ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.md)
+[Manual](MANUAL.md) · [Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md)

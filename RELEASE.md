@@ -1,24 +1,46 @@
-# GRGPU ∞ v0.1.0-alpha.4 — Simplified Connectivity
+# GRGPU ∞ · v0.1.0-alpha.5b — GPU Fix, WebGL2 Backend & Stability Update
 
-Connect with an ID and a temporary code. The client finds a local Station card, can start private infrastructure from the GUI, and puts the infrastructure details inside the connection code. Direct and LAN paths stay preferred. Relay remains the fallback. Start in a fresh folder. Both computers need this same Alpha 4 build.
+[English manual](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.5b/MANUAL.md) · [Ελληνικός οδηγός](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.5b/MANUAL.el.md) · [SHA256SUMS](https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.5b/SHA256SUMS.txt)
 
-Trusted private testing only. Unsigned. No public infrastructure. GO-2024-3218 remains open.
+**CPU · GPU — WebGPU · GPU — WebGL2**
 
-The owner tested two Windows computers over the Internet. Computer A: Windows 10, AMD Ryzen 7 1700X, 16 threads, 23.9 GiB RAM, NVIDIA GeForce GT 730 4 GB. Computer B: Windows 11 in VirtualBox on a remote Linux server, 6 CPU threads, 32 GB RAM. Successful: Internet connection, Relay, bidirectional CPU sharing, remote jobs, result verification, PNG return and sharing permissions. Both directions completed 16/16 tiles, about 8.6 tiles/sec, in about 1.86 seconds.
+Experimental pre-release for trusted private groups. Unsigned binaries. No complete independent audit. GO-2024-3218 remains a security concern. Physical WebGL2 over Internet, other physical adapters, RDP and long-duration stability remain unverified. Only the built-in Mandelbrot workload is supported.
 
-WebGPU sharing on the GT 730 auto-paused and was labeled “Σε παύση · WEBGPU manual”. CPU sharing is the verified remote path. The Copy button places the ID and a labeled code on the clipboard; paste the code itself into Connect. The first connection needs the full code. A short code works when both computers can already reach the same Station. Linux x64 was tested here with separate processes. Windows packages were rebuilt from this source. Other client targets were cross-built.
+Client Windows x64 tested by owner. Linux x64 client and Station tested automatically on loopback. Windows ARM64, Linux ARM64 and both macOS clients are compilation-only. All standalone Stations other than Linux x64 are compilation-only. The Windows field setup used the integrated Bundle.
 
-[Quick Start](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/QUICK_START.md) · [Server](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/SERVER.md) · [Portable](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/PORTABLE.md) · [Windows Server](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/WINDOWS_SERVER.md) · [Docker](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/DOCKER.md) · [Relay](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/RELAY.md) · [Rendezvous](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/RENDEZVOUS.md) · [Infrastructure](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/INFRASTRUCTURE.md) · [Networking](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/NETWORKING.md) · [Nat Traversal](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/NAT_TRAVERSAL.md) · [Troubleshooting](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/TROUBLESHOOTING.md) · [Security](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/SECURITY.md) · [Privacy](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/PRIVACY.md) · [Architecture](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/ARCHITECTURE.md) · [Protocol](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/PROTOCOL.md) · [Distributed](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/DISTRIBUTED.md) · [Benchmarks](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/BENCHMARKS.md) · [Known Limitations](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/KNOWN_LIMITATIONS.md) · [Infrastructure Contributors](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/INFRASTRUCTURE_CONTRIBUTORS.md)
+Tested application commit [a9f9391b4b232f5dc5ef58fb638c3b3fd72b4a9b](https://github.com/dosgr/GRGPU/commit/a9f9391b4b232f5dc5ef58fb638c3b3fd72b4a9b) · Release changes only affect documentation, packaging and GitHub infrastructure.
 
-Σύνδεση με ID και προσωρινό κωδικό. Ο client βρίσκει την τοπική κάρτα Station, μπορεί να ξεκινήσει ιδιωτική υποδομή από τη διεπαφή και βάζει τα στοιχεία υποδομής μέσα στον κωδικό. Προηγούνται οι διαδρομές LAN και η άμεση σύνδεση. Το Relay μένει η εναλλακτική διαδρομή. Ξεκίνα σε νέο φάκελο. Και οι δύο υπολογιστές χρειάζονται την ίδια έκδοση Alpha 4.
+## Owner field test · Two Windows PCs over the Internet · private Station Bundle · Relay E2E
 
-Μόνο ιδιωτικές δοκιμές με έμπιστους κόμβους. Ανυπόγραφα αρχεία. Δεν υπάρχει δημόσια υποδομή. Εκκρεμεί το GO-2024-3218.
+A provided WebGPU at 50% duty on Windows 10 x64, Ryzen 7 1700X (8 cores, 16 threads), 24 GB RAM and NVIDIA GeForce GT 730 4 GB. B requested work on Windows 11 x64 in VirtualBox on a dedicated Linux host, 6 CPU threads, 32 GB RAM, Microsoft Basic Display Adapter, NAT and TCP port forwarding. Peer and resource discovery, WebGPU permission, remote assignment, tile checks, PNG return and reconnection succeeded. WebGPU stayed enabled after completion.
 
-Ο ιδιοκτήτης δοκίμασε δύο υπολογιστές Windows μέσω Internet. Υπολογιστής Α: Windows 10, AMD Ryzen 7 1700X, 16 νήματα, 23,9 GiB RAM, NVIDIA GeForce GT 730 4 GB. Υπολογιστής Β: Windows 11 σε VirtualBox πάνω σε απομακρυσμένο διακομιστή Linux, 6 νήματα CPU, 32 GB RAM. Πέτυχαν: σύνδεση Internet, Relay, αμφίδρομη παροχή CPU, απομακρυσμένες εργασίες, επαλήθευση αποτελεσμάτων, επιστροφή PNG και άδειες παροχής. Και οι δύο κατευθύνσεις ολοκλήρωσαν 16/16 τμήματα, περίπου 8,6 τμήματα/δευτερόλεπτο, σε περίπου 1,86 δευτερόλεπτα.
+| Mandelbrot | Iterations | Verified | ms | tiles/s | |
+|---|---:|---:|---:|---:|---|
+| 512 × 512 | 256 | 16/16 · 100% | 2497 | 6.4 | PASS |
+| 1024 × 1024 | 1024 | 32/32 · 100% | — | 4.9 | PASS |
 
-Η παροχή WebGPU στην GT 730 μπήκε αυτόματα σε παύση και σημειώθηκε «Σε παύση · WEBGPU manual». Η παροχή CPU είναι η επαληθευμένη απομακρυσμένη διαδρομή. Το κουμπί Αντιγραφή βάζει στο πρόχειρο το ID και τον κωδικό με ετικέτες· επικόλλησε τον ίδιο τον κωδικό στη Σύνδεση. Η πρώτη σύνδεση θέλει τον πλήρη κωδικό. Ο σύντομος κωδικός δουλεύει όταν και οι δύο υπολογιστές φτάνουν ήδη το ίδιο Station. Το Linux x64 δοκιμάστηκε εδώ με χωριστές διεργασίες. Τα πακέτα Windows μεταγλωττίστηκαν ξανά από αυτόν τον κώδικα. Οι υπόλοιποι στόχοι client μόνο μεταγλωττίστηκαν.
+No elapsed time was reported for the second job. These are owner results on the named installation. They are separate from Linux Chromium SwiftShader software automation (42 jobs in 67.2 s, forced Relay, both browser backends, device and context recovery).
 
-[Γρήγορη εκκίνηση](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/QUICK_START.el.md) · [Διακομιστής](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/SERVER.el.md) · [Συμβατότητα](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/PORTABLE.el.md) · [Windows Server](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/WINDOWS_SERVER.el.md) · [Docker](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/DOCKER.el.md) · [Αναμετάδοση](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/RELAY.el.md) · [Ανακάλυψη](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/RENDEZVOUS.el.md) · [Κέντρο υποδομών](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/INFRASTRUCTURE.el.md) · [Σύνδεση](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/NETWORKING.el.md) · [Διέλευση NAT](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/NAT_TRAVERSAL.el.md) · [Επίλυση προβλημάτων](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/TROUBLESHOOTING.el.md) · [Ασφάλεια](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/SECURITY.el.md) · [Ιδιωτικότητα](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/PRIVACY.el.md) · [Αρχιτεκτονική](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/ARCHITECTURE.el.md) · [Πρωτόκολλο](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/PROTOCOL.el.md) · [Κατανομή](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/DISTRIBUTED.el.md) · [Μετρήσεις](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/BENCHMARKS.el.md) · [Περιορισμοί](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/KNOWN_LIMITATIONS.el.md) · [Συντελεστές υποδομών](https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.4/INFRASTRUCTURE_CONTRIBUTORS.el.md)
+---
+
+**CPU · GPU — WebGPU · GPU — WebGL2**
+
+Πειραματική προέκδοση για έμπιστες ιδιωτικές ομάδες. Ανυπόγραφα εκτελέσιμα. Χωρίς πλήρη ανεξάρτητο έλεγχο. Παραμένει η προειδοποίηση GO-2024-3218. Εκκρεμούν WebGL2 σε φυσική GPU μέσω Internet, άλλοι προσαρμογείς, RDP και μακροχρόνια σταθερότητα. Υποστηρίζεται μόνο ο ενσωματωμένος υπολογισμός Mandelbrot.
+
+Client Windows x64 δοκιμασμένος από τον δημιουργό. Client και Station Linux x64 ελεγμένα αυτόματα σε loopback. Windows ARM64, Linux ARM64 και δύο macOS clients μόνο μεταγλώττιση. Αυτόνομα Station εκτός Linux x64 μόνο μεταγλώττιση. Η εγκατάσταση Windows χρησιμοποίησε το ενσωματωμένο Bundle.
+
+Δοκιμασμένο commit εφαρμογής [a9f9391b4b232f5dc5ef58fb638c3b3fd72b4a9b](https://github.com/dosgr/GRGPU/commit/a9f9391b4b232f5dc5ef58fb638c3b3fd72b4a9b) · Οι αλλαγές δημοσίευσης αφορούν μόνο τεκμηρίωση, πακέτα και υποδομή GitHub.
+
+## Δοκιμή δημιουργού · Δύο υπολογιστές Windows μέσω Internet · ιδιωτικό Station Bundle · Relay E2E
+
+Ο Α παρείχε WebGPU με χρόνο εκτέλεσης 50% σε Windows 10 x64, Ryzen 7 1700X (8 πυρήνες, 16 νήματα), 24 GB RAM και NVIDIA GeForce GT 730 4 GB. Ο Β ζήτησε εργασία σε Windows 11 x64 σε VirtualBox σε dedicated Linux host, 6 νήματα, 32 GB RAM, Microsoft Basic Display Adapter, NAT και προώθηση TCP. Πέρασαν αναγνώριση κόμβου και πόρων, άδεια WebGPU, ανάθεση, έλεγχος τμημάτων, επιστροφή PNG και επανασύνδεση. Το WebGPU παρέμεινε ενεργό.
+
+| Mandelbrot | Iterations | Verified | ms | tiles/s | |
+|---|---:|---:|---:|---:|---|
+| 512 × 512 | 256 | 16/16 · 100% | 2497 | 6.4 | PASS |
+| 1024 × 1024 | 1024 | 32/32 · 100% | — | 4.9 | PASS |
+
+Δεν αναφέρθηκε χρόνος για τη δεύτερη εργασία. Οι μετρήσεις του δημιουργού αφορούν τη συγκεκριμένη εγκατάσταση. Χωριστά έγιναν αυτοματοποιημένες δοκιμές λογισμικού Linux Chromium SwiftShader (42 εργασίες σε 67,2 s, υποχρεωτικό Relay, δύο μηχανές browser, ανάκτηση συσκευής και context).
 
 **GRGPU ∞ — Global Resources GPU**
 
@@ -57,3 +79,5 @@ Created in Greece. Open to the world.
 **99% Yours. 1% Ours. 100% Open Source.**
 
 ∞
+
+**One Job. Many Devices. One Result.**

@@ -1,3 +1,7 @@
+[Οδηγός](MANUAL.el.md) · [Εγκατάσταση](INSTALL.el.md) · [Relay](DIRECT_SHARING.el.md) · [Αντιμετώπιση](TROUBLESHOOTING.el.md) · [Ασφάλεια](SECURITY.el.md) · [Μετρήσεις](BENCHMARKS.el.md) · [Στόχοι](ROADMAP.el.md) · [Συμμετοχή](CONTRIBUTING.el.md)
+
+Client Windows x64 δοκιμασμένος από τον δημιουργό. Client και Station Linux x64 ελεγμένα αυτόματα σε loopback. Windows ARM64, Linux ARM64 και δύο macOS clients μόνο μεταγλώττιση. Αυτόνομα Station εκτός Linux x64 μόνο μεταγλώττιση. Η εγκατάσταση Windows χρησιμοποίησε το ενσωματωμένο Bundle.
+
 # GRGPU ∞ · NETWORKING
 
 Η Alpha 4 συνδέει με ID και προσωρινό κωδικό. Ο κωδικός μεταφέρει το μυστικό σύζευξης και, αν υπάρχει, την κάρτα Station. Προηγούνται LAN και άμεση διαδρομή, μετά το Relay. Ο σύντομος κωδικός δουλεύει μόνο όταν και οι δύο υπολογιστές φτάνουν ήδη το ίδιο Station. Το κουμπί Αντιγραφή βάζει ετικέτες μαζί με τον κωδικό· επικόλλησε τον ίδιο τον κωδικό στη Σύνδεση. Ο ιδιοκτήτης ολοκλήρωσε αμφίδρομες απομακρυσμένες εργασίες CPU μέσω Internet και Relay. Δες [Περιορισμούς](KNOWN_LIMITATIONS.el.md).

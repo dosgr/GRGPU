@@ -1,3 +1,7 @@
+[Manual](MANUAL.md) · [Install](INSTALL.md) · [Relay](DIRECT_SHARING.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Security](SECURITY.md) · [Benchmarks](BENCHMARKS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+
+Client Windows x64 tested by owner. Linux x64 client and Station tested automatically on loopback. Windows ARM64, Linux ARM64 and both macOS clients are compilation-only. All standalone Stations other than Linux x64 are compilation-only. The Windows field setup used the integrated Bundle.
+
 # GRGPU ∞ · NAT TRAVERSAL
 
 The private client profile uses TCP IPv4. After the Station listener starts, GRGPU sends a STUN Binding request through the already vendored `pion/stun` library and records the mapped IPv4 address. STUN does not open a port and does not replace a relay.

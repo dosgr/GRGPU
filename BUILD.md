@@ -1,13 +1,16 @@
 ## v0.1.0-alpha.5b · GPU Fix, WebGL2 Backend & Stability Update
 
-Private pretest based exclusively on v0.1.0-alpha.4 (9851dfb). No public release.
+**CPU · GPU — WebGPU · GPU — WebGL2**
 
-- Dedicated browser worker per activation with a verified tile, revision guard, four-second heartbeat, event-driven task delivery, bounded diagnostics and explicit restart.
-- CPU, WebGPU and WebGL2 sharing, separate grants, remote engine filters, CPU verification and mixed scheduling. No automatic software switch. Existing both grants exclude WebGL2.
-- Device/context loss and local communication failures have separate reasons. Background visibility no longer calls Pause. Redact Station endpoints in Test Center exports.
-- Windows x64 cross-build only. Hardware GPU, RDP and Internet validation pending. Read [field guide and QA](PRETEST.txt) first. Prior release documentation and screenshots below are historical.
+Experimental pre-release for trusted private groups. Unsigned binaries. No complete independent audit. GO-2024-3218 remains a security concern. Physical WebGL2 over Internet, other physical adapters, RDP and long-duration stability remain unverified. Only the built-in Mandelbrot workload is supported.
 
----
+Client Windows x64 tested by owner. Linux x64 client and Station tested automatically on loopback. Windows ARM64, Linux ARM64 and both macOS clients are compilation-only. All standalone Stations other than Linux x64 are compilation-only. The Windows field setup used the integrated Bundle.
+
+Tested application commit [a9f9391b4b232f5dc5ef58fb638c3b3fd72b4a9b](https://github.com/dosgr/GRGPU/commit/a9f9391b4b232f5dc5ef58fb638c3b3fd72b4a9b) · Release changes only affect documentation, packaging and GitHub infrastructure.
+
+
+
+Remote WebGL2 now supports verified tiles. Explicit render requests and results use Info.Engine. Existing both grants cover CPU and WebGPU only. Use webgl2 or all for WebGL2. Use the same version on both ends. See the manual for current behavior. Earlier notes below are historical.
 
 # GRGPU ∞ · BUILD
 
@@ -21,7 +24,7 @@ sha256sum -c BINARY-SHA256.txt
 ```
 
 
-Go 1.27.5, POSIX shell and Python 3.10+. Source includes vendor. Run in project root. Compare binary hashes with BENCHMARKS.md. Packaging does not promise identical archive timestamps. Optional GUI tests require Playwright and isolated Chrome, idle.py requires psutil.
+Go 1.27.5, POSIX shell and Python 3.10+. Source includes vendor. Run in project root. Compare binary hashes with BINARY-SHA256.txt. Packaging does not promise identical archive timestamps. Optional GUI tests require Playwright and isolated Chrome, idle.py requires psutil.
 
 ```sh
 export CGO_ENABLED=0 GOPROXY=off
@@ -34,3 +37,10 @@ python3 tests/mesh.py dist/linux-amd64/grgpu
 ```
 
 [ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.md)
+
+After both build scripts, run the following at the release tag with full Git history. Use a new output directory. The patch covers the full delta from alpha.4 and the bundle retains the tested parent. Compare raw binaries independently of archive metadata. PRETEST files are historical test records from before owner validation.
+
+    export CGO_ENABLED=0 GOPROXY=off
+    python3 release_check.py
+    python3 package_release.py ../release
+    (cd ../release && sha256sum -c SHA256SUMS.txt)

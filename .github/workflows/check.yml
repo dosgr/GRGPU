@@ -21,6 +21,10 @@ jobs:
           sh build.sh
           sh stations.sh
           python3 tests/station.py dist/linux-amd64/grgpu dist/stations/GRGPU-Station-linux-amd64
+          python3 tests/meet.py dist/linux-amd64/grgpu dist/stations/GRGPU-Station-linux-amd64
+          python3 tests/swarm.py dist/linux-amd64/grgpu
+          python3 release_check.py
+          sha256sum -c dist/BINARY-SHA256.txt
           for i in join permissions mesh; do python3 tests/$i.py dist/linux-amd64/grgpu; done
           python3 -m json.tool docs/hardware.json >/dev/null
       - name: Security scan with explicit advisory baseline
@@ -32,3 +36,13 @@ jobs:
             grep -Fxq 'Vulnerability #1: GO-2024-3218' scan.txt
             echo '::warning::Review GO-2024-3218 per SECURITY.md'
           }
+      - name: Keep build evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: genesis-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/*.cdx.json
+            dist/BINARY-SHA256.txt
+            scan.txt
+          retention-days: 14
