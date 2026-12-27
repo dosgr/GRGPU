@@ -4,6 +4,8 @@ Next validation priorities are cold pairing across different Genesis nodes, fail
 
 Προτεραιότητες είναι η αρχική σύνδεση μέσω διαφορετικών Genesis, το failover κατά την εκτέλεση, η πιστοποίηση υλικού και ο έλεγχος μικτών μηχανών. Δεν έχουν οριστεί ημερομηνίες.
 
+Μεταγενέστερη εργασία Core, μόνο καταγεγραμμένη και όχι ξεκινημένη εδώ: αξιοπιστία pairing μεταξύ Genesis, ετοιμότητα relay, αυτόματη ανάκτηση, παραγωγικό failover, επίσημο DNS bootstrap, πύλες TCP, ιδιωτικότητα υποδομής, φυσική επαλήθευση GPU, μεγαλύτερα φορτία GPU, μετρήσεις CPU/GPU, πολλαπλοί πάροχοι και αιτούντες, επαλήθευση credits, προγραμματισμένη δωρεά πόρων, δημόσιο API, Network Explorer, παγκόσμια στατιστικά, εταιρικό dashboard, πύλη browser προς mesh, SDK, widgets, συμπερασμός LLM, φορτία AI, κατανεμημένος επιστημονικός υπολογισμός και κινητή συμβατότητα. Η alpha.6e είναι χωριστή μελλοντική εντολή. Το Core και το Station μένουν αμετάβλητα σε αυτή τη συμπληρωματική ενημέρωση τεκμηρίωσης.
+
 [Guide / Οδηγός](docs/alpha6d/Guide.md) · [Windows QA](docs/alpha6d/GRGPU-alpha6d-Field-Verification.md) · [Lab / Εργαστήριο](docs/alpha6d/Lab.md) · [Architecture / Αρχιτεκτονική](docs/alpha6d/Technical.md) · [Developers / Ανάπτυξη](BUILD.md) · [FAQ](FAQ.md) · [Changelog / Αλλαγές](CHANGELOG.md) · [Roadmap / Στόχοι](ROADMAP.md) · [Pages](https://dosgr.github.io/GRGPU/)
 
 ---

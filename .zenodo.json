@@ -1,7 +1,7 @@
 {
   "title": "GRGPU ∞ — Global Resources GPU",
   "upload_type": "software",
-  "description": "<p><strong>The BitTorrent of Computing Power.</strong></p><p><strong>English</strong></p><p>GRGPU ∞ (Global Resources GPU), v0.1.0-alpha.5b, GPU Fix, WebGL2 Backend &amp; Stability Update. Experimental open-source software for requesting and supplying verified Mandelbrot tiles in a trusted private peer group. Code is licensed under AGPL-3.0-only. Original documentation is licensed under CC BY-SA 4.0.</p><p><strong>Ελληνικά</strong></p><p>GRGPU ∞ (Global Resources GPU), v0.1.0-alpha.5b, GPU Fix, WebGL2 Backend &amp; Stability Update. Πειραματικό λογισμικό ανοιχτού κώδικα για αίτηση και παροχή επαληθευμένων τμημάτων Mandelbrot σε έμπιστη ιδιωτική ομάδα. Ο κώδικας διατίθεται με AGPL-3.0-only. Η πρωτότυπη τεκμηρίωση διατίθεται με CC BY-SA 4.0.</p>",
+  "description": "<p><strong>The Torrent of Computing Power.</strong></p><p><strong>English</strong></p><p>GRGPU ∞ (Global Resources GPU), v0.1.0-alpha.6d, P2P Reliability, Peer Discovery &amp; Verified Execution. Experimental Alpha Pre-release of open-source software for requesting and supplying verified Mandelbrot tiles in a trusted private peer group. Official release: https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.6d. Commit e295f53daf54ef123a0ad7f16c854ae93fbc4ccf. Concept DOI 10.5281/zenodo.25638791. Version DOI 10.5281/zenodo.25673944. Code is licensed under AGPL-3.0-only. Original documentation is licensed under CC BY-SA 4.0.</p><p><strong>Ελληνικά</strong></p><p>GRGPU ∞ (Global Resources GPU), v0.1.0-alpha.6d, P2P Reliability, Peer Discovery &amp; Verified Execution. Πειραματική προέκδοση Alpha λογισμικού ανοιχτού κώδικα για αίτηση και παροχή επαληθευμένων τμημάτων Mandelbrot σε έμπιστη ιδιωτική ομάδα. Επίσημη έκδοση: https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.6d. Ο κώδικας διατίθεται με AGPL-3.0-only. Η πρωτότυπη τεκμηρίωση διατίθεται με CC BY-SA 4.0.</p>",
   "creators": [
     {
       "name": "Kekempanos, Lykourgos",
@@ -10,21 +10,28 @@
   ],
   "access_right": "open",
   "license": "AGPL-3.0-only",
-  "version": "v0.1.0-alpha.5b",
+  "version": "v0.1.0-alpha.6d",
   "language": "eng",
   "keywords": [
     "GRGPU",
-    "GPU",
+    "distributed computing",
+    "peer-to-peer",
+    "GPU computing",
     "WebGPU",
-    "WebGL2",
+    "volunteer computing",
     "Mandelbrot"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.6d",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
     {
       "identifier": "https://github.com/dosgr/GRGPU",
       "relation": "isSupplementTo",
       "scheme": "url"
     }
   ],
-  "notes": "The conventional GitHub–Zenodo webhook stays disabled. This file is metadata for a later manual archive draft. It does not publish a record and it does not create a second DOI series by itself."
+  "notes": "The conventional GitHub–Zenodo webhook stays disabled. alpha.6d is already published as 10.5281/zenodo.25673944 under Concept DOI 10.5281/zenodo.25638791. This file is metadata for later dry-run checks. It does not publish a record by itself."
 }

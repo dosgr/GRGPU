@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report / Αναφορά ασφαλείας
+    url: https://github.com/dosgr/GRGPU/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue. / Ανέφερε ευπάθειες ιδιωτικά.
+  - name: Community discussions / Συζητήσεις κοινότητας
+    url: https://github.com/dosgr/GRGPU/discussions
+    about: Questions, research notes and hardware reports. / Ερωτήσεις, έρευνα και αναφορές υλικού.
