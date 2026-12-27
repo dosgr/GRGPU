@@ -35,6 +35,18 @@ jobs:
             exit 1
           fi
           echo "available=true" >> "$GITHUB_OUTPUT"
+      - name: Record the dependency comparison
+        if: steps.graph.outputs.available == 'true'
+        run: |
+          python3 - <<'PY'
+          import json
+          data = json.load(open("/tmp/dependency-graph.json", encoding="utf-8"))
+          print(f"dependency changes: {len(data)}")
+          vulns = sum(len(item.get("vulnerabilities") or []) for item in data)
+          print(f"vulnerabilities reported on changed dependencies: {vulns}")
+          for item in data:
+              print(f"{item.get('change_type')} {item.get('ecosystem')} {item.get('name')}@{item.get('version')}")
+          PY
       - name: Review dependency changes
         if: steps.graph.outputs.available == 'true'
         uses: actions/dependency-review-action@0fa40c3c10055986a88de3baa0d6ec17c5a894b3 # v4.2.3

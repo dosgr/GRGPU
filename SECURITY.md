@@ -25,4 +25,17 @@ Experimental, trusted devices only. Report sensitive findings privately through 
 
 Internal review, not an independent audit. Go module verification and vet passed. Updated pion/dtls/v3 from 3.1.4 to 3.1.14. govulncheck still flags [GO-2024-3218](https://pkg.go.dev/vuln/GO-2024-3218) in kad-dht v0.43.1, no listed fix. Discovery availability is at risk with hostile members. Private PSK, separate prefix, no public IPFS bootstraps, explicit addresses and independent permissions bound exposure. Keep untrusted networks disabled. Review again before broader release.
 
+## GO-2024-3218 assessment for alpha.6d
+
+This note records the advisory. It does not change Core, Station, dependencies, or the published alpha.6d binaries.
+
+- Identifiers: [GO-2024-3218](https://pkg.go.dev/vuln/GO-2024-3218), [CVE-2023-26248](https://nvd.nist.gov/vuln/detail/CVE-2023-26248), [GHSA-mqr9-hjr8-2m9w](https://github.com/advisories/GHSA-mqr9-hjr8-2m9w).
+- Published severity: Medium. CVSS 3.1 base score 5.3 (`AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N`). The GitHub advisory lists `github.com/libp2p/go-libp2p-kad-dht` `<= 0.20.0` with no patched version. The Go vulnerability database marks every version of that module, and lists no fix.
+- Installed module: `github.com/libp2p/go-libp2p-kad-dht` v0.43.1. The Genesis check still reports this one reachable finding.
+- What the advisory describes: a Sybil peer can place itself near a DHT key and interfere with provider lookup. In public IPFS that can hide who holds content.
+- What alpha.6d actually calls: `mesh.go` advertises and searches the service name through `RoutingDiscovery`, which calls `IpfsDHT.Provide` and `IpfsDHT.FindProvidersAsync`. Value records are disabled. The DHT uses protocol prefix `/grgpu`, an empty bootstrap list, and a private-network key.
+- Effect on GRGPU: a member who already has the group key could try to hide or delay discovery of other members. That is an availability problem for peer discovery. It does not by itself break the SHA256 check of a completed Mandelbrot chunk, and it is not remote code execution.
+- What limits exposure: a peer without the private-network key cannot join. Direct addresses, the relay, and separate permissions still exist. The release remains for trusted groups.
+- What this work does not do: it does not upgrade kad-dht, and it does not claim a fix. Any dependency change belongs to a later Core release.
+
 [ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.md)
