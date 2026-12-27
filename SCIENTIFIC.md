@@ -6,7 +6,7 @@ This note is a project document. It is not a peer-reviewed paper and it has not 
 
 ## Abstract
 
-GRGPU ∞ is experimental open-source software for requesting and verifying Mandelbrot tiles among trusted peers. Version `v0.1.0-alpha.6d` is archived at [10.5281/zenodo.25673944](https://doi.org/10.5281/zenodo.25673944). The Concept DOI is [10.5281/zenodo.25638791](https://doi.org/10.5281/zenodo.25638791).
+GRGPU ∞ is an open-source decentralized network for sharing CPU and GPU computing power. The official slogan is GRGPU ∞ — The Torrent of Computing Power. Version `v0.1.0-alpha.6d` implements trusted private peer groups and verified exchange of the current experimental workload. Mandelbrot tiles are that verification workload. Broader workloads remain future work. This version is archived at [10.5281/zenodo.25673944](https://doi.org/10.5281/zenodo.25673944). The Concept DOI is [10.5281/zenodo.25638791](https://doi.org/10.5281/zenodo.25638791).
 
 ## Implemented and previously verified
 

@@ -14,6 +14,12 @@ Cite the project with the Concept DOI [10.5281/zenodo.25638791](https://doi.org/
 
 ## English
 
+GRGPU ∞ is an open-source decentralized network for sharing CPU and GPU computing power among peers. The official slogan is **GRGPU ∞ — The Torrent of Computing Power.**
+
+**Implemented in v0.1.0-alpha.6d.** Trusted private peer groups, peer discovery, Genesis relay, and verified exchange of the current experimental workload. Mandelbrot tiles are that verification workload. They are not the whole project goal.
+
+**Future work, not implemented in this pre-release.** Broader CPU and GPU workloads, a wider public network, paid computation, and native hardware certification. See [ROADMAP.md](ROADMAP.md).
+
 Experimental Alpha Pre-release for trusted private groups. Two Windows computers exchanged verified Mandelbrot work through GENESIS 01 ∞ with test credits off. A requested CPU from B (256 × 256, 128 iterations, 8/8 in 808 ms). B requested WebGPU from A (512 × 512, 256 iterations, 16/16 in 2.753 s). Independent reconstruction matched both PNG digests and all 24 blocks. No digest mismatch or duplicate completion was recorded.
 
 Use the original unsigned portable packages containing Core and Station. Check SHA256SUMS before extracting. Start START-6D.bat or START-6D.sh. Follow the [illustrated guide](docs/alpha6d/Guide.md) in place of historical notes inside the preserved packages. Pair with a full private invitation. Grant only the intended peer and engine.

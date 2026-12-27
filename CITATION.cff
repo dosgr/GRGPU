@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use GRGPU ∞, please cite the Concept DOI for the project."
 title: "GRGPU ∞ — Global Resources GPU"
-abstract: "The Torrent of Computing Power. Experimental open-source software for requesting and supplying verified Mandelbrot tiles in a trusted private peer group."
+abstract: "GRGPU ∞ — The Torrent of Computing Power. Open-source decentralized network for sharing CPU and GPU computing power. The current experimental pre-release verifies work inside trusted private peer groups. Mandelbrot tiles are the present verification workload, not the whole project goal. Broader workloads remain future work."
 type: software
 authors:
   - family-names: Kekempanos
