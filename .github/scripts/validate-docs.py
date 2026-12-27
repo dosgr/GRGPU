@@ -53,6 +53,10 @@ def check_citation() -> None:
     ):
         if needle not in text:
             fail(f"CITATION.cff missing {needle}")
+    if "The Torrent of Computing Power" not in text:
+        fail("CITATION.cff missing the official slogan")
+    if "sharing CPU and GPU computing power" not in text:
+        fail("CITATION.cff must describe the broader CPU and GPU sharing goal")
     meta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
     if meta.get("license") != "https://spdx.org/licenses/AGPL-3.0-only":
         fail("codemeta.json license changed")
@@ -78,6 +82,9 @@ def check_pages() -> None:
         'name="twitter:card"',
         "archive.softwareheritage.org/badge/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf/",
         "swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee",
+        "The Torrent of Computing Power",
+        "sharing CPU and GPU computing power",
+        "Broader workloads remain future work",
     ):
         if needle not in html:
             fail(f"docs/index.html missing {needle}")
