@@ -1,0 +1,31 @@
+# GRGPU ∞ · Scientific note
+
+[Ελληνικά](SCIENTIFIC.el.md)
+
+This note is a project document. It is not a peer-reviewed paper and it has not been submitted to JOSS or any journal.
+
+## Abstract
+
+GRGPU ∞ is experimental open-source software for requesting and verifying Mandelbrot tiles among trusted peers. Version `v0.1.0-alpha.6d` is archived at [10.5281/zenodo.25673944](https://doi.org/10.5281/zenodo.25673944). The Concept DOI is [10.5281/zenodo.25638791](https://doi.org/10.5281/zenodo.25638791).
+
+## Implemented and previously verified
+
+The official field report records two Windows computers exchanging work through GENESIS 01 ∞ with test credits off: CPU 256 × 256, 128 iterations, 8/8 in 808 ms; WebGPU 512 × 512, 256 iterations, 16/16 in 2.753 s; 24/24 verified chunks; no SHA256 mismatch; no duplicate completion. Those measurements come from the published alpha.6d evidence. This note does not replace them with a new run.
+
+The official laboratory report records separate Linux measurements, including pairing failures across different Genesis processes.
+
+## Limits
+
+Cross-Genesis pairing can fail before work begins. Production failover, physical GPU acceleration, paid computation and a public network census are not established. GO-2024-3218 remains under review.
+
+## Reproducibility
+
+Use the official release assets and SHA256SUMS. The Software Heritage revision is `swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf`.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff). Cite the Concept DOI for the project and the version DOI for alpha.6d.
+
+## Future publication
+
+A later JOSS or workshop submission would need a stable feature set, a paper written and approved by the author, and no claim that alpha.6d is a finished scientific instrument.

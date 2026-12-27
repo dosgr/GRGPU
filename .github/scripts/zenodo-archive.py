@@ -19,7 +19,8 @@ def load_meta() -> dict:
     data = json.loads(META.read_text(encoding="utf-8"))
     if data.get("title") != "GRGPU ∞ — Global Resources GPU":
         raise SystemExit("unexpected Zenodo title")
-    if "The BitTorrent of Computing Power" not in data.get("description", ""):
+    description = data.get("description", "")
+    if "The Torrent of Computing Power" not in description and "The BitTorrent of Computing Power" not in description:
         raise SystemExit("tagline missing from Zenodo description")
     if not data.get("version"):
         raise SystemExit("version missing")

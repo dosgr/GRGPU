@@ -1,0 +1,42 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "GRGPU ∞ — Global Resources GPU",
+  "description": "The Torrent of Computing Power. Experimental open-source software for requesting and supplying verified Mandelbrot tiles in a trusted private peer group.",
+  "version": "0.1.0-alpha.6d",
+  "datePublished": "2026-12-27",
+  "license": "https://spdx.org/licenses/AGPL-3.0-only",
+  "codeRepository": "https://github.com/dosgr/GRGPU",
+  "url": "https://dosgr.github.io/GRGPU/",
+  "programmingLanguage": "Go",
+  "runtimePlatform": ["Windows AMD64", "Linux AMD64"],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Lykourgos",
+      "familyName": "Kekempanos",
+      "alternateName": "Lyk"
+    }
+  ],
+  "copyrightHolder": {
+    "@type": "Person",
+    "givenName": "Lykourgos",
+    "familyName": "Kekempanos"
+  },
+  "identifier": [
+    "https://doi.org/10.5281/zenodo.25638791",
+    "https://doi.org/10.5281/zenodo.25673944",
+    "swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf"
+  ],
+  "releaseNotes": "https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.6d",
+  "developmentStatus": "Alpha",
+  "applicationCategory": "Distributed computing",
+  "keywords": [
+    "distributed-computing",
+    "peer-to-peer",
+    "gpu-computing",
+    "webgpu",
+    "volunteer-computing",
+    "reproducible-research"
+  ]
+}

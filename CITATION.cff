@@ -15,3 +15,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25638791"
     description: "Concept DOI for all GRGPU versions"
+  - type: doi
+    value: "10.5281/zenodo.25673944"
+    description: "Version DOI for GRGPU v0.1.0-alpha.6d"
+  - type: swh
+    value: "swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf"
+    description: "Software Heritage revision of the alpha.6d release commit"

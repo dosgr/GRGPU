@@ -1,6 +1,6 @@
 # GRGPU ∞ · v0.1.0-alpha.6d · CONTRIBUTING
 
-Follow [BUILD.md](BUILD.md). Branch from the release, use disposable loopback identities, test both directions and attach redacted results. Never include a live profile or a real invitation.
+Follow [BUILD.md](BUILD.md) and [DEVELOPERS.md](DEVELOPERS.md). Branch from the release, use disposable loopback identities, test both directions and attach redacted results. Never include a live profile or a real invitation. Do not change Core or Station behaviour unless a later owner order authorises a new Core version.
 
 Ακολούθησε το [BUILD.md](BUILD.md). Χρησιμοποίησε χωριστό κλάδο και προσωρινές τοπικές ταυτότητες. Έλεγξε και τις δύο κατευθύνσεις. Υπόβαλε καθαρισμένα αποτελέσματα χωρίς προφίλ ή πρόσκληση.
 
