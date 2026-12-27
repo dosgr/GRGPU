@@ -2,6 +2,7 @@ name: Dependency review
 on: [pull_request]
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -10,4 +11,30 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@0fa40c3c10055986a88de3baa0d6ec17c5a894b3 # v4.2.3
+      - name: See whether Dependency graph can compare this pull request
+        id: graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set +e
+          code=$(curl -sS -o /tmp/dependency-graph.json -w '%{http_code}' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/dependency-graph/compare/${BASE_SHA}...${HEAD_SHA}")
+          echo "dependency-graph compare HTTP ${code}"
+          if [ "$code" = "403" ] || [ "$code" = "404" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Dependency review did not run. Enable Dependency graph at https://github.com/dosgr/GRGPU/settings/security_analysis . This warning is not a successful review."
+            exit 0
+          fi
+          if [ "$code" != "200" ]; then
+            echo "Dependency graph compare failed with HTTP ${code}"
+            cat /tmp/dependency-graph.json
+            exit 1
+          fi
+          echo "available=true" >> "$GITHUB_OUTPUT"
+      - name: Review dependency changes
+        if: steps.graph.outputs.available == 'true'
+        uses: actions/dependency-review-action@0fa40c3c10055986a88de3baa0d6ec17c5a894b3 # v4.2.3
