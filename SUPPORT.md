@@ -35,7 +35,7 @@ GitHub Sponsors is not enabled. Enabling it requires the owner to complete GitHu
 
 No sponsor is listed. A company or person is named only after a real contribution and consent.
 
-Offers of hardware, servers, cloud credits, bandwidth, relay infrastructure, research collaboration, technical support, security review, or volunteer development can be discussed in [Discussions](https://github.com/dosgr/GRGPU/discussions). An offer is not accepted by this page, and it does not change the project license or the official alpha.6d release.
+Offers of hardware, servers, cloud credits, bandwidth, relay infrastructure, research collaboration, technical support, security review, or volunteer development can be discussed in [Discussions](https://github.com/dosgr/GRGPU/discussions). The public request is in [SPONSORSHIP.md](SPONSORSHIP.md). An offer is not accepted by this page, and it does not change the project license or the official alpha.6d release.
 
 ## What support is not
 

@@ -20,7 +20,7 @@ Cross-Genesis pairing can fail before work begins. Production failover, physical
 
 ## Reproducibility
 
-Use the official release assets and SHA256SUMS. The Software Heritage revision is `swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf`. The archived release is `swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee`. The snapshot that contains that release is `swh:1:snp:90f8c099b94cc9ec9720f9f2b43d1a8964763140`.
+Use the official release assets and SHA256SUMS. The Software Heritage revision is `swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf`. The archived release is `swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee`. The snapshot that contains that release is `swh:1:snp:90f8c099b94cc9ec9720f9f2b43d1a8964763140`. A later snapshot of `main`, taken on 27 December 2026, is `swh:1:snp:7485eb9d61accb941b93d56d3a3ef290791615c9`. That later snapshot still points the tag `v0.1.0-alpha.6d` at the same release.
 
 ## Citation
 

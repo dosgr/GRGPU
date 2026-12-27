@@ -27,3 +27,6 @@ identifiers:
   - type: swh
     value: "swh:1:snp:90f8c099b94cc9ec9720f9f2b43d1a8964763140"
     description: "Software Heritage snapshot that contains the alpha.6d release"
+  - type: swh
+    value: "swh:1:snp:7485eb9d61accb941b93d56d3a3ef290791615c9"
+    description: "Later Software Heritage snapshot of main that still contains the alpha.6d release"
