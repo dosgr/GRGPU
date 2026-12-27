@@ -10,7 +10,7 @@
 
 [Guide / Οδηγός](docs/alpha6d/Guide.md) · [Windows QA](docs/alpha6d/GRGPU-alpha6d-Field-Verification.md) · [Lab / Εργαστήριο](docs/alpha6d/Lab.md) · [Architecture / Αρχιτεκτονική](docs/alpha6d/Technical.md) · [Developers / Ανάπτυξη](DEVELOPERS.md) · [FAQ](FAQ.md) · [Changelog / Αλλαγές](CHANGELOG.md) · [Roadmap / Στόχοι](ROADMAP.md) · [Support / Υποστήριξη](SUPPORT.md) · [Community / Κοινότητα](COMMUNITY.md) · [Science / Επιστήμη](SCIENTIFIC.md) · [Pages](https://dosgr.github.io/GRGPU/)
 
-Cite the project with the Concept DOI [10.5281/zenodo.25638791](https://doi.org/10.5281/zenodo.25638791). Cite this pre-release with the version DOI [10.5281/zenodo.25673944](https://doi.org/10.5281/zenodo.25673944). Archived revision: [swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf](https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf). The Windows figures above are the previously published field results, not a new run.
+Cite the project with the Concept DOI [10.5281/zenodo.25638791](https://doi.org/10.5281/zenodo.25638791). Cite this pre-release with the version DOI [10.5281/zenodo.25673944](https://doi.org/10.5281/zenodo.25673944). Archived revision: [swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf](https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf). Release: [swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee](https://archive.softwareheritage.org/swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee). The Windows figures above are the previously published field results, not a new run.
 
 ## English
 
