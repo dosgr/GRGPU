@@ -1,7 +1,37 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRGPU ∞ — Global Resources GPU</title><link rel="icon" href="brand/dark.ico">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRGPU ∞ — Global Resources GPU</title>
+<meta name="description" content="GRGPU ∞ — The Torrent of Computing Power. Experimental Alpha pre-release for requesting and verifying Mandelbrot tiles in a trusted private peer group.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dosgr.github.io/GRGPU/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GRGPU ∞">
+<meta property="og:title" content="GRGPU ∞ — Global Resources GPU">
+<meta property="og:description" content="The Torrent of Computing Power. Experimental Alpha pre-release v0.1.0-alpha.6d for trusted private peer groups.">
+<meta property="og:url" content="https://dosgr.github.io/GRGPU/">
+<meta property="og:image" content="https://dosgr.github.io/GRGPU/english.png">
+<meta property="og:image:alt" content="GRGPU ∞ English project screen">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GRGPU ∞ — Global Resources GPU">
+<meta name="twitter:description" content="The Torrent of Computing Power. Experimental Alpha pre-release v0.1.0-alpha.6d.">
+<meta name="twitter:image" content="https://dosgr.github.io/GRGPU/english.png">
+<link rel="icon" href="brand/dark.ico">
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px;color:#ebfaf8;background:#081926;font:17px/1.6 system-ui}a{color:#65dfce;text-underline-offset:4px}header,nav,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #305065;padding-bottom:18px}h1{font-size:clamp(34px,6vw,68px);letter-spacing:-.04em;line-height:1.12;margin:18px 0}article{padding:42px 0}small{color:#79e3d1;font-weight:650}p{max-width:78ch}section,footer{margin-top:32px;padding:24px 0;border-top:1px solid #305065}.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#58d4bd;color:#062326;font-weight:700;text-decoration:none}.row>*{flex:1;min-width:min(100%,285px)}img.panel{display:block;max-width:100%;margin:auto;border-radius:9px}h2{font-size:26px;margin:0 0 10px}footer{font-size:14px}li{margin:8px 0}
-</style></head><body><header><nav><img src="brand/dark.svg" width="38" alt=""><b>GRGPU ∞ — Global Resources GPU</b></nav><nav><a href="#en">English</a><a href="#el" lang="el">Ελληνικά</a><a href="https://github.com/dosgr/GRGPU">GitHub</a></nav></header><article lang="en" id="en"><small>v0.1.0-alpha.6d · EXPERIMENTAL ALPHA PRE-RELEASE</small>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px;color:#ebfaf8;background:#081926;font:17px/1.6 system-ui}a{color:#65dfce;text-underline-offset:4px}header,nav,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #305065;padding-bottom:18px}h1{font-size:clamp(34px,6vw,68px);letter-spacing:-.04em;line-height:1.12;margin:18px 0}article{padding:42px 0}small{color:#79e3d1;font-weight:650}p{max-width:78ch}section,footer{margin-top:32px;padding:24px 0;border-top:1px solid #305065}.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#58d4bd;color:#062326;font-weight:700;text-decoration:none}.row>*{flex:1;min-width:min(100%,285px)}img.panel{display:block;max-width:100%;margin:auto;border-radius:9px}img.badge{height:20px;width:auto}h2{font-size:26px;margin:0 0 10px}footer{font-size:14px}li{margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<nav><img src="brand/dark.svg" width="38" alt=""><b>GRGPU ∞ — Global Resources GPU</b></nav>
+<nav><a href="#en">English</a><a href="#el" lang="el">Ελληνικά</a><a href="https://github.com/dosgr/GRGPU">GitHub</a></nav>
+</header>
+<article lang="en" id="en">
+<small>v0.1.0-alpha.6d · EXPERIMENTAL ALPHA PRE-RELEASE</small>
 <h1>GRGPU ∞ — The Torrent of Computing Power.</h1>
 <p>Pair two trusted computers. Share CPU or WebGPU for a Mandelbrot calculation and verify each block on the requester.</p>
 <nav id="downloads-en"><a class="btn" href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/GRGPU-alpha6d-Windows-AMD64.zip">Windows AMD64</a><a class="btn" href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/GRGPU-alpha6d-Linux-AMD64.tar.gz">Linux AMD64</a><a href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/SHA256SUMS">SHA256SUMS</a><a href="https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.6d">Release</a></nav>
@@ -15,9 +45,19 @@
 <p>All block hashes and both PNGs matched independent reconstruction. Hardware acceleration and production failover remain unverified. Pairing across different Genesis nodes can fail. The lab recorded six pairing failures in 15 sessions. These figures are the previously published field results.</p>
 <nav><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/docs/alpha6d/GRGPU-alpha6d-Field-Verification.md">Field results</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/docs/alpha6d/Lab.md">Lab results</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/BUILD.md">Build and test</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/SECURITY.md">Security</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/FAQ.md">FAQ</a><a href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/GRGPU-alpha6d-Documentation.zip">Offline guide</a></nav></section>
 <section id="support-en"><h2>Archive, community and optional support</h2>
-<p>Concept DOI <a href="https://doi.org/10.5281/zenodo.25638791">10.5281/zenodo.25638791</a>. Version DOI <a href="https://doi.org/10.5281/zenodo.25673944">10.5281/zenodo.25673944</a>. Software Heritage <a href="https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf">swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf</a>.</p>
+<p>
+<a href="https://doi.org/10.5281/zenodo.25638791"><img class="badge" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25638791.svg" alt="Concept DOI"></a>
+<a href="https://doi.org/10.5281/zenodo.25673944"><img class="badge" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25673944.svg" alt="Version DOI"></a>
+<a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dosgr/GRGPU"><img class="badge" src="https://archive.softwareheritage.org/badge/origin/https://github.com/dosgr/GRGPU/" alt="Software Heritage origin"></a>
+<a href="https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf"><img class="badge" src="https://archive.softwareheritage.org/badge/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf/" alt="Software Heritage revision"></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/dosgr/GRGPU"><img class="badge" src="https://api.securityscorecards.dev/projects/github.com/dosgr/GRGPU/badge" alt="OpenSSF Scorecard"></a>
+</p>
+<p>Concept DOI <a href="https://doi.org/10.5281/zenodo.25638791">10.5281/zenodo.25638791</a>. Version DOI <a href="https://doi.org/10.5281/zenodo.25673944">10.5281/zenodo.25673944</a>. Software Heritage revision <a href="https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf">swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf</a>. Release <a href="https://archive.softwareheritage.org/swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee">swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee</a>. Snapshot <a href="https://archive.softwareheritage.org/swh:1:snp:90f8c099b94cc9ec9720f9f2b43d1a8964763140">swh:1:snp:90f8c099b94cc9ec9720f9f2b43d1a8964763140</a>.</p>
 <p>Support is optional. PayPal stays disabled. Bitcoin <code>bc1qaa9nqzsff4lfxv8krynxye8vdfy887pym3sklr</code>. Revolut <a href="https://revolut.me/stream">revolut.me/stream</a>. Facebook subscription <a href="https://www.facebook.com/kekempanos/support/">kekempanos/support</a>, charged monthly by Facebook. GitHub Sponsors is not enabled. No sponsor is listed.</p>
-<nav><a href="https://github.com/dosgr/GRGPU/discussions">Discussions</a><a href="https://github.com/dosgr/GRGPU/blob/main/DEVELOPERS.md">Developers</a><a href="https://github.com/dosgr/GRGPU/blob/main/SUPPORT.md">Support</a><a href="https://github.com/dosgr/GRGPU/blob/main/SCIENTIFIC.md">Research note</a><a href="https://github.com/dosgr/GRGPU/actions">CI</a></nav></section></article><article lang="el" id="el"><small>v0.1.0-alpha.6d · ΠΕΙΡΑΜΑΤΙΚΗ ΠΡΟΕΚΔΟΣΗ</small>
+<nav><a href="https://github.com/dosgr/GRGPU/discussions">Discussions</a><a href="https://github.com/dosgr/GRGPU/blob/main/DEVELOPERS.md">Developers</a><a href="https://github.com/dosgr/GRGPU/blob/main/SUPPORT.md">Support</a><a href="https://github.com/dosgr/GRGPU/blob/main/SCIENTIFIC.md">Research note</a><a href="https://github.com/dosgr/GRGPU/actions">CI</a></nav></section>
+</article>
+<article lang="el" id="el">
+<small>v0.1.0-alpha.6d · ΠΕΙΡΑΜΑΤΙΚΗ ΠΡΟΕΚΔΟΣΗ</small>
 <h1>GRGPU ∞ — The Torrent of Computing Power.</h1>
 <p>Σύνδεσε δύο έμπιστους υπολογιστές. Μοιράσου CPU ή WebGPU για υπολογισμό Mandelbrot και επαλήθευσε κάθε τμήμα στον αιτούντα.</p>
 <nav id="downloads-el"><a class="btn" href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/GRGPU-alpha6d-Windows-AMD64.zip">Windows AMD64</a><a class="btn" href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/GRGPU-alpha6d-Linux-AMD64.tar.gz">Linux AMD64</a><a href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/SHA256SUMS">SHA256SUMS</a><a href="https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.6d">Έκδοση</a></nav>
@@ -31,6 +71,18 @@
 <p>Συμφωνία όλων των SHA256 και των δύο PNG με ανεξάρτητη ανακατασκευή. Η φυσική επιτάχυνση και το παραγωγικό failover δεν επιβεβαιώθηκαν. Το pairing μεταξύ διαφορετικών Genesis μπορεί να αποτύχει. Στο εργαστήριο απέτυχαν έξι από τις 15 συνεδρίες. Τα στοιχεία είναι τα ήδη δημοσιευμένα αποτελέσματα πεδίου.</p>
 <nav><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/docs/alpha6d/GRGPU-alpha6d-Field-Verification.md">Αποτελέσματα Windows</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/docs/alpha6d/Lab.md">Εργαστήριο</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/BUILD.md">Μεταγλώττιση και έλεγχοι</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/SECURITY.md">Ασφάλεια</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/FAQ.md">FAQ</a><a href="https://github.com/dosgr/GRGPU/releases/download/v0.1.0-alpha.6d/GRGPU-alpha6d-Documentation.zip">Οδηγός εκτός σύνδεσης</a></nav></section>
 <section id="support-el"><h2>Αρχείο, κοινότητα και προαιρετική υποστήριξη</h2>
-<p>Concept DOI <a href="https://doi.org/10.5281/zenodo.25638791">10.5281/zenodo.25638791</a>. DOI έκδοσης <a href="https://doi.org/10.5281/zenodo.25673944">10.5281/zenodo.25673944</a>. Software Heritage <a href="https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf">swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf</a>.</p>
+<p>
+<a href="https://doi.org/10.5281/zenodo.25638791"><img class="badge" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25638791.svg" alt="Concept DOI"></a>
+<a href="https://doi.org/10.5281/zenodo.25673944"><img class="badge" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25673944.svg" alt="DOI έκδοσης"></a>
+<a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dosgr/GRGPU"><img class="badge" src="https://archive.softwareheritage.org/badge/origin/https://github.com/dosgr/GRGPU/" alt="Προέλευση Software Heritage"></a>
+<a href="https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf"><img class="badge" src="https://archive.softwareheritage.org/badge/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf/" alt="Αναθεώρηση Software Heritage"></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/dosgr/GRGPU"><img class="badge" src="https://api.securityscorecards.dev/projects/github.com/dosgr/GRGPU/badge" alt="OpenSSF Scorecard"></a>
+</p>
+<p>Concept DOI <a href="https://doi.org/10.5281/zenodo.25638791">10.5281/zenodo.25638791</a>. DOI έκδοσης <a href="https://doi.org/10.5281/zenodo.25673944">10.5281/zenodo.25673944</a>. Αναθεώρηση Software Heritage <a href="https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf">swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf</a>. Έκδοση <a href="https://archive.softwareheritage.org/swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee">swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee</a>. Στιγμιότυπο <a href="https://archive.softwareheritage.org/swh:1:snp:90f8c099b94cc9ec9720f9f2b43d1a8964763140">swh:1:snp:90f8c099b94cc9ec9720f9f2b43d1a8964763140</a>.</p>
 <p>Η υποστήριξη είναι προαιρετική. Το PayPal μένει απενεργοποιημένο. Bitcoin <code>bc1qaa9nqzsff4lfxv8krynxye8vdfy887pym3sklr</code>. Revolut <a href="https://revolut.me/stream">revolut.me/stream</a>. Συνδρομή Facebook <a href="https://www.facebook.com/kekempanos/support/">kekempanos/support</a>, με μηνιαία χρέωση από το Facebook. Το GitHub Sponsors δεν είναι ενεργό. Δεν αναφέρεται χορηγός.</p>
-<nav><a href="https://github.com/dosgr/GRGPU/discussions">Συζητήσεις</a><a href="https://github.com/dosgr/GRGPU/blob/main/DEVELOPERS.el.md">Ανάπτυξη</a><a href="https://github.com/dosgr/GRGPU/blob/main/SUPPORT.el.md">Υποστήριξη</a><a href="https://github.com/dosgr/GRGPU/blob/main/SCIENTIFIC.el.md">Ερευνητική σημείωση</a><a href="https://github.com/dosgr/GRGPU/actions">CI</a></nav></section></article><footer>Original concept, design and development by Lykourgos Kekempanos (Λυκ) with GPT assistance · Ιδέα και δημιουργία Λυκούργος Κεκεμπάνος με βοήθεια GPT · <a href="https://lyk.gr/">Lyk.Gr</a> · <a href="https://dos.gr/">dOs.Gr</a><nav><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/LICENSE">AGPL-3.0-only</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/LICENSE-DOCS">CC BY-SA 4.0</a><a href="https://github.com/dosgr/GRGPU/releases">History / Ιστορικό</a><a href="https://github.com/dosgr/GRGPU/actions/workflows/check.yml">CI</a><a href="https://doi.org/10.5281/zenodo.25638791">Project DOI</a><a href="https://doi.org/10.5281/zenodo.25673944">alpha.6d DOI</a></nav></footer></body></html>
+<nav><a href="https://github.com/dosgr/GRGPU/discussions">Συζητήσεις</a><a href="https://github.com/dosgr/GRGPU/blob/main/DEVELOPERS.el.md">Ανάπτυξη</a><a href="https://github.com/dosgr/GRGPU/blob/main/SUPPORT.el.md">Υποστήριξη</a><a href="https://github.com/dosgr/GRGPU/blob/main/SCIENTIFIC.el.md">Ερευνητική σημείωση</a><a href="https://github.com/dosgr/GRGPU/actions">CI</a></nav></section>
+</article>
+<footer>Original concept, design and development by Lykourgos Kekempanos (Λυκ) with GPT assistance · Ιδέα και δημιουργία Λυκούργος Κεκεμπάνος με βοήθεια GPT · <a href="https://lyk.gr/">Lyk.Gr</a> · <a href="https://dos.gr/">dOs.Gr</a>
+<nav><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/LICENSE">AGPL-3.0-only</a><a href="https://github.com/dosgr/GRGPU/blob/v0.1.0-alpha.6d/LICENSE-DOCS">CC BY-SA 4.0</a><a href="https://github.com/dosgr/GRGPU/releases">History / Ιστορικό</a><a href="https://github.com/dosgr/GRGPU/actions/workflows/check.yml">CI</a><a href="https://doi.org/10.5281/zenodo.25638791">Project DOI</a><a href="https://doi.org/10.5281/zenodo.25673944">alpha.6d DOI</a><a href="https://archive.softwareheritage.org/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf">SWHID</a></nav></footer>
+</body>
+</html>

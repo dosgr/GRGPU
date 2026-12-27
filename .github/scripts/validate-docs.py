@@ -71,9 +71,19 @@ def check_pages() -> None:
         "https://github.com/dosgr/GRGPU/releases/tag/v0.1.0-alpha.6d",
         'lang="el"',
         "EXPERIMENTAL ALPHA PRE-RELEASE",
+        'rel="canonical"',
+        "https://dosgr.github.io/GRGPU/",
+        'property="og:title"',
+        'property="og:image"',
+        'name="twitter:card"',
+        "archive.softwareheritage.org/badge/swh:1:rev:e295f53daf54ef123a0ad7f16c854ae93fbc4ccf/",
+        "swh:1:rel:b10960e4d2827008445a1a37ab3ceb71690624ee",
     ):
         if needle not in html:
             fail(f"docs/index.html missing {needle}")
+    for name in ("docs/robots.txt", "docs/sitemap.xml"):
+        if not (ROOT / name).is_file():
+            fail(f"missing {name}")
     if "paypal.me" in html.lower():
         fail("PayPal payment links must stay disabled")
     if "PayPal stays disabled" not in html or "PayPal μένει απενεργοποιημένο" not in html:
