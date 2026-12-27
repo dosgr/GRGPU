@@ -1,11 +1,17 @@
 <!doctype html>
 <html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122036"><title>GRGPU ∞ · Genesis P2P</title><link rel="icon" href="/mark.svg"><link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/app.css">
 <body>
-<header><img width="38" src="mark.svg"><div><strong>GRGPU ∞</strong><small>GENESIS P2P　/　0.1.0-alpha.5b</small></div><div class="grow"></div><span id="con"></span><button id="theme" aria-label="Theme">◑</button><button id="lang">EN</button><button id="quit" data-t="Έξοδος|Quit"></button></header>
+<header><img width="38" src="mark.svg"><div><strong>GRGPU ∞</strong><small>GENESIS P2P　/　0.1.0-alpha.6d</small></div><div class="grow"></div><span id="con"></span><button id="theme" aria-label="Theme">◑</button><button id="lang">EN</button><button id="quit" data-t="Έξοδος|Quit"></button></header>
 <div id="alert" role="status" hidden></div>
 <main><section class="guide"><div><strong>One Job. Many Devices. One Result.</strong><p data-t="1 · Δες το ID σου　2 · Δημιούργησε κωδικό　3 · Σύνδεσε με ID και κωδικό　4 · Έγκρινε τον διαμοιρασμό|1 · See your ID　 2 · Create a code　 3 · Connect with ID and code　 4 · Approve sharing"></p></div><button id="infra" data-t="Κέντρο υποδομών|Infrastructure Center"></button></section>
 <div class="between"><div><small id="network">PRIVATE SWARM</small><h1 data-t="Η ομάδα μου|My swarm"></h1></div><div class="buttons"><button id="invite" data-t="Κωδικός σύνδεσης|Connection code"></button><button id="join" data-t="Σύνδεση|Connect"></button><button id="create" class="primary" data-t="＋ Νέα εργασία|＋ New job"></button></div></div>
 <div class="buttons tools"><button id="why" data-t="Γιατί δεν συνδέομαι;|Why can’t I connect?"></button><button id="my">My GRGPU ID</button><button id="acl" data-t="Άδειες κόμβων|Peer permissions"></button><button id="lab">Test Center</button><button id="rate" data-t="Αξιολόγηση|Feedback"></button><button id="more" data-t="Για προχωρημένους|Advanced"></button><button id="about" data-t="Σχετικά|About"></button><button id="panic" class="stop" data-t="ΔΙΑΚΟΠΗ ΠΑΡΟΧΗΣ|STOP ALL SHARING"></button></div><p id="active"></p><div hidden id="advanced"><button id="recover" data-t="Ανάκτηση εργασίας|Recover job"></button><button id="retract" data-t="Ακύρωση πρόσκλησης|Retract invitation"></button><button id="rotate" data-t="Νέα ιδιωτική ομάδα|New private group"></button></div>
+<section id="alpha6" class="guide"><div><strong data-t="Απλή χρήση|Simple use"></strong><p id="a6status" data-t="Δημιούργησε ταυτότητα, συνδέσου και ξεκίνα μια εργασία.|Create an identity, connect, and start a job."></p></div><div class="buttons"><button id="a6id" data-t="Ταυτότητα|Identity"></button><button id="a6job" class="primary" data-t="Νέα εργασία|New job"></button><button id="fieldReport" data-t="Εξαγωγή P2P JSON|Export P2P JSON"></button><button id="a6help" data-t="Βοήθεια|Help"></button></div></section>
+<section id="a6dash" class="a6dash" aria-live="polite"></section>
+<section id="a6infra" class="a6dash" aria-live="polite"></section>
+<p class="buttons"><button id="openExplorer">GRGPU ∞ Network Explorer</button></p>
+<section id="explorer" class="guide" aria-live="polite"></section>
+<details id="a6advanced"><summary data-t="Προχωρημένες ρυθμίσεις alpha.6|Advanced settings"></summary><div class="buttons"><button id="a6recover" data-t="Ανάκτηση από Recovery QR|Recover from Recovery QR"></button><button id="a6genesis" data-t="Διευθύνσεις Genesis|Genesis addresses"></button><button id="a6pair" data-t="Developer pairing QR|Developer pairing QR"></button><button id="a6accept" data-t="Αποδοχή Developer Pairing|Accept Developer Pairing"></button><button id="a6stoptest" data-t="Διακοπή δοκιμών|Stop tests"></button><select id="a6type"><option value="montecarlo-v1">Monte Carlo</option><option value="mandelbrot-i32-v1">Mandelbrot</option></select></div><p data-t="Οι Genesis κόμβοι βοηθούν τη σύνδεση και τα αντίγραφα. Δεν είναι δημόσιοι Byzantine validators. Τα δοκιμαστικά credits μένουν χωριστά.|Genesis nodes help connection and replicas. They are not public Byzantine validators. Test credits stay separate."></p></details>
 <section id="metrics"></section>
 <div class="layout"><aside>
 <h2 data-t="Ο κόμβος μου|My node"></h2><div id="self"></div>
@@ -28,10 +34,11 @@
 <div id="recent"></div>
 <footer id="foot"></footer>
 </article></div>
+<section id="supportRoot"></section>
 <footer><a href="https://github.com/dosgr/GRGPU/blob/main/AUTHORS.md" target="_blank" rel="noreferrer">(ↄ) 2026–2027 Λυκ · GPT · AGPL v3 / CC BY-SA 4.0</a> · GRGPU ∞　 ·　 The BitTorrent of Computing Power.　 ·　 Born in Greece. Powered by the World.</footer>
 </main>
 <dialog id="modal"><div class="between"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">✕</button></div><div id="inside"></div><p id="modalErr" role="alert"></p><button id="ok" class="primary">OK</button></dialog>
-<script src="/gpu.js"></script><script src="/app.js"></script>
+<script src="/gpu.js"></script><script src="/app.js"></script><script src="/qr.js"></script><script src="/jsQR.js"></script><script src="/alpha6.js"></script>
 <template id="signature"><p><strong>GRGPU ∞ — Global Resources GPU</strong></p>
 <p><strong>The BitTorrent of Computing Power.</strong></p>
 <p>Original concept, design and development by Lykourgos Kekempanos
@@ -60,4 +67,4 @@ world.</strong></p>
 <p><strong>The People's Supercomputer.</strong></p>
 <p><strong>99% Yours. 1% Ours. 100% Open Source.</strong></p>
 <p>∞</p>
-</template><script src="/qr.js"></script><script src="/extra.js"></script><script src="/network.js"></script></body></html>
+</template><script src="/qr.js"></script><script src="/extra.js"></script><script src="/network.js"></script><script src="/explorer.js"></script><script src="/support.js"></script></body></html>

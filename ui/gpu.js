@@ -76,8 +76,9 @@ async function gpuStart(policy,resume=false){
  try{
   item=await probeWorker(engine)
   $('gpuReport').textContent=item.report
-  const unverified=item.adapter!=='hardware-reported'
-  if(unverified&&!confirm(item.report+'\n'+tr('Λογισμικό ή μη επιβεβαιωμένη επιτάχυνση. Επιτρέπεις ρητά δοκιμαστική παροχή για αυτή τη συνεδρία;','Software or unconfirmed acceleration. Explicitly allow test sharing for this session?')))throw Error(tr('Ακυρώθηκε','Cancelled'))
+  const unverified=item.adapter!=='hardware-reported'&&item.adapter!=='name-reported'
+  const note=tr('Η φυσική GPU δεν επιβεβαιώνεται από το όνομα που ανέφερε ο browser. Ο έλεγχος pixel δεν αποδεικνύει φυσικό adapter.','A physical GPU is not confirmed by the name reported by the browser. A pixel check does not prove a physical adapter.')
+  if(!confirm(item.report+'\n'+note+(unverified?'\n'+tr('Λογισμικό ή μη επιβεβαιωμένη επιτάχυνση. Επιτρέπεις ρητά δοκιμαστική παροχή για αυτή τη συνεδρία;','Software or unconfirmed acceleration. Explicitly allow test sharing for this session?'):'')))throw Error(tr('Ακυρώθηκε','Cancelled'))
   const lease=crypto.randomUUID().replaceAll('-','')
   if(item.failed)throw Error('worker-crash')
   await api('gpu-open',{Lease:lease,Engine:engine,Policy:policy,Revision:revision,Resume:resume,Adapter:item.adapter,AllowUnverified:unverified})

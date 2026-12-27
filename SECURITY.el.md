@@ -1,3 +1,15 @@
+# GRGPU ∞ · v0.1.0-alpha.6d · SECURITY
+
+Experimental, unsigned. Trusted peers only. Public Genesis hostnames and IPs are intentional. Operators see metadata. Protect local profiles, use temporary restricted grants and report issues privately through GitHub security reporting if enabled. Keep the existing GO-2024-3218 warning under review.
+
+Πειραματική, ανυπόγραφη έκδοση μόνο για έμπιστους κόμβους. Οι διευθύνσεις Genesis δημοσιεύονται σκόπιμα. Οι διαχειριστές βλέπουν μεταδεδομένα. Προστάτευσε τα προφίλ, δώσε προσωρινές περιορισμένες άδειες και ανάφερε ιδιωτικά προβλήματα μέσω GitHub αν η λειτουργία είναι διαθέσιμη. Παραμένει η προειδοποίηση GO-2024-3218.
+
+[Guide / Οδηγός](docs/alpha6d/Guide.md) · [Windows QA](docs/alpha6d/GRGPU-alpha6d-Field-Verification.md) · [Lab / Εργαστήριο](docs/alpha6d/Lab.md) · [Architecture / Αρχιτεκτονική](docs/alpha6d/Technical.md) · [Developers / Ανάπτυξη](BUILD.md) · [FAQ](FAQ.md) · [Changelog / Αλλαγές](CHANGELOG.md) · [Roadmap / Στόχοι](ROADMAP.md) · [Pages](https://dosgr.github.io/GRGPU/)
+
+---
+
+## Historical reference only / Ιστορικό υλικό προηγούμενων εκδόσεων
+
 Πειραματική προέκδοση για έμπιστες ιδιωτικές ομάδες. Ανυπόγραφα εκτελέσιμα. Χωρίς πλήρη ανεξάρτητο έλεγχο. Παραμένει η προειδοποίηση GO-2024-3218. Εκκρεμούν WebGL2 σε φυσική GPU μέσω Internet, άλλοι προσαρμογείς, RDP και μακροχρόνια σταθερότητα. Υποστηρίζεται μόνο ο ενσωματωμένος υπολογισμός Mandelbrot.
 
 

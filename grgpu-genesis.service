@@ -1,0 +1,18 @@
+[Unit]
+Description=GRGPU Genesis Node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=grgpu
+Group=grgpu
+WorkingDirectory=/var/lib/grgpu
+ExecStart=/usr/local/bin/grgpu genesis -config /etc/grgpu/genesis.json
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

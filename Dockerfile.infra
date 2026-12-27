@@ -1,0 +1,6 @@
+FROM debian:bookworm-slim
+COPY grgpu /usr/local/bin/grgpu
+COPY infra.example.json /etc/grgpu/infra.json
+EXPOSE 7741
+VOLUME ["/var/lib/grgpu-infra"]
+ENTRYPOINT ["/usr/local/bin/grgpu", "infra", "-config", "/etc/grgpu/infra.json"]

@@ -22,6 +22,13 @@ func TestLeaseAndProtection(t *testing.T) {
 			if call("gpu-open", v) == nil || n.reason != "thermal" {
 				t.Fatal("missing sensor")
 			}
+			named := v
+			named.Adapter = "name-reported"
+			named.AllowUnverified = false
+			named.Revision = n.epoch
+			if call("gpu-open", named) == nil || n.reason != "thermal" {
+				t.Fatal("name-reported adapter was rejected or skipped the thermal check")
+			}
 			n.hw.Temp = 42
 			v.Resume = true
 			v.Revision = n.epoch

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"context"
 	"crypto/subtle"
 	"embed"
 	"encoding/json"
@@ -10,6 +11,7 @@ import (
 	"grgpu/infra"
 	"io"
 	"io/fs"
+	"log"
 	"net/http"
 	"os"
 	"os/exec"
@@ -19,7 +21,7 @@ import (
 	"time"
 )
 
-//go:embed ui/*
+//go:embed ui
 var assets embed.FS
 var uiFiles, _ = fs.Sub(assets, "ui")
 var static = http.FileServer(http.FS(uiFiles))
@@ -35,7 +37,9 @@ func openUI(u string) {
 				}
 			}
 		}
-		exec.Command("rundll32", "url.dll,FileProtocolHandler", u).Start()
+		if err := exec.Command("rundll32", "url.dll,FileProtocolHandler", u).Start(); err != nil {
+			log.Print("dashboard: ", err)
+		}
 	case "darwin":
 		exec.Command("open", u).Start()
 	default:
@@ -56,12 +60,13 @@ func (n *Node) status() any {
 	var job Job
 	if n.current != nil {
 		job = *n.current
+		job.Request = nil
 	}
 	rules := map[string]Access{}
 	for k, v := range n.acl {
 		rules[k] = v
 	}
-	return map[string]any{"Revision": n.epoch, "GPUState": n.gpuSnapshot(n.reason), "GPUEvents": append([]gpuEvent{}, n.gpu.events...), "Rules": rules, "Owner": n.owner, "Since": n.began, "Expiry": n.expiry, "Version": version, "Self": me, "Group": n.tag, "Peers": ps, "DHT": n.kad.RoutingTable().Size(), "Hits": n.hits, "PEX": n.pexHits, "Policy": n.cfg, "Reason": n.reason, "Job": job, "Paused": n.paused, "History": append([]Event{}, n.saved.History...), "Plus": n.saved.Plus, "Minus": n.saved.Minus, "UsedWh": float64(n.saved.UsedMS) / 3600000, "Traffic": stats, "Relay": *serveRelay, "LAN": n.mdnsOK}
+	return map[string]any{"Revision": n.epoch, "GPUState": n.gpuSnapshot(n.reason), "GPUEvents": append([]gpuEvent{}, n.gpu.events...), "Rules": rules, "Owner": n.owner, "Since": n.began, "Expiry": n.expiry, "Version": version, "Self": me, "Group": n.tag, "Peers": ps, "DHT": n.kad.RoutingTable().Size(), "Hits": n.hits, "PEX": n.pexHits, "Policy": n.cfg, "Reason": n.reason, "Job": job, "Paused": n.paused, "History": append([]Event{}, n.saved.History...), "Plus": n.saved.Plus, "PendingReceipts": len(n.saved.Outbox), "Minus": n.saved.Minus, "UsedWh": float64(n.saved.UsedMS) / 3600000, "Traffic": stats, "Relay": *serveRelay, "LAN": n.mdnsOK}
 }
 func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; img-src 'self' blob: data:")
@@ -70,6 +75,9 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if "http://"+r.Host+"/" != n.base {
 		w.WriteHeader(403)
 		return
+	}
+	if r.URL.Path == "/favicon.ico" {
+		r.URL.Path = "/mark.svg"
 	}
 	if !strings.HasPrefix(r.URL.Path, "/api/") {
 		static.ServeHTTP(w, r)
@@ -81,13 +89,31 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	r.Body = http.MaxBytesReader(w, r.Body, 131072)
+	limit := int64(131072)
+	if strings.HasPrefix(r.URL.Path, "/api/job") || strings.HasPrefix(r.URL.Path, "/api/identity") || strings.HasPrefix(r.URL.Path, "/api/alpha6") || strings.HasPrefix(r.URL.Path, "/api/device") || strings.HasPrefix(r.URL.Path, "/api/genesis") || strings.HasPrefix(r.URL.Path, "/api/credit") || strings.HasPrefix(r.URL.Path, "/api/meter") || strings.HasPrefix(r.URL.Path, "/api/developer") || strings.HasPrefix(r.URL.Path, "/api/capabilities") || strings.HasPrefix(r.URL.Path, "/api/infra") || strings.HasPrefix(r.URL.Path, "/api/test-") {
+		limit = 8 << 20
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, limit)
 	dec := json.NewDecoder(r.Body)
 	dec.DisallowUnknownFields()
 	op := strings.TrimPrefix(r.URL.Path, "/api/")
 	var e error
 	var out any = "ok"
+	transition := op == "meet" || op == "join" || op == "rotate" || op == "quit"
+	if transition {
+		if (op != "quit" && *groupfile != "") || !n.switching.CompareAndSwap(false, true) {
+			http.Error(w, "group locked or transition pending", 409)
+			return
+		}
+		defer func() {
+			if e != nil {
+				n.switching.Store(false)
+			}
+		}()
+	}
 	switch op {
+	case "alpha6", "identity-status", "identity-create", "identity-recover", "identity-confirm", "identity-qr", "identity-public-qr", "device-pair", "device-revoke", "genesis-set", "job-submit", "job-status", "job-remote", "credits", "credit-settle", "meter", "help", "contrib", "developer", "capabilities", "infra-status", "infra-advanced", "network-explorer", "presence-settings", "presence-set", "connect-public", "donate-status", "donate-start", "donate-pause", "donate-stop", "support-config", "test-pair-create", "test-pair-accept", "test-pair-list", "test-pair-revoke", "test-stop", "developer-dashboard", "providers", "job-progress":
+		out, e = n.alpha6API(op, dec)
 	case "stations":
 		var v struct {
 			Cards   string
@@ -148,34 +174,6 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if e == nil {
 			out, e = n.createCode(req)
 		}
-	case "meet":
-		var req MeetRequest
-		if e = dec.Decode(&req); e == nil {
-			var v Pair
-			v, e = n.redeemCode(req)
-			if e == nil {
-				if raw := read("stations"); raw != "" {
-					_ = write("stations", []byte(raw))
-				}
-				var seeds []string
-				for _, a := range v.Addresses {
-					if _, x := address(a); x == nil {
-						seeds = append(seeds, a)
-					}
-				}
-				if len(seeds) > 0 {
-					e = write("peers-"+groupTag(v.Group), []byte(strings.Join(seeds, ",")))
-				}
-			}
-			if e == nil {
-				time.AfterFunc(300*time.Millisecond, func() {
-					select {
-					case n.quit <- v.Group:
-					default:
-					}
-				})
-			}
-		}
 	case "host-stop":
 		n.guard.Lock()
 		if n.local != nil {
@@ -221,39 +219,50 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if e = dec.Decode(&a); e == nil {
 			e = n.rule(op, a)
 		}
-	case "join", "quit", "rotate":
+	case "meet", "join", "quit", "rotate":
 		var v Pair
-		if op != "quit" && *groupfile != "" {
-			e = denied
-		} else if op == "rotate" {
+		ctx, cancel := context.WithTimeout(n.ctx, 28*time.Second)
+		defer cancel()
+		switch op {
+		case "rotate":
 			v.Group = random(32)
-		} else if op == "join" {
+		case "meet":
+			var req MeetRequest
+			if e = dec.Decode(&req); e == nil {
+				v, e = n.redeemCode(ctx, req)
+			}
+		case "join":
 			var t Ticket
 			if e = dec.Decode(&t); e == nil {
-				v, e = n.redeem(t)
+				v, e = n.redeem(ctx, t)
 			}
-			if e == nil {
-				if raw := read("stations"); raw != "" {
-					_ = write("stations", []byte(raw))
+		}
+		if e == nil && v.Group != "" {
+			var seeds []string
+			for _, a := range v.Addresses {
+				if _, x := address(a); x == nil {
+					seeds = append(seeds, a)
 				}
-				var seeds []string
-				for _, a := range v.Addresses {
-					if _, x := address(a); x == nil {
-						seeds = append(seeds, a)
-					}
-				}
-				if len(seeds) > 0 {
-					e = write("peers-"+groupTag(v.Group), []byte(strings.Join(seeds, ",")))
-				}
+			}
+			if len(seeds) > 0 {
+				e = write("peers-"+groupTag(v.Group), []byte(strings.Join(seeds, ",")))
+			}
+			if r.Header.Get("X-GRGPU-Dashboard") == "1" {
+				out = map[string]string{"next": n.successor}
 			}
 		}
 		if e == nil {
-			time.AfterFunc(300*time.Millisecond, func() {
+			json.NewEncoder(w).Encode(out)
+			if f, ok := w.(http.Flusher); ok {
+				f.Flush()
+			}
+			time.AfterFunc(250*time.Millisecond, func() {
 				select {
 				case n.quit <- v.Group:
-				default:
+				case <-n.ctx.Done():
 				}
 			})
+			return
 		}
 	case "connect":
 		var v struct{ Address string }
@@ -269,6 +278,7 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			e = n.control(op, p)
 			if op == "stop" {
 				n.drop()
+				stopDonation()
 			}
 		}
 	case "pause-job", "resume-job", "cancel":
@@ -307,7 +317,11 @@ func (n *Node) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			var b []byte
 			b, e = n.output(v.ID)
 			if e == nil {
-				w.Header().Set("Content-Type", "image/png")
+				if http.DetectContentType(b) == "image/png" {
+					w.Header().Set("Content-Type", "image/png")
+				} else {
+					w.Header().Set("Content-Type", "application/octet-stream")
+				}
 				w.Write(b)
 				return
 			}

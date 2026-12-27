@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRGPU ∞ · proposed agent and support mockup</title>
+<style>
+:root { --bg:#f4f1ea; --ink:#1b2430; --muted:#5c6b7a; --card:#fff; --line:#d7d0c4; --accent:#1f4e79; --stop:#8d2b2b; --ok:#1f6b45; }
+html[data-theme="dark"] { --bg:#121820; --ink:#e8eef4; --muted:#9aabbb; --card:#1b2430; --line:#314154; --accent:#8fb7dc; --stop:#e08a8a; --ok:#7dcea0; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 "Segoe UI", sans-serif; }
+header, main, footer { max-width:980px; margin:0 auto; padding:16px 20px; }
+header { display:flex; gap:12px; align-items:center; }
+header strong { font-size:1.15rem; }
+.grow { flex:1; }
+button, select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+button.primary { background:var(--accent); color:#fff; border-color:transparent; }
+html[data-theme="dark"] button.primary { color:#102033; }
+button.stop { color:var(--stop); }
+.banner { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:12px 0; }
+.grid { display:grid; grid-template-columns:1.2fr .8fr; gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+h1,h2,h3 { margin:0 0 8px; }
+p, li { color:var(--ink); }
+.muted, small { color:var(--muted); }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:12px; }
+.pill { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 8px; font-size:.85rem; }
+.ok { color:var(--ok); }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div><strong>GRGPU ∞</strong><div class="muted">0.1.0-alpha.6a · PROPOSED mockup</div></div>
+  <div class="grow"></div>
+  <button id="theme" type="button">Dark</button>
+  <button id="lang" type="button">EN</button>
+</header>
+<main>
+  <div class="banner" id="notice"></div>
+  <div class="grid">
+    <section class="card">
+      <h1 id="agentsTitle"></h1>
+      <p class="muted" id="agentsLead"></p>
+      <div class="row">
+        <button class="primary" type="button" id="addAgent"></button>
+        <button type="button" id="pairQr"></button>
+        <button type="button" id="pairCode"></button>
+      </div>
+      <table>
+        <thead><tr><th id="hName"></th><th id="hType"></th><th id="hState"></th><th id="hCredits"></th></tr></thead>
+        <tbody>
+          <tr><td>lab-helper</td><td id="tDelegated"></td><td class="ok" id="tOnline"></td><td>12 / 40</td></tr>
+          <tr><td>night-donor</td><td id="tCorp"></td><td id="tPaused"></td><td id="tDonateOnly"></td></tr>
+        </tbody>
+      </table>
+      <div class="row">
+        <button type="button" id="pause"></button>
+        <button class="stop" type="button" id="revoke"></button>
+        <button class="stop" type="button" id="estop"></button>
+      </div>
+    </section>
+    <aside class="card">
+      <h2 id="detailTitle"></h2>
+      <p><span class="pill">lab-helper</span></p>
+      <ul id="details"></ul>
+      <p class="muted" id="secretNote"></p>
+    </aside>
+  </div>
+  <section class="card" style="margin-top:14px">
+    <h2 id="donateTitle"></h2>
+    <p id="donateLead"></p>
+    <div class="row">
+      <label><input type="checkbox"> <span id="dEveryone"></span></label>
+      <label><input type="checkbox"> <span id="dScience"></span></label>
+      <label><input type="checkbox"> <span id="dOnly"></span></label>
+    </div>
+    <p class="muted" id="onePercent"></p>
+  </section>
+  <details>
+    <summary id="supportSummary"></summary>
+    <p id="supportLead"></p>
+    <p id="supportNotice"></p>
+    <p class="muted" id="supportPending"></p>
+    <h3 id="sponsorsTitle"></h3>
+    <p class="muted" id="sponsorsEmpty"></p>
+  </details>
+  <details>
+    <summary id="techSummary"></summary>
+    <p id="techLead"></p>
+    <p id="techBody"></p>
+    <p><a href="https://dos.gr/">https://dos.gr/</a></p>
+  </details>
+</main>
+<footer class="muted" id="foot"></footer>
+<script>
+const copy = {
+  el: {
+    themeDark:"Dark", themeLight:"Light", lang:"EN",
+    notice:"PROPOSED mockup. Δεν είναι το λειτουργικό dashboard. Δεν υπάρχει σύνδεση agent. Δεν εμφανίζονται προορισμοί πληρωμής.",
+    agentsTitle:"Οι Agents μου",
+    agentsLead:"Απλή όψη: όνομα, κατάσταση, παύση, ανάκληση και emergency stop. Τα παραδείγματα είναι πλασματικά και δεν είναι πραγματικοί agents.",
+    addAgent:"Προσθήκη agent", pairQr:"Agent Pairing QR", pairCode:"Προσωρινός κωδικός",
+    hName:"Όνομα", hType:"Τύπος", hState:"Κατάσταση", hCredits:"Credits",
+    tDelegated:"Delegated", tCorp:"Εταιρικός δωρητής", tOnline:"Online", tPaused:"Σε παύση", tDonateOnly:"Donation-only",
+    pause:"Παύση", revoke:"Ανάκληση", estop:"Emergency Stop",
+    detailTitle:"Λεπτομέρειες",
+    details:["Agent ID: δημόσιο κλειδί, όχι μυστικό","Δικαιώματα: μία επαληθευμένη εργασία","Λήξη: 24 ώρες","Όριο credits: 40","Πόροι: χωρίς GPU","Τελευταία δραστηριότητα: παράδειγμα"],
+    secretNote:"Το Recovery QR και το ιδιωτικό root key δεν εμφανίζονται εδώ.",
+    donateTitle:"Εθελοντική δωρεά compute",
+    donateLead:"PROPOSED. Χωριστή από το υποχρεωτικό 1% και από την οικονομική υποστήριξη.",
+    dEveryone:"Donate to Everyone", dScience:"Donate to Science", dOnly:"Donation-only, χωρίς προσωπικά credits",
+    onePercent:"Το 1% αφορά μόνο την ισχύ που προσφέρθηκε πραγματικά. Δεν είναι χρηματική χρέωση.",
+    supportSummary:"Στήριξε τη δημιουργικότητα",
+    supportLead:"Υποστηρίξτε προαιρετικά τη συντήρηση, την έρευνα, την ανάπτυξη του GRGPU ∞ και τις επόμενες δωρεάν δημιουργίες μου.",
+    supportNotice:"Η υποστήριξη είναι απολύτως προαιρετική. Το GRGPU ∞ παραμένει ελεύθερο, δωρεάν, αποκεντρωμένο και ανοικτού κώδικα για όλους.",
+    supportPending:"Οι επιλογές Bitcoin, Revolut και Facebook θα εμφανιστούν μόνο αφού ο ιδιοκτήτης επιβεβαιώσει ότι οι επαληθευμένοι προορισμοί προορίζονται και για το GRGPU. Δεν αντιγράφηκαν από το PYTHAGORAS.",
+    sponsorsTitle:"Χορηγοί & Υποστηρικτές",
+    sponsorsEmpty:"Κανένα όνομα δεν εμφανίζεται χωρίς συγκατάθεση. Δεν υπάρχει επινοημένη λίστα.",
+    techSummary:"Αναζητάτε τεχνολογικές λύσεις;",
+    techLead:"Επαγγελματικές τεχνολογικές λύσεις από το 1996.",
+    techBody:"Τηλεοπτικό & Ραδιοφωνικό Streaming · Διαχείριση & βελτιστοποίηση διακομιστών · Μελέτη & βελτιστοποίηση ιστοτόπων και streaming υπερυψηλής επισκεψιμότητας · Τεχνική υποστήριξη · Ανάπτυξη εξατομικευμένων εφαρμογών & λύσεων AI.",
+    foot:"PROPOSED · GRGPU ∞ · Complex Technology. Simple Experience."
+  },
+  en: {
+    themeDark:"Dark", themeLight:"Light", lang:"EL",
+    notice:"PROPOSED mockup. This is not the working dashboard. No agent is connected. Payment destinations are not shown.",
+    agentsTitle:"My Agents",
+    agentsLead:"Simple view: name, state, pause, revoke, and emergency stop. The rows are fictional examples, not real agents.",
+    addAgent:"Add agent", pairQr:"Agent Pairing QR", pairCode:"Temporary code",
+    hName:"Name", hType:"Type", hState:"State", hCredits:"Credits",
+    tDelegated:"Delegated", tCorp:"Corporate donor", tOnline:"Online", tPaused:"Paused", tDonateOnly:"Donation-only",
+    pause:"Pause", revoke:"Revoke", estop:"Emergency Stop",
+    detailTitle:"Details",
+    details:["Agent ID: public key, not a secret","Permissions: one verified job","Expiry: 24 hours","Credit cap: 40","Resources: no GPU","Last activity: example"],
+    secretNote:"Recovery QR and the private root key do not appear here.",
+    donateTitle:"Voluntary compute donation",
+    donateLead:"PROPOSED. Separate from the mandatory 1% and from financial support.",
+    dEveryone:"Donate to Everyone", dScience:"Donate to Science", dOnly:"Donation-only, no personal credits",
+    onePercent:"The 1% applies only to compute that was actually offered. It is not a money fee.",
+    supportSummary:"Support Creativity",
+    supportLead:"Optionally support maintenance, research, development of GRGPU ∞, and the creator's next free works.",
+    supportNotice:"Support is entirely optional. GRGPU ∞ remains free, decentralized, and open source for everyone.",
+    supportPending:"Bitcoin, Revolut, and Facebook options appear only after the owner confirms that the verified destinations are also intended for GRGPU. They were not copied from PYTHAGORAS.",
+    sponsorsTitle:"Sponsors & Supporters",
+    sponsorsEmpty:"No name appears without consent. There is no invented sponsor list.",
+    techSummary:"Looking for Technology Solutions?",
+    techLead:"Professional technology solutions since 1996.",
+    techBody:"Television and Radio Streaming · Server management and optimization · Study and optimization of high-traffic websites and streaming · Technical support · Custom application and AI solution development.",
+    foot:"PROPOSED · GRGPU ∞ · Complex Technology. Simple Experience."
+  }
+};
+let lang = "el";
+function apply() {
+  const t = copy[lang];
+  document.documentElement.lang = lang;
+  for (const id of Object.keys(t)) {
+    if (id === "details" || id.startsWith("theme") || id === "lang") continue;
+    const el = document.getElementById(id);
+    if (el) el.textContent = t[id];
+  }
+  document.getElementById("details").innerHTML = t.details.map(x => "<li>"+x+"</li>").join("");
+  document.getElementById("lang").textContent = t.lang;
+  const dark = document.documentElement.dataset.theme === "dark";
+  document.getElementById("theme").textContent = dark ? t.themeLight : t.themeDark;
+}
+document.getElementById("lang").onclick = () => { lang = lang === "el" ? "en" : "el"; apply(); };
+document.getElementById("theme").onclick = () => {
+  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  apply();
+};
+apply();
+</script>
+</body>
+</html>

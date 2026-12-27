@@ -1,3 +1,27 @@
+# GRGPU ∞ · v0.1.0-alpha.6d · CHANGELOG
+
+[6d release notes / Σημειώσεις 6d](CHANGELOG-6d.md)
+
+6c unified remote dispatch and job history. 6d improves private peer discovery, refreshes provider permissions and exports per-block relay evidence.
+
+Η 6c ενοποίησε την ανάθεση και το ιστορικό. Η 6d βελτιώνει την ανακάλυψη, ανανεώνει τις άδειες παρόχων και εξάγει στοιχεία relay ανά τμήμα.
+
+[Guide / Οδηγός](docs/alpha6d/Guide.md) · [Windows QA](docs/alpha6d/GRGPU-alpha6d-Field-Verification.md) · [Lab / Εργαστήριο](docs/alpha6d/Lab.md) · [Architecture / Αρχιτεκτονική](docs/alpha6d/Technical.md) · [Developers / Ανάπτυξη](BUILD.md) · [FAQ](FAQ.md) · [Changelog / Αλλαγές](CHANGELOG.md) · [Roadmap / Στόχοι](ROADMAP.md) · [Pages](https://dosgr.github.io/GRGPU/)
+
+---
+
+## Historical reference only / Ιστορικό υλικό προηγούμενων εκδόσεων
+
+## v0.1.0-alpha.6b · Genesis relay, Network Explorer και υποσέλιδο υποστήριξης
+
+Πειραματικό τοπικό build. Δεν είναι σταθερή έκδοση. Η δημοσιευμένη alpha.5b δεν άλλαξε.
+
+- Η σύζευξη πρόσκλησης μπορεί να χρησιμοποιήσει Genesis relay μετά από αποτυχημένη απευθείας διαδρομή. Τοπικές δοκιμές station-only πέρασαν σε έναν Genesis και ανάμεσα σε δύο Genesis. Η πραγματική σύνδεση client προς client μέσω των εγκατεστημένων Genesis δεν επιβεβαιώθηκε, γιατί οι διακομιστές δεν αναβαθμίστηκαν.
+- Οι δημόσιες οθόνες ονομάζουν την υποδομή GENESIS 01 ∞ και GENESIS 02 ∞.
+- Το Network Explorer δείχνει μερικό κατάλογο. Η παρουσία είναι ιδιωτική από προεπιλογή. Η δημόσια καταχώριση δεν δίνει άδεια χρήσης του υπολογιστή.
+- Το υποσέλιδο υποστήριξης επαναχρησιμοποιεί τους υπάρχοντες προορισμούς Bitcoin, Revolut και Facebook. Το PayPal μένει απενεργοποιημένο. Οι χορηγοί μένουν κενοί.
+- Η έναρξη, η παύση και η διακοπή εθελοντικής δωρεάς μένουν χωριστές από το υποχρεωτικό 1%.
+
 ## v0.1.0-alpha.5b · GPU Fix, WebGL2 Backend & Stability Update
 
 **CPU · GPU — WebGPU · GPU — WebGL2**

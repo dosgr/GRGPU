@@ -32,13 +32,15 @@ type Info struct {
 	Duty                        int
 }
 type Message struct {
-	Kind, Error string
-	Info        *Info
-	Peers       []string
-	Work        *Shard
-	Pixels      []byte
-	MS          int64
-	Credit      bool
+	route, transport, relay, connID string      // local stream metadata only
+	Request                         *JobRequest `json:",omitempty"`
+	Kind, Error                     string
+	Info                            *Info
+	Peers                           []string
+	Work                            *Shard
+	Pixels                          []byte
+	MS                              int64
+	Credit                          bool
 }
 
 func usable(a ma.Multiaddr) bool {
@@ -92,7 +94,7 @@ func (n *Node) try(a peer.AddrInfo) {
 func (n *Node) self() Info {
 	mapped := ""
 	if !*cpuOnly {
-		mapped = infra.Observe()
+		mapped = infra.CachedObservation()
 	}
 	n.Lock()
 	defer n.Unlock()
@@ -108,7 +110,7 @@ func (n *Node) self() Info {
 		}
 	}
 	for _, a := range n.h.Addrs() {
-		if usable(a) {
+		if usable(a) && len(i.Addresses) < 12 {
 			i.Addresses = append(i.Addresses, a.String()+"/p2p/"+i.ID)
 		}
 	}
@@ -162,6 +164,8 @@ func (n *Node) discover() {
 			p, _ := peer.Decode(id)
 			if len(n.h.Network().ConnsToPeer(p)) == 0 {
 				delete(n.infos, id)
+				delete(n.responded, p)
+				delete(n.lastPath, p)
 			}
 		}
 		n.Unlock()
@@ -199,7 +203,7 @@ func (n *Node) discover() {
 			}()
 		}
 		last = len(peers)
-		wait := 20 * time.Second
+		wait := 4 * time.Second
 		if tick < 5 {
 			wait = 2 * time.Second
 		}
@@ -211,40 +215,55 @@ func (n *Node) discover() {
 	}
 }
 func (n *Node) probe(p peer.ID) {
-	ctx, c := context.WithTimeout(n.ctx, 8*time.Second)
+	n.probeContext(n.ctx, p)
+}
+func (n *Node) probeContext(parent context.Context, p peer.ID) bool {
+	// The old relay may leave one half-open tunnel alongside a healthy
+	// replacement. Never retire all paths for one failed caps stream.
+	started := time.Now()
+	conns := n.h.Network().ConnsToPeer(p)
+	if len(conns) == 0 {
+		return false
+	}
+	ctx, c := context.WithTimeout(parent, 5*time.Second)
 	defer c()
-	r, e := n.exchange(ctx, p, Message{Kind: "caps"})
+	r, e := n.exchange(network.WithNoDial(ctx, "private caps"), p, Message{Kind: "caps"})
 	if e != nil || r.Info == nil || r.Info.ID != p.String() {
-		return
+		if parent.Err() == nil && ctx.Err() == context.DeadlineExceeded {
+			for _, conn := range conns {
+				if conn.ID() != r.connID && (r.connID != "" || len(conns) != 1) {
+					continue
+				}
+				route, _ := n.streamPath(conn)
+				n.Lock()
+				newer := n.responded[p].After(started) && n.lastPath[p] == conn.ID()
+				n.Unlock()
+				if route == "relay" && !newer {
+					conn.Close()
+					diag("failover", "stale capability stream retired")
+				}
+			}
+		}
+		return false
 	}
 	i := *r.Info
 	if len(i.HW.GPU) > 256 || len(i.HW.CPU) > 256 || len(i.Addresses) > 12 || len(r.Peers) > 32 || i.HW.Threads < 0 || i.HW.Threads > 4096 || i.HW.RAM > 1e8 || i.HW.VRAM > 1e8 {
-		return
+		return false
 	}
-	i.Transport = "TCP"
-	for _, c := range n.h.Network().ConnsToPeer(p) {
-		i.Route = "unknown"
-		if s, e := c.RemoteMultiaddr().ValueForProtocol(ma.P_IP4); e == nil {
-			ip := net.ParseIP(s)
-			if ip.IsLoopback() {
-				i.Route = "loopback"
-			} else if ip.IsPrivate() {
-				i.Route = "private"
-			} else if ip.IsGlobalUnicast() {
-				i.Route = "external"
-			}
-		}
-		port, _ := c.RemoteMultiaddr().ValueForProtocol(ma.P_TCP)
-		num, _ := strconv.Atoi(port)
-		_, tunnel := n.tunnels.Load(num)
-		if c.Stat().Limited || tunnel && i.Route == "loopback" {
-			i.Route = "relay"
-			i.Transport = "Relay"
-		} else {
-			i.Transport = string(c.ConnState().Security)
-		}
-	}
+	i.Route, i.Transport = r.route, r.transport
 	n.Lock()
+	if n.responded == nil {
+		n.responded = make(map[peer.ID]time.Time)
+	}
+	if n.responded[p].After(started) {
+		n.Unlock()
+		return true
+	}
+	if n.lastPath == nil {
+		n.lastPath = map[peer.ID]string{}
+	}
+	n.lastPath[p] = r.connID
+	n.responded[p] = started
 	n.infos[i.ID] = i
 	n.Unlock()
 	if *pex {
@@ -257,10 +276,35 @@ func (n *Node) probe(p peer.ID) {
 			}
 		}
 	}
+	return true
+}
+func (n *Node) streamPath(c network.Conn) (string, string) {
+	var i Info
+	i.Route = "unknown"
+	if s, e := c.RemoteMultiaddr().ValueForProtocol(ma.P_IP4); e == nil {
+		ip := net.ParseIP(s)
+		if ip.IsLoopback() {
+			i.Route = "loopback"
+		} else if ip.IsPrivate() {
+			i.Route = "private"
+		} else if ip.IsGlobalUnicast() {
+			i.Route = "external"
+		}
+	}
+	port, _ := c.RemoteMultiaddr().ValueForProtocol(ma.P_TCP)
+	num, _ := strconv.Atoi(port)
+	_, tunnel := n.tunnels.Load(num)
+	if c.Stat().Limited || tunnel && i.Route == "loopback" {
+		i.Route = "relay"
+		i.Transport = "Relay"
+	} else {
+		i.Transport = string(c.ConnState().Security)
+	}
+	return i.Route, i.Transport
 }
 func recv(r io.Reader) (m Message, e error) {
-	b, e := io.ReadAll(io.LimitReader(r, 131073))
-	if e != nil || len(b) > 131072 {
+	b, e := io.ReadAll(io.LimitReader(r, (9<<20)+1))
+	if e != nil || len(b) > 9<<20 {
 		return m, fmt.Errorf("frame length")
 	}
 	d := json.NewDecoder(bytes.NewReader(b))
@@ -284,7 +328,26 @@ func (n *Node) exchange(ctx context.Context, id peer.ID, q Message) (m Message, 
 		return
 	}
 	s.CloseWrite()
+	route, transport := n.streamPath(s.Conn())
+	var active string
+	if route == "relay" {
+		a6.mu.Lock()
+		if a6.mesh != nil {
+			active = publicNodeName("", a6.meshRelay, "")
+			if active == "Infrastructure node" && *cpuOnly {
+				for _, node := range a6.infraNodes {
+					if node["address"] == a6.meshRelay {
+						name, _ := node["name"].(string)
+						active = publicNodeName("", a6.meshRelay, name)
+						break
+					}
+				}
+			}
+		}
+		a6.mu.Unlock()
+	}
 	m, e = recv(s)
+	m.route, m.transport, m.relay, m.connID = route, transport, active, s.Conn().ID()
 	if e == nil && m.Error != "" {
 		e = fmt.Errorf("%.80s", m.Error)
 	}
@@ -331,12 +394,16 @@ func (n *Node) inbound(s network.Stream) {
 		if q.Info != nil {
 			want = q.Info.Engine
 		}
-		r = n.provide(s.Conn().RemotePeer().String(), *q.Work, want)
+		r = n.provideUnit(s.Conn().RemotePeer().String(), *q.Work, want, q.Request)
 	case "receipt":
 		if q.Work == nil {
 			return
 		}
-		n.receipt(s.Conn().RemotePeer().String(), *q.Work)
+		if !n.receipt(s.Conn().RemotePeer().String(), *q.Work) {
+			r.Error = "credit not recorded"
+		} else {
+			r.Kind = "ack"
+		}
 	default:
 		return
 	}

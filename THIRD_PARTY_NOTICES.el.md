@@ -1,3 +1,7 @@
+# GRGPU ∞ · 6d · Addendum / Προσθήκη
+
+github.com/skip2/go-qrcode · Tom Harwood · [MIT](vendor/github.com/skip2/go-qrcode/LICENSE) · golang.org/x/sys/windows/svc · [x/sys](vendor/golang.org/x/sys/LICENSE)
+
 # GRGPU ∞ · THIRD PARTY NOTICES
 
 Χωρίς fork. Ενσωματώθηκαν αμετάβλητες βιβλιοθήκες Go. Άμεσες εξαρτήσεις go-libp2p, go-libp2p-kad-dht, go-multiaddr και gopsutil. Τα rust-libp2p, OpenTela, Yagna, Clay, GPUl, Petals, Hivemind, BitTorrent και RustDesk αποτέλεσαν μόνο αναφορές σχεδιασμού. Η Go επέτρεψε έξι μεταγλωττίσεις χωρίς CGO. Δεν μεταφέρθηκε κώδικας πληρωμών ή μοντέλα. Οι άδειες τρίτων παραμένουν σε ισχύ. Η ταξινόμηση είναι τεχνικός έλεγχος, χωρίς νομική πιστοποίηση.

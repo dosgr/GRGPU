@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Validate the alpha.5b release inputs. Run after build.sh and stations.sh."""
+"""Validate the alpha.6d release inputs. Run after build.sh and stations.sh."""
 from pathlib import Path
 import os, hashlib, json, re, subprocess
 
@@ -38,6 +38,14 @@ def verify():
         (dest/name).write_text(json.dumps(bom,ensure_ascii=False,indent=2)+"\n")
     bins = sorted([*dest.glob("*/grgpu"), *dest.glob("*/grgpu.exe"), *dest.glob("stations/GRGPU-Station-*")])
     assert len(bins) == 21
+    if version == "0.1.0-alpha.6d":
+        for line in Path("BINARY-SHA256.txt").read_text().splitlines():
+            expected, path = line.split()
+            binary = Path(path)
+            if binary.name.startswith("grgpu-station"):
+                binary = dest/"stations"/("GRGPU-Station-"+binary.parent.name+binary.suffix)
+            if digest(binary) != expected:
+                raise RuntimeError(f"release binary mismatch {binary}")
     if version == "0.1.0-alpha.5b":
         assert digest(dest/"windows-amd64/grgpu.exe") == "269a1a4b08e95a9a9880c33ead7fd9c9a661f9609fab2dd1e23ef896fca749fd"
     (dest/"BINARY-SHA256.txt").write_text("".join(f"{digest(p)}  {p.as_posix()}\n" for p in bins))

@@ -1,0 +1,8 @@
+{
+  "listen": "0.0.0.0:7741",
+  "health": "127.0.0.1:7742",
+  "data": "/var/lib/grgpu",
+  "peers": [],
+  "pins": {},
+  "roles": ["relay", "bootstrap", "rendezvous", "storage", "sync", "verification"]
+}

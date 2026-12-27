@@ -28,15 +28,18 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
-const version = "0.1.0-alpha.5b"
+const version = "0.1.0-alpha.6d"
 
 var dir = flag.String("dir", "", "private data directory")
 var listen = flag.String("listen", "/ip4/0.0.0.0/tcp/0", "TCP multiaddress")
 var web = flag.Int("web", 0, "loopback GUI port, 0=automatic")
 var ui = flag.Bool("open", false, "open desktop window")
+var headless = flag.Bool("headless", false, "do not open the dashboard")
+var devAPI = flag.Bool("developer-api", false, "enable the loopback developer API")
 var lan = flag.Bool("mdns", true, "LAN discovery")
 var pex = flag.Bool("pex", true, "peer exchange within group")
 var seed = flag.String("connect", "", "comma-separated bootstrap addresses")
@@ -51,7 +54,29 @@ var author string
 var about = flag.Bool("about", false, "credits")
 var ver = flag.Bool("version", false, "version")
 
+type dashboard struct {
+	current atomic.Pointer[Node]
+	port    int
+}
+
+func (d *dashboard) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if n := d.current.Load(); n != nil {
+		n.ServeHTTP(w, r)
+		return
+	}
+	http.Error(w, "switching group", http.StatusServiceUnavailable)
+}
+
 type Node struct {
+	lastPath    map[peer.ID]string
+	responded   map[peer.ID]time.Time
+	contacts    []string
+	refreshCaps sync.Mutex
+	cache       []cachedUnit
+	cacheSize   int
+	switching   atomic.Bool
+	successor   string
+
 	Links
 	Gate
 	sync.Mutex
@@ -88,6 +113,8 @@ type Ledger struct {
 	Plus, Minus int
 	History     []Event
 	Accepted    map[string]bool
+	Debited     map[string]bool
+	Outbox      map[string]settlement
 }
 
 func must(e error) {
@@ -137,11 +164,47 @@ func main() {
 	}
 	must(os.MkdirAll(*dir, 0700))
 	if flag.Arg(0) == "help" {
-		fmt.Println("GRGPU Genesis P2P 0.1.0-alpha.5b\n  grgpu -open  |  grgpu demo  |  grgpu -h\n  grgpu [flags] status | open | link | invite | code | join - | meet - | connect MULTIADDR\n  grgpu [flags] start - | pause | resume | stop | submit - | pause-job | resume-job | cancel | quit\n  - as input reads one JSON value from stdin. Never share link, invite or connection code publicly.")
+		fmt.Println("GRGPU 0.1.0-alpha.6d\n  grgpu | grgpu -open | START.bat\n  grgpu -headless\n  grgpu infra -config infra.json\n  grgpu testlab run manifest.json\n  grgpu identity create|recover|status\n  grgpu developer init|grant|revoke\n  grgpu [flags] status | open | link | invite | code | join - | meet - | connect MULTIADDR")
 		return
 	}
 	if flag.Arg(0) == "demo" {
 		must(demo())
+		return
+	}
+	if flag.Arg(0) == "genesis" || flag.Arg(0) == "infra" {
+		must(runInfra(flag.Args()[1:]))
+		return
+	}
+	if flag.Arg(0) == "testlab" {
+		must(runTestLab(flag.Args()[1:]))
+		return
+	}
+	if flag.Arg(0) == "test-node" {
+		must(runTestNode(flag.Args()[1:]))
+		return
+	}
+	if flag.Arg(0) == "mcp" {
+		must(runMCP())
+		return
+	}
+	if flag.Arg(0) == "update" {
+		must(updateCLI(flag.Args()[1:]))
+		return
+	}
+	if flag.Arg(0) == "registry" {
+		must(registryCLI(flag.Args()[1:]))
+		return
+	}
+	if flag.Arg(0) == "infra-bench" {
+		must(runInfraBench())
+		return
+	}
+	if flag.Arg(0) == "identity" {
+		must(identityCLI(flag.Args()[1:]))
+		return
+	}
+	if flag.Arg(0) == "developer" {
+		must(developerCLI(flag.Args()[1:]))
 		return
 	}
 	if flag.NArg() > 0 {
@@ -158,7 +221,7 @@ func main() {
 				if st.Version != "" && st.Version != version {
 					log.Fatal("another GRGPU version is running / τρέχει άλλη έκδοση GRGPU: ", st.Version)
 				}
-				if *ui {
+				if !*headless && !*cpuOnly {
 					openUI(s.url() + "#" + s.Token)
 					return
 				}
@@ -191,8 +254,19 @@ func main() {
 	}
 	parent, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
+	l, e := net.Listen("tcp4", fmt.Sprintf("127.0.0.1:%d", *web))
+	must(e)
+	d := &dashboard{port: l.Addr().(*net.TCPAddr).Port}
+	server := &http.Server{Handler: d, ReadHeaderTimeout: 4 * time.Second, ReadTimeout: 8 * time.Second, IdleTimeout: 30 * time.Second}
+	go server.Serve(l)
+	defer server.Close()
+	defer os.Remove(file("session"))
+	token := random(32)
+	first := true
 	for {
-		next := run(parent, priv, group)
+		next, successor := run(parent, priv, group, d, token, first)
+		token = successor
+		first = false
 		if next == "" {
 			break
 		}
@@ -203,7 +277,7 @@ func main() {
 		*serveRelay = false
 	}
 }
-func run(parent context.Context, priv crypto.PrivKey, group string) string {
+func run(parent context.Context, priv crypto.PrivKey, group string, d *dashboard, token string, first bool) (string, string) {
 	ctx, closeCtx := context.WithCancel(parent)
 	defer closeCtx()
 	tag := fmt.Sprintf("%x", sha256.Sum256(key(group)))[:12]
@@ -212,13 +286,20 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 		*lan = false
 		*nat = false
 	}
-	n := &Node{ctx: ctx, group: group, tag: tag, token: random(32), bw: metrics.NewBandwidthCounter(), infos: map[string]Info{}, known: map[string]bool{}, mode: "off", quit: make(chan string, 1), dial: make(chan struct{}, 6), streams: make(chan struct{}, 12), wake: make(chan struct{}, 1), cfg: Policy{Duty: 50, Watts: 250, Wh: 100, Engine: "cpu"}}
+	n := &Node{ctx: ctx, group: group, tag: tag, token: token, successor: random(32), bw: metrics.NewBandwidthCounter(), infos: map[string]Info{}, known: map[string]bool{}, mode: "off", quit: make(chan string, 1), dial: make(chan struct{}, 6), streams: make(chan struct{}, 12), wake: make(chan struct{}, 1), cfg: Policy{Duty: 50, Watts: 250, Wh: 100, Engine: "cpu"}}
 	n.acl = map[string]Access{}
+	n.contacts = groupContacts(tag)
 	if raw := read("acl-" + tag); raw != "" {
 		must(json.Unmarshal([]byte(raw), &n.acl))
 	}
 	if raw := read("ledger.json"); raw != "" {
 		must(json.Unmarshal([]byte(raw), &n.saved))
+	}
+	if n.saved.Debited == nil {
+		n.saved.Debited = map[string]bool{}
+	}
+	if n.saved.Outbox == nil {
+		n.saved.Outbox = map[string]settlement{}
 	}
 	if n.saved.Accepted == nil {
 		n.saved.Accepted = map[string]bool{}
@@ -249,6 +330,14 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 	defer n.kad.Close()
 	n.kad.Bootstrap(ctx)
 	h.SetStreamHandler(protocolName, n.inbound)
+	n.loadAlpha6()
+	var loops sync.WaitGroup
+	loops.Go(n.meshLoop)
+	loops.Go(n.bootstrapLoop)
+	if first {
+		developerAPIOn = *devAPI
+		must(startDeveloperAPI())
+	}
 	if *lan {
 		m := mdns.NewMdnsService(h, "_grgpu._udp", n)
 		if e := m.Start(); e != nil {
@@ -263,23 +352,22 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 			n.known[s] = true
 		}
 	}
-	l, e := net.Listen("tcp4", fmt.Sprintf("127.0.0.1:%d", *web))
-	must(e)
-	session := Session{l.Addr().(*net.TCPAddr).Port, n.token}
+	session := Session{d.port, n.token}
 	n.base = session.url()
-	server := &http.Server{Handler: n, ReadHeaderTimeout: 4 * time.Second, ReadTimeout: 8 * time.Second, IdleTimeout: 30 * time.Second}
-	go server.Serve(l)
+	d.current.Store(n)
 	b, _ := json.Marshal(session)
 	must(write("session", b))
-	defer os.Remove(file("session"))
 	log.Printf("GRGPU %s ready", version)
 	defer n.shutdownLinks()
 	n.mapPort = *nat
 	n.configure(read("stations"), false)
 	n.adoptLocalStation()
 	go n.discover()
+	loops.Go(n.genesisSwarmLoop)
+	loops.Go(n.retryReceipts)
+	go n.presenceLoop()
 	go n.monitor()
-	if *ui {
+	if first && !*headless && !*cpuOnly {
 		go openUI(n.base + "#" + n.token)
 	}
 	var next string
@@ -294,7 +382,13 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 	}
 	n.Unlock()
 	closeCtx()
-	server.Close()
+	d.current.Store(nil)
+	a6.mu.Lock()
+	if a6.mesh != nil {
+		a6.mesh.Close()
+	}
+	a6.mu.Unlock()
+	loops.Wait()
 	h.RemoveStreamHandler(protocolName)
 	// Wait for local work to release the ledger before switching group.
 	for {
@@ -306,7 +400,7 @@ func run(parent context.Context, priv crypto.PrivKey, group string) string {
 		}
 		time.Sleep(20 * time.Millisecond)
 	}
-	return next
+	return next, n.successor
 }
 
 type Session struct {

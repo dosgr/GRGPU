@@ -1,0 +1,7 @@
+FROM debian:bookworm-slim
+COPY grgpu /usr/local/bin/grgpu
+COPY genesis.example.json /etc/grgpu/genesis.json
+EXPOSE 7741
+VOLUME ["/var/lib/grgpu"]
+USER 65532:65532
+ENTRYPOINT ["/usr/local/bin/grgpu", "genesis", "-config", "/etc/grgpu/genesis.json"]

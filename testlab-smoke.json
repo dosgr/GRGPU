@@ -1,0 +1,5 @@
+{
+  "id": "local-smoke",
+  "version": "0.1.0-alpha.6a",
+  "steps": ["job-montecarlo", "job-image", "contrib-locked", "credit-precision", "protocol-caps"]
+}

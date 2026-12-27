@@ -8,7 +8,7 @@ $('my').onclick=()=>dialog('My GRGPU ID','<textarea readonly>'+esc(state.Self.ID
 $('rotate').onclick=()=>dialog(tr('Νέα ομάδα','New group'),tr('Αποχώρηση και επανεκκίνηση. Οι άλλοι μένουν στην παλιά ομάδα.','Leave and restart. Others remain in the old group.'),'OK',()=>api('rotate'))
 $('retract').onclick=()=>action('retract')
 setInterval(()=>{if(state)$('active').textContent=(state.Owner?short(state.Owner)+' · Mandelbrot · '+Math.max(0,Date.now()-state.Since)+' ms':tr('Καμία ενεργή παροχή','No active tile'))+(state.Expiry?tr(' · Πρόσκληση έως ',' · Invitation until ')+new Date(state.Expiry*1000).toLocaleTimeString():'')},1000)
-$('invite').onclick=()=>dialog(tr('Προσωρινός κωδικός','Temporary code'),tr('Μόνο για έμπιστους χρήστες. Το GRGPU βρίσκει την τοπική υποδομή, και αν χρειάζεται ανοίγει ιδιωτικό Relay σε αυτόν τον υπολογιστή. Ο κωδικός μεταφέρει ό,τι χρειάζεται ο άλλος υπολογιστής. Η παροχή μένει κλειστή μέχρι να την εγκρίνεις.','Trusted people only. GRGPU finds a local Station and, if needed, starts a private Relay on this computer. The code carries what the other computer needs. Sharing stays off until you approve it.')+'<p>'+duration+'</p><label><input type="checkbox" id="autoHost" checked> '+tr('Άνοιγμα ιδιωτικής υποδομής αν δεν υπάρχει προσβάσιμο Relay','Start private infrastructure if no reachable Relay exists')+'</label><label>'+tr('Σταθερή θύρα, 0 για αυτόματη','Fixed port, 0 for automatic')+' <input id="codePort" type="number" min="0" max="65535" value="0"></label><label><input type="checkbox" id="codeMap"> '+tr('Χαρτογράφηση θύρας μόνο με αυτή τη συγκατάθεση','Map the port only with this consent')+'</label><p>'+tr('Προαιρετική δέσμευση στον παραλήπτη','Optional recipient ID')+'</p><textarea id="target"></textarea>',tr('Δημιουργία','Create'),async()=>{
+$('invite').onclick=()=>dialog(tr('Προσωρινός κωδικός','Temporary code'),tr('Μόνο για έμπιστους χρήστες. Το GRGPU επιλέγει αυτόματα Genesis. Δεν απαιτείται τοπική Station. Ο κωδικός μεταφέρει ό,τι χρειάζεται ο άλλος υπολογιστής. Η παροχή μένει κλειστή μέχρι να την εγκρίνεις.','Trusted people only. GRGPU selects Genesis automatically. No local Station is required. The code carries what the other computer needs. Sharing stays off until you approve it.')+'<p>'+duration+'</p><label><input type="checkbox" id="autoHost"> '+tr('Άνοιγμα ιδιωτικής υποδομής αν δεν υπάρχει προσβάσιμο Relay','Start private infrastructure if no reachable Relay exists')+'</label><label>'+tr('Σταθερή θύρα, 0 για αυτόματη','Fixed port, 0 for automatic')+' <input id="codePort" type="number" min="0" max="65535" value="0"></label><label><input type="checkbox" id="codeMap"> '+tr('Χαρτογράφηση θύρας μόνο με αυτή τη συγκατάθεση','Map the port only with this consent')+'</label><p>'+tr('Προαιρετική δέσμευση στον παραλήπτη','Optional recipient ID')+'</p><textarea id="target"></textarea>',tr('Δημιουργία','Create'),async()=>{
  const made=await api('code',{ID:$('target').value.trim(),Seconds:+$('duration').value,Host:$('autoHost').checked,Port:+$('codePort').value,MapPort:$('codeMap').checked})
  const share=(made.Short?tr('Σύντομος κωδικός','Short code')+': '+made.Short+'\n':'')+made.Code
  setTimeout(()=>dialog(tr('Στείλε ID και κωδικό','Send ID and code'),'<p><b>ID</b></p><textarea readonly>'+esc(made.ID)+'</textarea><p><b>'+tr('Κωδικός','Code')+'</b></p>'+(made.Short?'<p style="font-size:28px;letter-spacing:2px">'+esc(made.Short)+'</p>':'<p>'+tr('Ο σύντομος κωδικός εμφανίζεται όταν υπάρχει Station με υπηρεσία εύρεσης. Για πρώτη σύνδεση αντέγραψε τον πλήρη κωδικό.','A short code appears when a Station with discovery is available. For a first connection copy the full code.')+'</p>')+'<textarea id="ticket" readonly rows="5">'+esc(made.Code)+'</textarea><p>'+tr('Κράτησε τον κωδικό ιδιωτικό. Μεταφέρει το μυστικό σύζευξης και, αν υπάρχει, την κάρτα υποδομής.','Keep the code private. It carries the pairing secret and, when present, the infrastructure card.')+(made.Hosted?' '+tr('Η ιδιωτική υποδομή ξεκίνησε σε αυτόν τον υπολογιστή.','Private infrastructure started on this computer.'):'')+'</p>',tr('Αντιγραφή','Copy'),()=>navigator.clipboard.writeText('ID '+made.ID+'\n'+share)),20)
@@ -33,7 +33,7 @@ const checks='Discovery Infrastructure Hardware CPU RAM VRAM Backend WebGPU WebG
 async function check(k,s){
  const h=s.Self.HW,ps=s.Peers||[],pass=x=>['PASS',x],warn=x=>['WARNING',x],na=['NOT SUPPORTED','—'],skip=['NOT TESTED','requires route evidence or eligible peer']
  if(k==='Discovery')return [s.Hits||s.PEX?'PASS':'NOT TESTED','DHT '+s.DHT+' · PEX '+s.PEX+' · mDNS '+(s.LAN?'on':'off')]
- if(k==='Infrastructure'){const a=await api('network'),list=a.Stations||[];return !list.length?['NOT TESTED','No station / Χωρίς υποδομή']:list.some(x=>x.Health.startsWith('Online'))?pass(list.map(x=>x.Role+' '+(x.Health.startsWith('Online')?'Online':'Offline')).join(' · ')):warn('No verified route / Χωρίς επιβεβαιωμένη διαδρομή')}
+ if(k==='Infrastructure'){const infra=await api('infra-status'),nodes=infra.nodes||[],online=nodes.filter(n=>n.online);if(online.length)return pass(online.map(n=>(n.name||n.address)+' '+(n.state||'online')).join(' · '));if(nodes.length)return warn('Genesis known but not reachable / Γνωστό Genesis χωρίς σύνδεση');const a=await api('network'),list=a.Stations||[];return !list.length?['NOT TESTED','No Genesis and no station / Χωρίς Genesis και χωρίς Station']:list.some(x=>x.Health.startsWith('Online'))?pass(list.map(x=>x.Role+' '+(x.Health.startsWith('Online')?'Online':'Offline')).join(' · ')):warn('No verified route / Χωρίς επιβεβαιωμένη διαδρομή')}
  if(k==='Hardware')return h.CPU?pass(h.Threads+' threads'):na
  if(k==='CPU'){
   let count=0
@@ -49,7 +49,7 @@ async function check(k,s){
  if(k==='WebGL2'||k==='WebGPU'){
   if(s.Self.Engine!=='cpu'&&s.Self.Mode==='on')return ['SKIPPED','busy']
   const result=k==='WebGL2'?await glBenchmark():await benchmark()
-  return warn((/swiftshader|llvmpipe|fallback|software|lavapipe|warp/i.test(result)?'software':'physical adapter unconfirmed')+' · pixel check PASS '+(result.match(/\d+\.\d+ ms/)?.[0]||''))
+  return warn((/swiftshader|llvmpipe|fallback|software|lavapipe|warp/i.test(result)?'software':'physical GPU unconfirmed')+' · '+(result.match(/\d+\.\d+ ms/)?.[0]||'pixel check')+' · name is not proof of a physical adapter')
  }
  if(k==='Heap')return pass((await api('memory'))+' B Go heap')
  if(k==='Temperature')return h.Temp?pass(h.Temp+' °C'):na
@@ -57,7 +57,7 @@ async function check(k,s){
  if(k==='Stability'){for(let i=0;i<10&&!abort;i++){await api('status');await delay(300)}return abort?['SKIPPED','stop']:pass('10 local probes')}
  if(k==='NAT')return skip
  if(['P2P','LAN','Internet','Relay'].includes(k)){
-  const p=ps.find(x=>k==='P2P'||x.Route===({LAN:'private',Internet:'external',Relay:'relay'})[k])
+  const p=ps.find(x=>k==='P2P'||x.Route===({LAN:'private',Internet:'external',Relay:'relay'})[k]||(k==='Relay'&&(x.Route==='relay'||x.Transport==='Relay')))
   if(!p)return skip
   const d=p.Route+' · '+(await api('ping',{ID:p.ID}))/1000+' ms'
   return ['Internet','LAN'].includes(k)?warn(d+' · topology unconfirmed'):pass(d)

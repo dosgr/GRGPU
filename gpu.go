@@ -55,7 +55,7 @@ func (n *Node) gpuAPI(ctx context.Context, op string, v gpuRequest) (any, error)
 		if !validID(v.Lease) || !gpuEngine(v.Engine) || v.Revision != n.epoch || n.active != 0 {
 			return nil, denied
 		}
-		if v.Adapter != "hardware-reported" && !(v.AllowUnverified && (v.Adapter == "software" || v.Adapter == "unconfirmed")) {
+		if v.Adapter != "hardware-reported" && v.Adapter != "name-reported" && !(v.AllowUnverified && (v.Adapter == "software" || v.Adapter == "unconfirmed")) {
 			return nil, denied
 		}
 		action := "start"

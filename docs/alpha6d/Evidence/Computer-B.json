@@ -1,0 +1,730 @@
+{
+  "version": "0.1.0-alpha.6d",
+  "self": "Computer B",
+  "platform": "windows/amd64",
+  "relay": "GENESIS 01 ∞",
+  "availability": {
+    "peers": [
+      {
+        "engine": "webgpu",
+        "id": "Computer A",
+        "route": "relay",
+        "state": "engine"
+      }
+    ],
+    "providers": [],
+    "self": "Computer B"
+  },
+  "transitions": [
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "off",
+      "reason": "",
+      "peers": [],
+      "job": "",
+      "done": 0,
+      "total": 0,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "off",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": false,
+          "mode": "off",
+          "engine": "cpu",
+          "busy": false
+        }
+      ],
+      "job": "",
+      "done": 0,
+      "total": 0,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": false,
+          "mode": "off",
+          "engine": "cpu",
+          "busy": false
+        }
+      ],
+      "job": "",
+      "done": 0,
+      "total": 0,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": false,
+          "mode": "on",
+          "engine": "webgpu",
+          "busy": false
+        }
+      ],
+      "job": "",
+      "done": 0,
+      "total": 0,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": true,
+          "mode": "on",
+          "engine": "webgpu",
+          "busy": false
+        }
+      ],
+      "job": "",
+      "done": 0,
+      "total": 0,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": true,
+          "mode": "on",
+          "engine": "webgpu",
+          "busy": false
+        }
+      ],
+      "job": "0a457a4097ab912686a13965b8e0f0fc",
+      "done": 0,
+      "total": 16,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": true,
+          "mode": "on",
+          "engine": "webgpu",
+          "busy": false
+        }
+      ],
+      "job": "0a457a4097ab912686a13965b8e0f0fc",
+      "done": 6,
+      "total": 16,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": true,
+          "mode": "on",
+          "engine": "webgpu",
+          "busy": true
+        }
+      ],
+      "job": "0a457a4097ab912686a13965b8e0f0fc",
+      "done": 15,
+      "total": 16,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": true,
+          "mode": "on",
+          "engine": "webgpu",
+          "busy": true
+        }
+      ],
+      "job": "",
+      "done": 0,
+      "total": 0,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    },
+    {
+      "relay": "GENESIS 01 ∞",
+      "self": "Computer B",
+      "sharing": "on",
+      "reason": "",
+      "peers": [
+        {
+          "id": "Computer A",
+          "route": "relay",
+          "permission": true,
+          "mode": "on",
+          "engine": "webgpu",
+          "busy": false
+        }
+      ],
+      "job": "",
+      "done": 0,
+      "total": 0,
+      "plus": 0,
+      "minus": 0,
+      "pending": 0
+    }
+  ],
+  "history": [
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "complete",
+      "Direction": "job",
+      "Y": 0,
+      "Digest": "ba16d274e9d63be4b0ccacc71bee7ee60667b713e8c527f771d2ebc2d89c22d0",
+      "MS": 2753,
+      "Attempt": 0,
+      "Engine": ""
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 64,
+      "Digest": "cfde34f87727e6bfa880ab87022cb160e8daa7ba11a152ba00721bdfe651544d",
+      "MS": 153,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 480,
+      "Digest": "701e97f7e8d68d1f9f77c43b0c983ccee5057b851173d190225f692c79cf4e7b",
+      "MS": 162,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 320,
+      "Digest": "4b4d0d8efc75defd4832a13e620444695f17890dd80b701402fdfe2592ae8202",
+      "MS": 158,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 288,
+      "Digest": "a100097c475ef2132d4b224b62ea1247a1f255f9663b7d5e45ed7bc3d8888f65",
+      "MS": 160,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 32,
+      "Digest": "6b575d60a5a8b2b26c0bc882037273bcaee1a046cb2f5d7003111796e45ee974",
+      "MS": 166,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 160,
+      "Digest": "c5086a64c1e7667e92f0aaf8ae01979adf398ec3ed5e98f4ba7f0a72ea3a0efd",
+      "MS": 159,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 0,
+      "Digest": "e183d044c491e7cbe23812725790533bb273862e773f80303c70fa1a7ab32931",
+      "MS": 196,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 448,
+      "Digest": "33cd4a9d80ede2880fe96f0e094cb7772d64804d16000599a956d4948af5fc81",
+      "MS": 158,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 416,
+      "Digest": "2f599dc308f8c0986383c5e4f6a620013fcbf420918bb21a49ef3184bf995c4a",
+      "MS": 158,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 384,
+      "Digest": "52f363ba9ae53d663111d0de4e22e016360557babed21e6e0173d25726aeb3e3",
+      "MS": 158,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 352,
+      "Digest": "482a4e35801ef7f458713d17788050709943f1a659985493cdde53d5ab965c6e",
+      "MS": 153,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 96,
+      "Digest": "2ddb7517767ac8ec1ca5dcf25e27ce8a0bbec5e18494cb616c919cda59229153",
+      "MS": 158,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 256,
+      "Digest": "ed74c2985d319bdc29b884cde656819061086a78d632c24057553a615376797b",
+      "MS": 164,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 128,
+      "Digest": "63be9a6a2870353db36a373685504802280792e0db241965b82752206c3136b9",
+      "MS": 152,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 192,
+      "Digest": "303bd2d4ae8bc860bf161beb01157eaffd9f9018d76293dd46f5bf01282aed71",
+      "MS": 163,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "Computer A",
+      "State": "verified",
+      "Direction": "out",
+      "Y": 224,
+      "Digest": "1120de62b479be87aca44d7ace3dae1e7f53e811ff382ed2e111d6d87ed294b1",
+      "MS": 168,
+      "Attempt": 1,
+      "Engine": "webgpu",
+      "Route": "relay",
+      "Relay": "GENESIS 01 ∞"
+    },
+    {
+      "Job": "0a457a4097ab912686a13965b8e0f0fc",
+      "Peer": "",
+      "State": "queued",
+      "Direction": "job",
+      "Y": 0,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 0,
+      "Engine": ""
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 192,
+      "Digest": "391e2962c720703348012126657008f16bf593a4ddf36755af2e826f91947fde",
+      "MS": 1,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 192,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 192,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 0,
+      "Digest": "fb88c808fab96315b217ee00aef762c9bd76575913591d166d4431404d7fa5f3",
+      "MS": 1,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 0,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 0,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 96,
+      "Digest": "e246d31da700e5b1ba9d90ef8c2e06c66c0ac5ba6e6d34c402f97367e2c9303c",
+      "MS": 1,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 96,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 96,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 64,
+      "Digest": "f413c7433b553d5d02ce238dbf2de1437f4eb08c81bb2937add2e36d2c976d2e",
+      "MS": 3,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 64,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 64,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 160,
+      "Digest": "5466f2e752e42718845101ef65998a082030a74f34596747a3113de91b43ebd1",
+      "MS": 3,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 160,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 160,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 32,
+      "Digest": "47f516d661ff8b9e3ec4d6efd35d911587172fe8917dfeac3883e0ef5eff02b9",
+      "MS": 1,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 32,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 32,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 128,
+      "Digest": "186f9b79fed3f86d44ca6ff7923df949e2563e2d6a183690ba3e6a6a7e4bb89b",
+      "MS": 4,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 128,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 128,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "sent",
+      "Direction": "in",
+      "Y": 224,
+      "Digest": "a0730b2f0ff4189ef0ced4c975332ca3cc1e3f16cd3a2cbe46b292a53d8f23bf",
+      "MS": 1,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "running",
+      "Direction": "in",
+      "Y": 224,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    },
+    {
+      "Job": "618a7a7c50fe4f9895873a2834b36b15",
+      "Peer": "Computer A",
+      "State": "accepted",
+      "Direction": "in",
+      "Y": 224,
+      "Digest": "",
+      "MS": 0,
+      "Attempt": 1,
+      "Engine": "cpu"
+    }
+  ],
+  "plus": 0,
+  "minus": 0,
+  "pending": 0
+}

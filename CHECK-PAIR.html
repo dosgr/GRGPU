@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>GRGPU ∞ | Έλεγχος δύο clients</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:5vw 18px;max-width:970px;background:#0b1524;color:#eff6ff;font:16px/1.6 system-ui}
+b,small{color:#65dfce}h1{font-size:clamp(24px,4vw,36px);line-height:1.2}p{color:#c3d2e8}
+label,article{display:block;background:#14243a;border:1px solid #335170;border-radius:14px;padding:20px;margin-top:16px;overflow-wrap:anywhere}
+input{display:block;max-width:100%;margin-top:10px}input::file-selector-button{border:none;border-radius:7px;background:#7de8d5;color:#103034;padding:10px 15px;font-weight:bold}
+h2{font-size:20px;margin-bottom:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace}
+.ok{color:#7de8d5}.warn{color:#ffcb86}
+</style>
+<main><b>GRGPU ∞　/　0.1.0-alpha.6d</b>
+<h1>Διασταύρωση εργασιών δύο υπολογιστών</h1>
+<p>Διάλεξε μαζί τις δύο εξαγωγές P2P JSON, μία από κάθε υπολογιστή μετά την ολοκλήρωση και των δύο εργασιών. Τα αρχεία διαβάζονται μόνο τοπικά.</p>
+<label>Δοκιμή Mandelbrot CPU · 256 × 256 · 128 επαναλήψεις · 8 credits ανά κατεύθυνση
+<input type="file" id="files" multiple accept=".json"></label>
+<h2 role="status" id="status">Αναμονή για δύο αρχεία</h2><section id="rows"></section>
+<p>Ο έλεγχος αφορά καθαρά δοκιμαστικά προφίλ με μία εργασία ανά κατεύθυνση. Ελέγχει συνέπεια καταγραφών. Δεν πιστοποιεί την αυθεντικότητα των αρχείων, το υλικό ή την τοπολογία του δικτύου.</p></main>
+<script>
+const files=document.getElementById('files'),statusBox=document.getElementById('status'),rows=document.getElementById('rows')
+const expected='7c525e657c72470eabf76cdab38d6a1d40f9c3317dd94b52f81799245869a17d'
+function show(s,ok){statusBox.textContent=s;statusBox.className=ok?'ok':'warn'}
+function check(a,b,label){
+ const errs=[],note=(ok,msg)=>{if(!ok)errs.push(msg)}
+ const end=a.history.filter(e=>e.State==='complete'&&e.Peer===b.self)
+ note(end.length===1,'Αναμένονταν μία ολοκλήρωση για τον άλλον peer. Βρέθηκαν '+end.length)
+ const job=end[0]?.Job
+ note(/^[a-f0-9]{32}$/.test(job||''),'Λείπει έγκυρο Job ID')
+ note(end[0]?.Digest===expected,'Ασυμφωνία SHA256 τελικού PNG')
+ function events(n,id,state){
+  const list=n.history.filter(e=>e.Job===job&&e.State===state).sort((x,y)=>x.Y-y.Y)
+  note(list.length===8&&list.every((x,i)=>x.Peer===id&&x.Y===32*i),state+' · έλεγξε IDs, πλήθος και Y')
+  return list
+ }
+ const verified=events(a,b.self,'verified'),sent=events(b,a.self,'sent')
+ events(b,a.self,'accepted');events(b,a.self,'credited')
+ note(verified.every((e,i)=>e.Engine==='cpu'&&sent[i]?.Engine==='cpu'&&/^[a-f0-9]{64}$/.test(e.Digest)&&e.Digest===sent[i]?.Digest),'Ασυμφωνία CPU ή hash τμήματος')
+ note(a.minus===8&&b.plus===8&&a.pending===0,'Ασυμφωνία credits ή εκκρεμής απόδειξη')
+ const routes=[...new Set(verified.map(x=>[x.Route,x.Relay].filter(Boolean).join(' · ')))]
+ note(verified.every(x=>['loopback','relay','external','private'].includes(x.Route)),'Άγνωστη διαδρομή')
+ const item=document.createElement('article'),title=document.createElement('b'),body=document.createElement('pre')
+ title.textContent=label+'　'+(errs.length?'Χρειάζεται έλεγχο':'Συμφωνία καταγραφών')
+ title.className=errs.length?'warn':'ok'
+ body.textContent=['Requester  '+a.self+'  '+a.platform,'Provider   '+b.self+'  '+b.platform,'Job ID     '+(job||'—'),'Διαδρομή   '+routes.join(', '),'Verified   '+verified.length+'/8 · sent '+sent.length+'/8','SHA256     '+(end[0]?.Digest||'—'),'Credits    −'+a.minus+' / +'+b.plus,...errs].join('\n')
+ item.append(title,body);rows.append(item)
+ return {ok:!errs.length,job,relay:verified.length===8&&verified.every(x=>x.Route==='relay'&&x.Relay)}
+}
+files.onchange=async()=>{
+ rows.replaceChildren()
+ try{
+  if(files.files.length!==2)throw Error('Επίλεξε ακριβώς δύο αρχεία.')
+  const pair=await Promise.all([...files.files].map(async f=>{
+   if(f.size>4000000)throw Error('Πολύ μεγάλο αρχείο.')
+   const n=JSON.parse(await f.text())
+   if(n.version!=='0.1.0-alpha.6d'||!n.self||!Array.isArray(n.history))throw Error('Απαιτείται εξαγωγή P2P της 6d.')
+   return n
+  }))
+  const [a,b]=pair
+  if(a.self===b.self)throw Error('Τα αρχεία ανήκουν στον ίδιο peer.')
+  const x=check(a,b,'Α → Β'),y=check(b,a,'Β → Α')
+  if(!(x.ok&&y.ok&&x.job!==y.job))return show('Ελλιπείς ή ασυνεπείς καταγραφές')
+  const win=pair.every(n=>n.platform==='windows/amd64')
+  show('Συμφωνία 16/16 · '+(win?'Δύο αναφορές Windows AMD64':'Εργαστηριακά δεδομένα εκτός Windows')+' · '+(x.relay&&y.relay?'Relay και στις δύο κατευθύνσεις':'Έλεγξε τις διαδρομές'),true)
+ }catch(e){show(e.message)}
+}
+</script></html>

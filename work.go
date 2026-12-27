@@ -29,21 +29,27 @@ type Shard struct {
 	Y, Attempt int
 }
 type Event struct {
+	Route, Relay                                string `json:",omitempty"`
+	Type                                        string `json:",omitempty"`
+	Detail                                      string `json:",omitempty"`
 	At                                          int64
 	Direction, Peer, Job, State, Engine, Digest string
 	Y, Attempt                                  int
 	MS                                          int64
 }
 type Plan struct {
-	Mode    string
-	Targets []string
-	Resume  string
+	RequestID string      `json:"requestId,omitempty"`
+	Request   *JobRequest `json:",omitempty"`
+	Mode      string
+	Targets   []string
+	Resume    string
 }
 type Dispatch struct {
 	Manifest
 	Plan
 }
 type Job struct {
+	Group string
 	Plan
 	Recovered int
 
@@ -66,7 +72,7 @@ func validID(s string) bool {
 	return e == nil && len(s) == 32 && strings.ToLower(s) == s
 }
 func (w Shard) valid() bool {
-	return w.Manifest.valid() && validID(w.Job) && w.Y >= 0 && w.Y < w.Size && w.Y%32 == 0 && w.Attempt > 0 && w.Attempt <= 100
+	return (w.Manifest.valid() && w.Y >= 0 && w.Y < w.Size || w.Type != fractal && jobReady(w.Type) && w.Size == 0 && w.Iterations == 0 && w.Y == 0) && validID(w.Job) && w.Y%32 == 0 && w.Attempt > 0 && w.Attempt <= 100
 }
 func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
 func render(ctx context.Context, w Shard, duty int) []byte {
@@ -98,24 +104,26 @@ func render(ctx context.Context, w Shard, duty int) []byte {
 	}
 	return data
 }
-func (n *Node) persist() {
+func (n *Node) persist() bool {
 	b, _ := json.Marshal(n.saved)
 	if write("ledger.json", b) != nil {
 		n.halt("off", "disk")
+		return false
 	}
+	return true
 }
-func (n *Node) event(e Event) {
+func (n *Node) event(e Event) bool {
 	e.At = time.Now().UnixMilli()
 	n.saved.History = append([]Event{e}, n.saved.History...)
 	if len(n.saved.History) > 400 {
 		n.saved.History = n.saved.History[:400]
 	}
-	n.persist()
+	return n.persist()
 }
 func receiptID(p string, w Shard) string { return fmt.Sprintf("%s:%s:%d", p, w.Job, w.Y) }
-func (n *Node) receipt(p string, w Shard) {
+func (n *Node) receipt(p string, w Shard) bool {
 	if !w.valid() || !w.Credits {
-		return
+		return false
 	}
 	n.Lock()
 	defer n.Unlock()
@@ -123,17 +131,35 @@ func (n *Node) receipt(p string, w Shard) {
 	if _, ok := n.saved.Accepted[k]; ok && !n.saved.Accepted[k] {
 		n.saved.Accepted[k] = true
 		n.saved.Plus++
-		n.persist()
+		n.event(Event{Direction: "credit", State: "credited", Job: w.Job, Peer: p, Y: w.Y, Attempt: w.Attempt})
 	}
+	return n.saved.Accepted[k] && n.reason != "disk"
 }
 func (n *Node) provide(p string, w Shard, want string) Message {
-	if !w.valid() {
+	return n.provideUnit(p, w, want, nil)
+}
+func (n *Node) provideUnit(p string, w Shard, want string, req *JobRequest) Message {
+	if !w.valid() || !validRequest(w.Manifest, req) || req != nil && want != "cpu" {
 		return Message{Error: "manifest"}
 	}
 	n.Lock()
 	if want != "" && n.cfg.Engine != want || !n.allowed(p) || n.mode != "on" || n.active > 0 || n.ctx.Err() != nil {
 		n.Unlock()
 		return Message{Error: "unavailable"}
+	}
+	key := receiptID(p, w)
+	sig := signature(w, req)
+	for _, cached := range n.cache {
+		if cached.key == key {
+			engine := n.cfg.Engine
+			n.Unlock()
+			if cached.signature != sig || cached.result.Info.Engine != engine {
+				return Message{Error: "conflicting replay"}
+			}
+			reply := cached.result
+			reply.Work = &w
+			return reply
+		}
 	}
 	if r := n.risk(); r != "" {
 		n.halt("paused", r)
@@ -160,14 +186,22 @@ func (n *Node) provide(p string, w Shard, want string) Message {
 	n.active++
 	n.cancel = cancel
 	n.saved.UsedMS += ms * int64(cfg.Watts)
-	n.persist()
+	n.event(Event{Direction: "in", State: "accepted", Peer: p, Job: w.Job, Y: w.Y, Engine: cfg.Engine, Attempt: w.Attempt})
+	if !n.event(Event{Direction: "in", State: "running", Peer: p, Job: w.Job, Y: w.Y, Engine: cfg.Engine, Attempt: w.Attempt}) {
+		n.active--
+		n.owner = ""
+		n.cancel = nil
+		cancel()
+		n.Unlock()
+		return Message{Error: "ledger write failed"}
+	}
 	day := n.saved.Day
 	epoch := n.epoch
 	begin := time.Now()
 	n.Unlock()
 	var b []byte
 	if cfg.Engine == "cpu" {
-		b = render(ctx, w, cfg.Duty)
+		b = compute(ctx, w, req, cfg.Duty)
 	} else {
 		t := &Task{random(16), w, make(chan []byte, 1)}
 		n.Lock()
@@ -212,7 +246,7 @@ func (n *Node) provide(p string, w Shard, want string) Message {
 		n.saved.UsedMS -= (ms - elapsed) * int64(cfg.Watts)
 	}
 	e := Event{Direction: "in", Job: w.Job, Y: w.Y, Attempt: w.Attempt, Peer: p, Engine: cfg.Engine, MS: elapsed, State: "sent"}
-	if ctx.Err() != nil || epoch != n.epoch || len(b) != w.Size*32 {
+	if ctx.Err() != nil || epoch != n.epoch || len(b) == 0 || req == nil && len(b) != w.Size*32 {
 		e.State = "cancelled"
 		n.event(e)
 		return Message{Error: "cancelled"}
@@ -225,8 +259,19 @@ func (n *Node) provide(p string, w Shard, want string) Message {
 		}
 	}
 	e.Digest = digest(b)
-	n.event(e)
-	return Message{Kind: "result", Info: &Info{Engine: cfg.Engine}, Credit: credit, Work: &w, Pixels: b, MS: elapsed}
+	if !n.event(e) {
+		return Message{Error: "ledger write failed"}
+	}
+	recordOfferedWork(key, 1)
+	result := Message{Kind: "result", Info: &Info{Engine: cfg.Engine}, Credit: credit, Work: &w, Pixels: b, MS: elapsed}
+	n.cache = append(n.cache, cachedUnit{key, sig, result})
+	n.cacheSize += len(b)
+	for len(n.cache) > 256 || n.cacheSize > 16<<20 {
+		n.cacheSize -= len(n.cache[0].result.Pixels)
+		n.cache[0] = cachedUnit{}
+		n.cache = n.cache[1:]
+	}
+	return result
 }
 func (n *Node) submit(m Manifest) (string, error) {
 	return n.schedule(m, Plan{})
@@ -241,28 +286,68 @@ func (n *Node) schedule(m Manifest, plan Plan) (string, error) {
 		return "", fmt.Errorf("plan")
 	}
 	for _, p := range plan.Targets {
-		if _, e := peer.Decode(p); e != nil {
+		if id, e := peer.Decode(p); e != nil || id == n.h.ID() {
 			return "", fmt.Errorf("ID")
 		}
 	}
-	if !m.valid() {
+	if plan.Request != nil && plan.Request.Chunks > 1 {
+		return "", fmt.Errorf("submit whole job")
+	}
+	if !validRequest(m, plan.Request) || plan.Request != nil && (plan.Mode != "cpu" || len(plan.Targets) != 1) {
 		return "", fmt.Errorf("manifest")
 	}
 	n.Lock()
 	defer n.Unlock()
-	if n.current != nil || n.ctx.Err() != nil {
+	if plan.RequestID != "" {
+		if !validID(plan.RequestID) {
+			return "", fmt.Errorf("requestId must be 32 lowercase hex digits")
+		}
+		if plan.Resume == "" {
+			if raw := read(plan.RequestID + ".json"); raw != "" {
+				var prior Job
+				if json.Unmarshal([]byte(raw), &prior) != nil || prior.Group != n.tag || prior.ID != plan.RequestID || prior.Manifest != m || prior.Mode != plan.Mode || strings.Join(prior.Targets, ",") != strings.Join(plan.Targets, ",") || signature(Shard{}, prior.Request) != signature(Shard{}, plan.Request) {
+					return "", fmt.Errorf("conflicting requestId")
+				}
+				return prior.ID, nil
+			}
+		}
+	}
+	if n.current != nil || n.ctx.Err() != nil || n.switching.Load() {
 		return "", fmt.Errorf("busy")
 	}
 	ctx, c := context.WithCancel(n.ctx)
 	n.outCancel = c
 	n.paused = false
-	j := &Job{Plan: plan, Manifest: m, ID: random(16), Total: m.Size / 32, Began: time.Now().UnixMilli()}
+	j := &Job{Group: n.tag, Plan: plan, Manifest: m, ID: random(16), Total: m.Size / 32, Began: time.Now().UnixMilli()}
+	if plan.RequestID != "" {
+		j.ID = plan.RequestID
+	}
+	if plan.Request != nil {
+		j.Total = 1
+	}
+	if plan.Resume != "" {
+		var prior Job
+		if json.Unmarshal([]byte(read(plan.Resume+".json")), &prior) != nil || prior.ID != plan.Resume || prior.Group != "" && prior.Group != n.tag || prior.Manifest != m || prior.Mode != plan.Mode || strings.Join(prior.Targets, ",") != strings.Join(plan.Targets, ",") || signature(Shard{}, prior.Request) != signature(Shard{}, plan.Request) {
+			c()
+			return "", denied
+		}
+		if _, err := n.output(plan.Resume); err == nil {
+			c()
+			return "", fmt.Errorf("already complete")
+		}
+		j.ID = plan.Resume
+	}
 	n.current = j
 	b, _ := json.MarshalIndent(j, "", "  ")
 	if e := write(j.ID+".json", b); e != nil {
 		c()
 		n.current = nil
 		return "", e
+	}
+	if !n.event(Event{Type: m.Type, Direction: "job", State: "queued", Job: j.ID}) {
+		n.current = nil
+		c()
+		return "", fmt.Errorf("ledger write failed")
 	}
 	go n.swarm(ctx, j)
 	return j.ID, nil
@@ -306,14 +391,14 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 		checkpoint = map[int][]byte{}
 	}
 
-	for y := 0; y < j.Size; y += 32 {
+	for y := 0; y < j.Total*32; y += 32 {
 		if ctx.Err() != nil {
 			break
 		}
 		n.Lock()
 		v, ok := checkpoint[y]
 		n.Unlock()
-		if ok && len(v) == 32*j.Size && bytes.Equal(v, render(ctx, Shard{Manifest: j.Manifest, Y: y}, 100)) {
+		if ok && len(v) > 0 && bytes.Equal(v, compute(ctx, Shard{Manifest: j.Manifest, Y: y}, j.Request, 100)) {
 			copy(im.Pix[y*j.Size:], v)
 			n.Lock()
 			j.Done++
@@ -397,7 +482,7 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 				if p == "local" {
 					r = Message{Kind: "result", Work: &w, Pixels: render(ctx, w, 100)}
 				} else {
-					q := Message{Kind: "render", Work: &w}
+					q := Message{Kind: "render", Work: &w, Request: j.Request}
 					if gpuEngine(j.Mode) || j.Mode == "cpu" {
 						q.Info = &Info{Engine: j.Mode}
 					}
@@ -406,10 +491,10 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 						e = fmt.Errorf("backend mismatch")
 					}
 				}
-				ok := e == nil && r.Kind == "result" && r.Work != nil && *r.Work == w && len(r.Pixels) == 32*w.Size && bytes.Equal(render(ctx, w, 100), r.Pixels)
+				ok := e == nil && r.Kind == "result" && r.Work != nil && *r.Work == w && len(r.Pixels) > 0 && bytes.Equal(compute(ctx, w, j.Request, 100), r.Pixels)
 				n.Lock()
 				delete(used, p)
-				ev := Event{Direction: "out", Job: j.ID, Peer: p, Y: y, Attempt: attempt, MS: time.Since(start).Milliseconds(), Engine: n.infos[p].Engine}
+				ev := Event{Route: r.route, Relay: r.relay, Direction: "out", Job: j.ID, Peer: p, Y: y, Attempt: attempt, MS: time.Since(start).Milliseconds(), Engine: n.infos[p].Engine}
 				if p == "local" {
 					ev.Engine = "cpu"
 				} else if r.Info != nil && (gpuEngine(r.Info.Engine) || r.Info.Engine == "cpu") {
@@ -423,27 +508,48 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 				if ok && ctx.Err() == nil {
 					copy(im.Pix[y*j.Size:], r.Pixels)
 					j.Done++
+					ev.State = "verified"
+					ev.Digest = digest(r.Pixels)
+					k := fmt.Sprintf("%s:%d", j.ID, w.Y)
+					item := settlement{p, w, n.tag}
+					credit := j.Credits && r.Credit && p != "local" && !n.saved.Debited[k]
+					if credit {
+						n.saved.Minus++
+						n.saved.Debited[k] = true
+						n.saved.Outbox[k] = item
+					}
+					if !n.event(ev) {
+						j.Done--
+						n.Unlock()
+						cancel()
+						return
+					}
 					checkpoint[y] = r.Pixels
-					if j.Done%4 == 0 && j.Done < j.Total {
+					{
 						data, _ := json.Marshal(checkpoint)
 						if write(j.ID+".partial", data) != nil {
 							n.reason = "checkpoint disk"
+							j.Done--
+							n.Unlock()
+							cancel()
+							return
 						}
 					}
-					ev.State = "verified"
-					ev.Digest = digest(r.Pixels)
-					if j.Credits && r.Credit {
-						n.saved.Minus++
-					}
-					n.event(ev)
 					n.Unlock()
-					if j.Credits && r.Credit {
-						n.exchange(ctx, id, Message{Kind: "receipt", Work: &w})
+					if p != "local" {
+						recordMeterEvent(meterEvent{Class: "Verified", Type: j.Type, Units: 1, Backend: ev.Engine, Chunk: k})
+					}
+					if credit {
+						n.deliverReceipt(k, item)
 					}
 					return
 				}
 				j.Retries++
 				ev.State = "retry"
+				ev.Detail = "verification failed"
+				if e != nil {
+					ev.Detail = e.Error()
+				}
 				n.event(ev)
 				n.Unlock()
 				last = p
@@ -458,18 +564,36 @@ func (n *Node) swarm(parent context.Context, j *Job) {
 	wg.Wait()
 	n.Lock()
 	defer n.Unlock()
-	ev := Event{Direction: "job", Job: j.ID, State: "failed", MS: time.Now().UnixMilli() - j.Began}
+	ev := Event{Type: j.Type, Direction: "job", Job: j.ID, State: "failed", MS: time.Now().UnixMilli() - j.Began}
+	if len(j.Targets) == 1 && j.Mode != "hybrid" && j.Mode != "local" {
+		ev.Peer = j.Targets[0]
+	} else if j.Mode == "local" {
+		ev.Peer = "local"
+	}
 	if parent.Err() != nil {
 		ev.State = "cancelled"
 	} else if j.Done == j.Total {
 		var buf bytes.Buffer
-		if png.Encode(&buf, im) == nil && write(j.ID+".png", buf.Bytes()) == nil {
+		outputOK := true
+		if j.Request != nil {
+			buf.Write(checkpoint[0])
+		} else {
+			outputOK = png.Encode(&buf, im) == nil
+		}
+		if outputOK && write(outputName(j.ID, j.Type), buf.Bytes()) == nil {
 			os.Remove(file(j.ID + ".partial"))
 			ev.State = "complete"
 			ev.Digest = digest(buf.Bytes())
 		}
 	}
-	n.event(ev)
+	if !n.event(ev) {
+		ev.State = "ledger-failed"
+		n.saved.History[0].State = ev.State
+	}
+	a6.mu.Lock()
+	a6.jobs = append(a6.jobs, map[string]any{"id": j.ID, "type": j.Type, "digest": ev.Digest, "verified": ev.State == "complete", "state": ev.State, "chunks": j.Done})
+	a6.mu.Unlock()
+	n.outCancel()
 	n.current = nil
 	n.outCancel = nil
 	n.paused = false
@@ -478,5 +602,15 @@ func (n *Node) output(id string) ([]byte, error) {
 	if !validID(id) {
 		return nil, fmt.Errorf("id")
 	}
-	return os.ReadFile(file(id + ".png"))
+	b, err := os.ReadFile(file(id + ".png"))
+	if os.IsNotExist(err) {
+		return os.ReadFile(file(id + ".result"))
+	}
+	return b, err
+}
+func outputName(id, kind string) string {
+	if kind == fractal {
+		return id + ".png"
+	}
+	return id + ".result"
 }

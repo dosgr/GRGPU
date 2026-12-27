@@ -1,22 +1,19 @@
-# GRGPU ∞ · TROUBLESHOOTING · v0.1.0-alpha.5b
+# GRGPU ∞ · alpha.6d · TROUBLESHOOTING
 
-Σύμπτωμα | Έλεγχος
----|---
-Station Offline | Έλεγξε διεργασία, ακρόαση, δημόσια IP/DNS, TCP και τείχος σε κάθε βήμα. Η επανεκκίνηση αλλάζει πρόσβαση. Ανανέωσε παλιές κάρτες και στα δύο PC. Μέγιστη ισχύς επτά ημέρες.
-ROUTE / Issuer unreachable | Κράτησε ανοιχτό τον εκδότη. Επιβεβαίωσε κοινή ενεργή κάρτα. Δοκίμασε από εξωτερικό δίκτυο. Έλεγξε NAT, VirtualBox και θύρες host και guest. Δεν αρκεί η τοπική ακρόαση.
-Ticket withdrawn / USED / EXPIRED | Νέα πρόσκληση, Διακοπή ή ανάκληση ακυρώνει προηγούμενο κωδικό. Έλεγξε ρολόγια, ID και διάρκεια. Χρησιμοποίησε μία φορά νέο πλήρη κωδικό χωρίς ετικέτες.
-Pairing reconnecting | Περίμενε επανεγγραφή της διαδρομής. Απόφυγε διαδοχικούς κωδικούς. Αν επιμένει, έλεγξε όρια Station και δοκίμασε τη νέα κάρτα και στον host.
-Online / 0 peers | Online σημαίνει μόνο απόκριση υποδομής. Αν τα Swarm ID διαφέρουν, έλεγξε ταυτότητες και κάνε σύζευξη στην επιθυμητή ομάδα. Η ένταξη αλλάζει ομάδα.
-Relay / NAT | Χρειάζεται relay ή bundle. Έλεγξε όρια, δημόσια θύρα και τις δύο εξερχόμενες διαδρομές. Με CGNAT προτίμησε άλλο προσβάσιμο ιδιωτικό Station. Μην κλείσεις το firewall.
-Unauthorized / no provider | Έλεγξε Peer ID, αποκλεισμό, διάρκεια, ίδια μηχανή και Ενεργό. Έλεγξε απασχόληση, φίλτρα και όρια. Το παλιό both αποκλείει WebGL2.
-unsupported / shader / mismatch | Δοκίμασε τοπικά την επιλεγμένη μηχανή σε συμβατό browser. Έλεγξε οδηγό. Σταμάτησε σε ασυμφωνία. Άλλαξε μηχανή χειροκίνητα και ανανέωσε άδεια αν χρειάζεται.
-software / unconfirmed | Έλεγξε ενεργό προσαρμογέα, VM ή RDP και ρυθμίσεις επιτάχυνσης. Ακύρωσε τη δοκιμή λογισμικού για έλεγχο υλικού. Κατέγραψε την ένδειξη.
-heartbeat-timeout / local-api | Απώλεια heartbeat τεσσάρων δευτερολέπτων μπορεί να σημαίνει αναστολή ή κλείσιμο worker. Εξαγωγή JSON, επιστροφή στο παράθυρο και Συνέχεια. Δεν αποδεικνύει διακοπή Internet.
-device-lost / context-lost | Χάθηκε η συσκευή WebGPU ή το περιβάλλον WebGL2. Μετά από αναστολή ή RDP έλεγξε προσαρμογέα. Η Συνέχεια επανελέγχει. Αν επαναληφθεί, Διακοπή, εξαγωγή και τοπικός έλεγχος.
-manual / thermal / energy | Manual δηλώνει εντολή παύσης. Στην αυτόματη παύση έλεγξε αιτία και διαθεσιμότητα αισθητήρα. Έλεγξε ψύξη και προϋπολογισμό UTC. Διατήρησε τις προστασίες.
-Offline / restart | Κλείσε παλιές καρτέλες. Τερμάτισε την παλιά διεργασία από τον φάκελό της. Άνοιξε ένα αντίγραφο και το νέο τοπικό παράθυρο. Διατήρησε το ίδιο data στο ίδιο PC. Ανανέωσε κάρτες πριν από νέα σύζευξη.
+[Guide / Οδηγός](docs/alpha6d/Guide.md) · [Windows QA](docs/alpha6d/GRGPU-alpha6d-Field-Verification.md) · [Lab / Εργαστήριο](docs/alpha6d/Lab.md) · [Architecture / Αρχιτεκτονική](docs/alpha6d/Technical.md) · [Developers / Ανάπτυξη](BUILD.md) · [FAQ](FAQ.md) · [Changelog / Αλλαγές](CHANGELOG.md) · [Roadmap / Στόχοι](ROADMAP.md) · [Pages](https://dosgr.github.io/GRGPU/)
 
+### FAQ and recovery
 
-Το Test Center εκτελεί επιλεγμένους ελέγχους και μπορεί να αναθέσει μικρές εργασίες. Στην Εξαγωγή διάγνωσης GPU αποθήκευσε το JSON πριν από επανεκκίνηση. Έλεγξε χρόνους, κωδικό, backend, worker, heartbeat, κατάσταση εργασίας και ορατότητα. Οι εξαγωγές είναι τοπικές. Έλεγξε και αφαίρεσε στοιχεία πριν κοινοποιήσεις οτιδήποτε. Μη δημοσιεύεις IP, ID, κλειδιά, κάρτες, URL συνεδρίας, προσωρινούς κωδικούς ή φακέλους data. Ο Relay βλέπει μεταδεδομένα επικοινωνίας. Οι εξωτερικοί STUN servers μπορούν να παρατηρήσουν την πηγή των ερωτημάτων. Δες [Ασφάλεια](SECURITY.el.md) και [Περιορισμούς](KNOWN_LIMITATIONS.el.md).
+- Missing provider? Confirm the same group, full ID, unexpired engine grant, active sharing and compatible engine. Leave the picker open for refresh. Never broaden permissions to fix discovery.
+- ROUTE during pairing? Check the issuer is online and both relay sessions have settled. Check group membership before issuing a fresh full invitation. A connected relay alone does not guarantee a route to the issuer.
+- Job uncertain after disconnect? Check Outgoing on the requester, Incoming on the provider and history by Job ID before attempting anything else. Never submit again blindly.
+- WebGPU missing? Check browser support, acceleration, drivers and adapter diagnostics. A CPU run is a separate test. Stop if the computer overheats or becomes unresponsive.
+- After both jobs use Export P2P JSON on each PC. Keep originals private. Compare Job, Y, Attempt, Engine, reciprocal Peer, sent/verified Digest, Route, Relay and complete. CHECK-PAIR.html runs locally with two files in Edge or Chrome for the separate two-CPU, credits-on scenario only. See the field report for mixed verification.
 
-[Manual](MANUAL.el.md) · [Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md)
+### Συχνές ερωτήσεις και ανάκτηση
+
+- Λείπει ο πάροχος; Έλεγξε ομάδα, ID, ισχύ άδειας για τη σωστή μηχανή, ενεργή παροχή και συμβατότητα. Άφησε το παράθυρο επιλογής ανοιχτό για ανανέωση. Μη διευρύνεις τα δικαιώματα.
+- ROUTE στο pairing; Έλεγξε ότι ο εκδότης είναι συνδεδεμένος και ότι σταθεροποιήθηκαν οι δύο συνεδρίες relay. Έλεγξε την ομάδα πριν εκδοθεί νέα πλήρης πρόσκληση. Ο ενεργός relay μόνος του δεν εγγυάται διαδρομή προς τον εκδότη.
+- Αβέβαιη εργασία μετά από αποσύνδεση; Έλεγξε Εξερχόμενα στον αιτούντα, Εισερχόμενα στον πάροχο και ιστορικό με το ίδιο Job ID. Απόφυγε τυφλή επανυποβολή.
+- Λείπει η WebGPU; Έλεγξε browser, επιτάχυνση, οδηγούς και διαγνωστικά προσαρμογέα. Η CPU μετρά ως χωριστή δοκιμή. Σταμάτησε σε υπερθέρμανση ή πάγωμα.
+- Μετά τις δύο εργασίες πάτησε Εξαγωγή P2P JSON σε κάθε PC. Φύλαξε ιδιωτικά τα πρωτότυπα. Σύγκρινε Job, Y, Attempt, Engine, αντίστροφα Peer, Digest των sent/verified, Route, Relay και complete. Το CHECK-PAIR.html ανοίγει τοπικά σε Edge ή Chrome με δύο αρχεία για το χωριστό σενάριο δύο CPU εργασιών με credits. Για μικτή δοκιμή δες την αναφορά.

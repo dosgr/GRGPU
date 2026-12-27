@@ -196,6 +196,14 @@ func atoi(s string) int {
 }
 
 func (n *Node) ensureInfra(req MeetRequest) (bool, error) {
+	// An authenticated automatic relay already serves the invitation.
+	// The legacy self-host option must not spawn another listener in this case.
+	a6.mu.Lock()
+	automatic := a6.mesh != nil && n.h != nil && a6.meshPeer == n.h.ID().String()
+	a6.mu.Unlock()
+	if automatic {
+		return false, nil
+	}
 	n.adoptLocalStation()
 	if n.liveRelay() {
 		return false, nil
@@ -305,13 +313,13 @@ func (n *Node) publishMeet(ctx context.Context, short, link string) bool {
 	return published
 }
 
-func (n *Node) lookupMeet(short string) (string, error) {
+func (n *Node) lookupMeet(parent context.Context, short string) (string, error) {
 	n.adoptLocalStation()
 	for _, station := range n.stations() {
 		if station.Role == "relay" {
 			continue
 		}
-		ctx, cancel := context.WithTimeout(n.ctx, 4*time.Second)
+		ctx, cancel := context.WithTimeout(parent, 4*time.Second)
 		q := infra.Request{Op: "list", Room: infra.Slot(short, "meet"), Slot: infra.Slot(short, "lookup"), Value: ""}
 		conn, reply, err := infra.Open(ctx, station, q)
 		cancel()
@@ -366,7 +374,7 @@ func (n *Node) createCode(req MeetRequest) (Ticket, error) {
 	return ticket, nil
 }
 
-func (n *Node) redeemCode(req MeetRequest) (Pair, error) {
+func (n *Node) redeemCode(ctx context.Context, req MeetRequest) (Pair, error) {
 	code := strings.TrimSpace(req.Code)
 	if code == "" {
 		return Pair{}, errors.New("CODE · Enter the connection code / Βάλε τον κωδικό σύνδεσης")
@@ -378,7 +386,7 @@ func (n *Node) redeemCode(req MeetRequest) (Pair, error) {
 	}
 	link := strings.Join(strings.Fields(code), "")
 	if shortMeet(code) {
-		found, err := n.lookupMeet(normalizeCode(code))
+		found, err := n.lookupMeet(ctx, normalizeCode(code))
 		if err != nil {
 			return Pair{}, err
 		}
@@ -388,7 +396,7 @@ func (n *Node) redeemCode(req MeetRequest) (Pair, error) {
 		return Pair{}, errors.New("FORMAT · Paste the full connection code or the 8-character code / Επικόλλησε τον πλήρη κωδικό ή τον 8ψήφιο κωδικό")
 	}
 	link = strings.Replace(link, "grgpu://meet/", "grgpu://invite/", 1)
-	return n.redeem(Ticket{Link: link, ID: req.ID})
+	return n.redeem(ctx, Ticket{Link: link, ID: req.ID})
 }
 
 func peerDecode(id string) (string, error) {

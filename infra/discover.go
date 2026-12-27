@@ -188,6 +188,18 @@ func stunOnce(server string, timeout time.Duration) (string, error) {
 }
 
 // Observe returns a cached STUN-mapped IPv4 address. Failure leaves the cache empty.
+// Do not block a private caps exchange on external STUN or DNS.
+func CachedObservation() string {
+	if !observeMu.TryLock() {
+		return ""
+	}
+	defer observeMu.Unlock()
+	if time.Since(observeAt) > 2*time.Minute {
+		return ""
+	}
+	return observeIP
+}
+
 func Observe() string {
 	observeMu.Lock()
 	defer observeMu.Unlock()

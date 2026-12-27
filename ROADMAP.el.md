@@ -1,19 +1,73 @@
-# GRGPU ∞ · ROADMAP · v0.1.0-alpha.5b
+# GRGPU ∞ · v0.1.0-alpha.6d · ROADMAP
 
-## Δοκιμή δημιουργού · Δύο υπολογιστές Windows μέσω Internet · ιδιωτικό Station Bundle · Relay E2E
+Next validation priorities are cold pairing across different Genesis nodes, failover during active work, native hardware evidence and mixed-engine verification. No delivery dates are promised.
 
-Ο Α παρείχε WebGPU με χρόνο εκτέλεσης 50% σε Windows 10 x64, Ryzen 7 1700X (8 πυρήνες, 16 νήματα), 24 GB RAM και NVIDIA GeForce GT 730 4 GB. Ο Β ζήτησε εργασία σε Windows 11 x64 σε VirtualBox σε dedicated Linux host, 6 νήματα, 32 GB RAM, Microsoft Basic Display Adapter, NAT και προώθηση TCP. Πέρασαν αναγνώριση κόμβου και πόρων, άδεια WebGPU, ανάθεση, έλεγχος τμημάτων, επιστροφή PNG και επανασύνδεση. Το WebGPU παρέμεινε ενεργό.
+Προτεραιότητες είναι η αρχική σύνδεση μέσω διαφορετικών Genesis, το failover κατά την εκτέλεση, η πιστοποίηση υλικού και ο έλεγχος μικτών μηχανών. Δεν έχουν οριστεί ημερομηνίες.
 
-| Mandelbrot | Iterations | Verified | ms | tiles/s | |
-|---|---:|---:|---:|---:|---|
-| 512 × 512 | 256 | 16/16 · 100% | 2497 | 6.4 | PASS |
-| 1024 × 1024 | 1024 | 32/32 · 100% | — | 4.9 | PASS |
+[Guide / Οδηγός](docs/alpha6d/Guide.md) · [Windows QA](docs/alpha6d/GRGPU-alpha6d-Field-Verification.md) · [Lab / Εργαστήριο](docs/alpha6d/Lab.md) · [Architecture / Αρχιτεκτονική](docs/alpha6d/Technical.md) · [Developers / Ανάπτυξη](BUILD.md) · [FAQ](FAQ.md) · [Changelog / Αλλαγές](CHANGELOG.md) · [Roadmap / Στόχοι](ROADMAP.md) · [Pages](https://dosgr.github.io/GRGPU/)
 
-Δεν αναφέρθηκε χρόνος για τη δεύτερη εργασία. Οι μετρήσεις του δημιουργού αφορούν τη συγκεκριμένη εγκατάσταση. Χωριστά έγιναν αυτοματοποιημένες δοκιμές λογισμικού Linux Chromium SwiftShader (42 εργασίες σε 67,2 s, υποχρεωτικό Relay, δύο μηχανές browser, ανάκτηση συσκευής και context).
+---
 
-Πειραματική προέκδοση για έμπιστες ιδιωτικές ομάδες. Ανυπόγραφα εκτελέσιμα. Χωρίς πλήρη ανεξάρτητο έλεγχο. Παραμένει η προειδοποίηση GO-2024-3218. Εκκρεμούν WebGL2 σε φυσική GPU μέσω Internet, άλλοι προσαρμογείς, RDP και μακροχρόνια σταθερότητα. Υποστηρίζεται μόνο ο ενσωματωμένος υπολογισμός Mandelbrot.
+## Historical reference only / Ιστορικό υλικό προηγούμενων εκδόσεων
 
-[Project](https://github.com/users/dosgr/projects/1)
+# GRGPU ∞ · ROADMAP
+
+Τρέχουσα γραμμή: `v0.1.0-alpha.6b`. Ημερομηνία: 2026-12-26. Δεν είναι σταθερή έκδοση.
+
+Η δημοσιευμένη alpha.5b μένει η δημόσια έκδοση. Αυτό το roadmap δεν την αντικαθιστά και δεν ξεκινά νέα δημοσίευση.
+
+## Τώρα
+
+Προτεραιότητα μένει η πραγματική σύνδεση client προς client μέσω των δύο Genesis. Η τοπική σύζευξη station-only μέσω ενός Genesis και ανάμεσα σε δύο Genesis πέρασε σε αυτό το περιβάλλον. Οι εγκατεστημένοι Genesis τρέχουν ακόμη το προηγούμενο εκτελέσιμο, οπότε η πραγματική διαδρομή Internet μένει κλειστή μέχρι να τους αναβαθμίσει ο ιδιοκτήτης.
+
+Υλοποιήθηκαν τοπικά στην alpha.6b και δεν έχουν επιβεβαιωθεί ακόμη στο πραγματικό Internet:
+
+- Genesis relay για σύζευξη πρόσκλησης.
+- Δημόσια ονόματα GENESIS 01 ∞ και GENESIS 02 ∞.
+- Μερικό Network Explorer και δημόσιος κατάλογος με συγκατάθεση.
+- Υποσέλιδο υποστήριξης με τους υπάρχοντες προορισμούς Bitcoin, Revolut και Facebook. Το PayPal μένει απενεργοποιημένο.
+- Έναρξη, παύση και διακοπή εθελοντικής δωρεάς, χωριστά από το υποχρεωτικό 1%.
+
+Εγκεκριμένες μελέτες, διατηρημένες και ακόμη μη υλοποιημένες:
+
+- Agent Ecosystem
+- Compute Donation
+- Corporate Participation
+- Sponsors and Supporters
+- Web Client
+- Web Widget
+
+Βλέπε `GRGPU-MASTER-ARCHITECTURE.el.md`.
+
+## alpha.6a πριν από την εγκατάσταση Genesis
+
+Έγιναν στο τρέχον τοπικό build, με εκκρεμή επανέλεγχο του δημιουργού στα Windows:
+
+- Η Διακοπή δοκιμών ανακαλεί τις τοπικές εξουσιοδοτήσεις και ειδοποιεί τους προσβάσιμους test nodes.
+- Εισαγωγή Recovery QR από PNG και drag and drop.
+- Η βοήθεια ακολουθεί τη γλώσσα του dashboard.
+- Γραφική αποδοχή Developer Pairing.
+- Διατύπωση GPU που δεν ισχυρίζεται φυσικό adapter από όνομα browser ή έλεγχο pixel.
+
+Ακόμη απαιτούνται από τον δημιουργό, και δεν έγιναν εδώ:
+
+- Εκτέλεση του νέου Windows x64 client.
+- Επιβεβαίωση ή απόρριψη φυσικής GPU στο μηχάνημα του δημιουργού.
+- Εγκατάσταση των δύο Linux Genesis.
+- Άνοιγμα της TCP 7741 μόνο όταν το αποφασίσει ο δημιουργός.
+- Δοκιμή Windows nodes, Genesis και controller μέσω πραγματικού Internet.
+
+## Μετά τις δοκιμές Internet της alpha.6a
+
+Μόνο με νεότερη έγκριση:
+
+1. Προαιρετικό Web Gateway, έπειτα Web Client. Το gateway δεν γίνεται υποχρεωτική κεντρική υπηρεσία.
+2. Προαιρετικό Web Widget, με διαμοιρασμό κλειστό μέχρι ρητή συγκατάθεση.
+3. Διεπαφές agents που κρατούν την ταυτότητα, το pairing και την απαγόρευση απομακρυσμένου shell.
+4. Εταιρική δωρεά και αρχεία χορηγών, χωριστά από την εξουσία υπολογισμού.
+5. Production κλειδί registry authority, δημιουργημένο μόνο από τον δημιουργό, αν το δοκιμαστικό authority πρέπει να αντικατασταθεί πριν από ευρύτερη διανομή.
+
+## Ονόματα μεγάλης διάρκειας
 
 | Version | Codename | Objective |
 |---|---|---|
@@ -28,6 +82,10 @@
 | v0.9.0-beta | Global Network | Public Experimental Network |
 | v1.0.0 | Genesis Stable | First Stable Release |
 
-[ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.el.md)
+Το προϊόν είναι ακόμη στη γραμμή υποδομής alpha.6a. Ο πίνακας είναι η ιστορική ονομασία μεγάλης διάρκειας. Δεν ισχυρίζεται ότι οι επόμενες γραμμές έχουν υλοποιηθεί.
 
-[Manual](MANUAL.el.md) · [Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md)
+## Προηγούμενη δοκιμή του δημιουργού, για το αρχείο
+
+Δύο υπολογιστές Windows μέσω Internet, ιδιωτικό Station Bundle, Relay E2E, στη δημοσιευμένη γραμμή alpha.5b. Εκείνα τα αποτελέσματα ανήκουν σε εκείνη την εγκατάσταση. Δεν είναι αποτελέσματα αυτού του build alpha.6a.
+
+[ↄ Λυκ · GPT · CC BY-SA 4.0](AUTHORS.md) · [Home](README.el.md)

@@ -1,0 +1,16 @@
+trial,gateway,allowed_paths_per_client,delay_seconds,pairing,verified_jobs,verified_blocks,active_relays_at_job_end,gateway_byte_deltas_per_job
+1,True,2,0,OK,2,16,same,"[325504, 8378] / [326084, 16756]"
+2,True,1,0,OK,2,16,different,"[162223, 162223] / [164398, 164398]"
+3,True,1,0,400,0,0,,
+4,True,1,0,OK,2,16,different,"[167593, 163404] / [158678, 162867]"
+5,True,1,0,400 ROUTE,0,0,,
+6,True,1,0,OK,2,16,different,"[162911, 162911] / [165517, 165493]"
+7,True,1,5,OK,2,16,different,"[158682, 158422] / [165212, 164855]"
+8,True,1,5,OK,2,16,different,"[158344, 158084] / [165177, 165177]"
+9,True,1,5,OK,2,16,different,"[165999, 161283] / [163928, 163928]"
+10,False,1,0,400 ROUTE,0,0,,
+11,False,1,0,400 ROUTE,0,0,,
+12,False,1,0,400 ROUTE,0,0,,
+13,False,1,5,OK,2,16,different,
+14,False,1,5,OK,2,16,different,
+15,False,1,5,400 ROUTE,0,0,,

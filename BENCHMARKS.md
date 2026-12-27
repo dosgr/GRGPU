@@ -1,3 +1,9 @@
+# GRGPU ∞ · v0.1.0-alpha.6d
+
+[Current architecture / Τρέχουσα αρχιτεκτονική](docs/alpha6d/Technical.md) · [Guide / Οδηγίες](docs/alpha6d/Guide.md) · [Windows](docs/alpha6d/GRGPU-alpha6d-Field-Verification.md) · [Lab / Εργαστήριο](docs/alpha6d/Lab.md)
+
+## Historical reference / Ιστορικά στοιχεία
+
 # GRGPU ∞ · BENCHMARKS · v0.1.0-alpha.5b
 
 ## Owner field test · Two Windows PCs over the Internet · private Station Bundle · Relay E2E

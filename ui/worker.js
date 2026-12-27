@@ -8,6 +8,7 @@ async function enableGPU(){
  if(!a)throw Error('No compatible adapter')
  const info=a.info||{}
  gpuName=[info.vendor,info.architecture,info.description,info.isFallbackAdapter?'fallback':''].filter(Boolean).join(' ')||'WebGPU · unknown adapter'
+ if(info.isFallbackAdapter)gpuName+=' fallback'
  gpuDevice=await a.requestDevice()
  gpuDevice.lost.then(()=>fail('device-lost'))
  gpuDevice.onuncapturederror=()=>fail('device-error')
@@ -106,8 +107,9 @@ async function probe(){
   if(pixels[j]!==k%251+1)throw Error('mismatch')
  }
  const adapter=/swiftshader|llvmpipe|softpipe|software|lavapipe|warp|basic (display|render)|fallback|microsoft remote/i.test(gpuName)?'software':
- /nvidia|geforce|radeon|amd|intel|apple|adreno|mali/i.test(gpuName)?'hardware-reported':'unconfirmed'
- postMessage({adapter,report:engine+' · '+gpuName+' · '+adapter+' · 8192 px · '+ms.toFixed(2)+' ms · PASS'})
+ /nvidia|geforce|radeon|amd|intel|apple|adreno|mali/i.test(gpuName)?'name-reported':'unconfirmed'
+ const physical='physical GPU unconfirmed'
+ postMessage({adapter,report:engine+' · '+gpuName+' · '+adapter+' · '+physical+' · 8192 px · '+ms.toFixed(2)+' ms · pixel check PASS'})
 }
 async function call(op,body={}){
  const r=await fetch('/api/gpu'+op,{method:'POST',headers:{'X-Genesis':auth},body:JSON.stringify({Lease:lease,...body}),signal:AbortSignal.timeout(3000)})

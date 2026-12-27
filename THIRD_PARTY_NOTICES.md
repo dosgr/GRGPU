@@ -1,3 +1,7 @@
+# GRGPU ∞ · 6d · Addendum / Προσθήκη
+
+github.com/skip2/go-qrcode · Tom Harwood · [MIT](vendor/github.com/skip2/go-qrcode/LICENSE) · golang.org/x/sys/windows/svc · [x/sys](vendor/golang.org/x/sys/LICENSE)
+
 # GRGPU ∞ · THIRD PARTY NOTICES
 
 No forks. Vendored unmodified modules. Direct dependencies integrated as packages, without upstream patches

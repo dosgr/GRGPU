@@ -17,3 +17,7 @@ __pycache__/
 /station.card
 /station.key
 *.partial
+
+/meter-seen.json
+/meter-totals.json
+/contrib-chunks.json

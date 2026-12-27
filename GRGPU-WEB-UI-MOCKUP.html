@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRGPU ∞ · proposed Web Client mockup</title>
+<style>
+:root { --bg:#f4f1ea; --ink:#1b2430; --muted:#5c6b7a; --card:#fff; --line:#d7d0c4; --accent:#1f4e79; --stop:#8d2b2b; }
+html[data-theme="dark"] { --bg:#121820; --ink:#e8eef4; --muted:#9aabbb; --card:#1b2430; --line:#314154; --accent:#8fb7dc; --stop:#e08a8a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 "Segoe UI", sans-serif; }
+header, main, footer { max-width:920px; margin:0 auto; padding:16px 20px; }
+header { display:flex; gap:12px; align-items:center; }
+.grow { flex:1; }
+button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+button.primary { background:var(--accent); color:#fff; border-color:transparent; }
+html[data-theme="dark"] button.primary { color:#102033; }
+button.stop { color:var(--stop); }
+.banner, .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
+h1,h2 { margin:0 0 8px; }
+.muted { color:var(--muted); }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+label { display:block; margin:8px 0; }
+input[type="range"] { width:100%; }
+.off { font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <div><strong>GRGPU ∞</strong><div class="muted">Web Client · PROPOSED mockup</div></div>
+  <div class="grow"></div>
+  <button id="theme" type="button">Dark</button>
+  <button id="lang" type="button">EN</button>
+</header>
+<main>
+  <div class="banner" id="notice"></div>
+  <section class="card">
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+    <p class="off" id="shareState"></p>
+    <div class="row">
+      <button class="primary" type="button" id="consent"></button>
+      <button type="button" id="pause"></button>
+      <button class="stop" type="button" id="stop"></button>
+    </div>
+  </section>
+  <section class="card">
+    <h2 id="limitsTitle"></h2>
+    <label><span id="cpuLabel"></span><input type="range" min="10" max="50" value="20"></label>
+    <label><span id="gpuLabel"></span><input type="range" min="0" max="50" value="0"></label>
+    <label><span id="timeLabel"></span> <input type="number" min="5" max="60" value="15"> <span id="minutes"></span></label>
+    <p class="muted" id="notGuarantee"></p>
+    <p class="muted" id="onePercent"></p>
+  </section>
+  <section class="card">
+    <h2 id="modeTitle"></h2>
+    <div class="row">
+      <label><input type="radio" name="mode" checked> <span id="guest"></span></label>
+      <label><input type="radio" name="mode"> <span id="donate"></span></label>
+      <label><input type="radio" name="mode"> <span id="pair"></span></label>
+    </div>
+    <p class="muted" id="noRoot"></p>
+  </section>
+  <section class="card">
+    <h2 id="widgetTitle"></h2>
+    <p id="widgetLead"></p>
+    <button type="button" id="widgetBtn"></button>
+  </section>
+</main>
+<footer class="muted" id="foot"></footer>
+<script>
+const copy = {
+  el: {
+    themeDark:"Dark", themeLight:"Light", lang:"EN",
+    notice:"PROPOSED mockup. Δεν είναι δημόσιος Web Client. Το άνοιγμα της σελίδας δεν ξεκινά υπολογισμό. Δεν αγοράστηκε domain.",
+    title:"Άνοιξε τον browser. Συμμετοχή μόνο με συγκατάθεση.",
+    lead:"Χωρίς εγκατάσταση εφαρμογής. Χωρίς λογαριασμό. Το sharing μένει κλειστό μέχρι να το επιλέξεις.",
+    shareState:"Διαμοιρασμός: κλειστός",
+    consent:"Συμφωνώ να προσφέρω ισχύ", pause:"Παύση", stop:"Διακοπή",
+    limitsTitle:"Όρια που είναι στόχοι",
+    cpuLabel:"Στόχος CPU, όχι εγγύηση", gpuLabel:"Στόχος GPU, όχι εγγύηση", timeLabel:"Διάρκεια", minutes:"λεπτά",
+    notGuarantee:"Ο browser μπορεί να περιορίσει την καρτέλα, να αναστείλει τη σελίδα ή να χάσει το GPU. Τα ποσοστά δεν είναι αυστηρά όρια.",
+    onePercent:"Το 1% αφορά μόνο την ισχύ που επέλεξες να προσφέρεις. Δεν είναι χρέωση.",
+    modeTitle:"Λειτουργία επισκέπτη",
+    guest:"Guest, χωρίς credits", donate:"Donation-only", pair:"Σύνδεση με Desktop μέσω pairing",
+    noRoot:"Το ιδιωτικό root key και το Recovery QR δεν εισάγονται σε αυτή τη σελίδα.",
+    widgetTitle:"Προαιρετικό widget",
+    widgetLead:"Μια άλλη ιστοσελίδα μπορεί αργότερα να δείξει κουμπί. Το κουμπί δεν ξεκινά υπολογισμό.",
+    widgetBtn:"Donate Your Idle GPU",
+    foot:"PROPOSED · No Installation. No Borders. · Open Your Browser. Join the World's Computing Power."
+  },
+  en: {
+    themeDark:"Dark", themeLight:"Light", lang:"EL",
+    notice:"PROPOSED mockup. This is not a public Web Client. Opening the page does not start compute. No domain was purchased.",
+    title:"Open the browser. Join only with consent.",
+    lead:"No application install. No account. Sharing stays off until you choose it.",
+    shareState:"Sharing: off",
+    consent:"I agree to offer compute", pause:"Pause", stop:"Stop",
+    limitsTitle:"Limits that are targets",
+    cpuLabel:"CPU target, not a guarantee", gpuLabel:"GPU target, not a guarantee", timeLabel:"Duration", minutes:"minutes",
+    notGuarantee:"The browser may throttle the tab, suspend the page, or lose the GPU. Percentages are not hard limits.",
+    onePercent:"The 1% applies only to compute you chose to offer. It is not a fee.",
+    modeTitle:"Visitor mode",
+    guest:"Guest, no credits", donate:"Donation-only", pair:"Connect to Desktop by pairing",
+    noRoot:"The private root key and the Recovery QR are not entered on this page.",
+    widgetTitle:"Optional widget",
+    widgetLead:"Another website may later show a button. The button does not start compute.",
+    widgetBtn:"Donate Your Idle GPU",
+    foot:"PROPOSED · No Installation. No Borders. · Open Your Browser. Join the World's Computing Power."
+  }
+};
+let lang = "el";
+function apply() {
+  const t = copy[lang];
+  document.documentElement.lang = lang;
+  for (const [id, value] of Object.entries(t)) {
+    if (id === "lang" || id.startsWith("theme")) continue;
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+  document.getElementById("lang").textContent = t.lang;
+  const dark = document.documentElement.dataset.theme === "dark";
+  document.getElementById("theme").textContent = dark ? t.themeLight : t.themeDark;
+}
+document.getElementById("lang").onclick = () => { lang = lang === "el" ? "en" : "el"; apply(); };
+document.getElementById("theme").onclick = () => {
+  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  apply();
+};
+apply();
+</script>
+</body>
+</html>

@@ -320,7 +320,16 @@ func (n *Node) issue(a Access) (Ticket, error) {
 		n.pair = nil
 		n.expiry = 0
 		n.Unlock()
-		json.NewEncoder(s).Encode(Pair{n.group, n.self().Addresses})
+		if json.NewEncoder(s).Encode(Pair{n.group, n.self().Addresses}) == nil {
+			n.Lock()
+			ids, err := storeContact(n.tag, s.Conn().RemotePeer().String())
+			if err == nil {
+				n.contacts = ids
+			} else {
+				diag("discovery", "could not persist pairing contact")
+			}
+			n.Unlock()
+		}
 		time.AfterFunc(2*time.Second, func() { stop(); h.Close() })
 	})
 	for _, c := range n.stations() {
@@ -328,6 +337,8 @@ func (n *Node) issue(a Access) (Ticket, error) {
 			go n.reserve(pairContext, c, h, code.Secret)
 		}
 	}
+	n.genesisReserve(pairContext, h, code.Secret)
+	diag("invitation-registration", "invitation waiting for a peer")
 	time.AfterFunc(time.Until(time.Unix(code.Expires, 0))+2*time.Second, func() {
 		stop()
 		n.Lock()
@@ -347,7 +358,7 @@ func (n *Node) issue(a Access) (Ticket, error) {
 	return Ticket{Link: "grgpu://invite/" + base64.RawURLEncoding.EncodeToString(b)}, nil
 }
 func validKey(v string) bool { _, e := hex.DecodeString(v); return e == nil && len(v) == 64 }
-func (n *Node) redeem(t Ticket) (Pair, error) {
+func (n *Node) redeem(ctx context.Context, t Ticket) (Pair, error) {
 	var c Pass
 	var v Pair
 	raw := strings.Join(strings.Fields(t.Link), "")
@@ -388,8 +399,7 @@ func (n *Node) redeem(t Ticket) (Pair, error) {
 		return v, e
 	}
 	defer h.Close()
-	ctx, cancel := context.WithTimeout(n.ctx, 28*time.Second)
-	defer cancel()
+
 	var id peer.ID
 	connected := false
 	direct, end := context.WithTimeout(ctx, 6*time.Second)
@@ -421,8 +431,11 @@ func (n *Node) redeem(t Ticket) (Pair, error) {
 		if len(c.Cards) > 0 {
 			_ = n.adopt(c.Cards)
 		}
-		for _, station := range n.workingRelays(c.Stations) {
-			for i := 0; i < 2; i++ {
+		for _, station := range n.relayOrder(c.Stations) {
+			if station.Role == "rendezvous" || ctx.Err() != nil {
+				continue
+			}
+			for i := 0; i < 2 && ctx.Err() == nil; i++ {
 				if n.via(ctx, station, h, id, c.Secret) == nil {
 					connected = true
 					n.guard.Lock()
@@ -438,6 +451,27 @@ func (n *Node) redeem(t Ticket) (Pair, error) {
 		}
 	}
 	if !connected {
+		for i := 0; i < 7 && ctx.Err() == nil && !connected; i++ {
+			if i == 2 {
+				probe, stop := context.WithTimeout(ctx, 3*time.Second)
+				n.tryAlternateRelay(probe)
+				stop()
+			}
+			relayCtx, relayCancel := context.WithTimeout(ctx, 3500*time.Millisecond)
+			if n.genesisVia(relayCtx, h, id, c.Secret) == nil {
+				connected = true
+				n.guard.Lock()
+				n.route = "genesis-relay"
+				n.guard.Unlock()
+			}
+			relayCancel()
+			if !connected {
+				time.Sleep(400 * time.Millisecond)
+			}
+		}
+	}
+	if !connected {
+		diag("genesis-relay", "issuer was not reached")
 		return v, errors.New("ROUTE · Issuer unreachable or ticket withdrawn. Check shared station, NAT and firewall / Μη προσβάσιμος εκδότης ή ανάκληση. Έλεγξε κοινό Relay, NAT και τείχος προστασίας")
 	}
 	st, e := h.NewStream(ctx, id, pairProto)
@@ -445,7 +479,11 @@ func (n *Node) redeem(t Ticket) (Pair, error) {
 		return v, errors.New("CHANNEL · Pairing failed / Αποτυχία ασφαλούς καναλιού")
 	}
 	defer st.Close()
-	st.SetDeadline(time.Now().Add(5 * time.Second))
+	deadline, _ := ctx.Deadline()
+	if x := time.Now().Add(5 * time.Second); x.Before(deadline) {
+		deadline = x
+	}
+	st.SetDeadline(deadline)
 	var reply struct {
 		Pair
 		Error string
@@ -458,6 +496,16 @@ func (n *Node) redeem(t Ticket) (Pair, error) {
 	}
 	if !validKey(reply.Group) {
 		return v, errors.New("USED · Renew invitation / Ανανέωσε την πρόσκληση")
+	}
+	if c.Issuer != "" {
+		for _, addr := range reply.Addresses {
+			if p, err := address(addr); err == nil && p.ID.String() != c.Issuer {
+				return v, denied
+			}
+		}
+		if _, err := storeContact(groupTag(reply.Group), c.Issuer); err != nil {
+			return v, err
+		}
 	}
 	return reply.Pair, nil
 }

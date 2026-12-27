@@ -1,0 +1,15 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "GRGPU local API", "version": "0.1.0-alpha.6a"},
+  "servers": [{"url": "http://127.0.0.1"}],
+  "paths": {
+    "/api/identity-create": {"post": {"summary": "Create a temporary identity. The Recovery QR secret is not returned."}},
+    "/api/identity-qr": {"post": {"summary": "Return the Recovery QR PNG only before confirmation."}},
+    "/api/identity-confirm": {"post": {"summary": "Confirm that the Recovery QR was stored."}},
+    "/api/identity-recover": {"post": {"summary": "Recover an identity from Recovery QR content."}},
+    "/api/job-submit": {"post": {"summary": "Run one allowlisted local job."}},
+    "/api/contrib": {"post": {"summary": "Read the mandatory 1% contribution. Disable requests are rejected."}},
+    "/api/capabilities": {"post": {"summary": "Advertise protocol and job capabilities."}},
+    "/api/meter": {"post": {"summary": "Read classified compute measurements."}}
+  }
+}

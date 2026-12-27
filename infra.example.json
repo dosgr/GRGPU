@@ -1,0 +1,24 @@
+{
+  "name": "genesis-01",
+  "class": "genesis",
+  "listen": "0.0.0.0:7741",
+  "health": "127.0.0.1:7742",
+  "beacon": "7743",
+  "data": "/var/lib/grgpu-infra",
+  "peers": [],
+  "pins": {},
+  "services": ["relay", "rendezvous", "bootstrap", "discovery", "storage", "sync", "ledger-replica", "verification"],
+  "limits": {
+    "maxPeers": 64,
+    "maxStoreMB": 1024,
+    "maxConns": 128,
+    "maxJobs": 32,
+    "maxMsgBytes": 1048576,
+    "ratePerMin": 600,
+    "idleTimeoutSec": 120,
+    "maxBytesPerSec": 4194304,
+    "logMaxMB": 8,
+    "logKeep": 5,
+    "retentionHours": 168
+  }
+}
