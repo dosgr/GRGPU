@@ -1,5 +1,7 @@
 # GRGPU ∞ · Instructions for AI coding agents
 
+[Ελληνικά](AGENTS.el.md)
+
 Official repository: https://github.com/dosgr/GRGPU  
 Official functional release: `v0.1.0-alpha.6d`  
 Release commit: `e295f53daf54ef123a0ad7f16c854ae93fbc4ccf`
