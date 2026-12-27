@@ -8,8 +8,7 @@ NAT-PMP is supported by Apple brand routers and open source routers like Tomato 
 
 See https://tools.ietf.org/rfc/rfc6886.txt
 
-
-[![Build Status](https://travis-ci.org/jackpal/go-nat-pmp.svg)](https://travis-ci.org/jackpal/go-nat-pmp)
+> **Maintenance status:** ✅ Maintained (stable). This library is feature-complete — I accept bug fixes and security patches, but am not adding new features. See [SECURITY.md](SECURITY.md) for how to report vulnerabilities.
 
 Get the package
 ---------------
@@ -24,11 +23,12 @@ Get one more package, used by the example code:
 
     go get -u github.com/jackpal/gateway
  
- Create a directory:
- 
-    cd ~/go
-    mkdir -p src/hello
-    cd src/hello
+Create a directory and initialize a module:
+
+    mkdir hello
+    cd hello
+    go mod init hello
+    go get github.com/jackpal/go-nat-pmp github.com/jackpal/gateway
 
 Create a file hello.go with these contents:
 
@@ -65,12 +65,12 @@ Build the example
 Clients
 -------
 
-This library is used in the Taipei Torrent BitTorrent client http://github.com/jackpal/Taipei-Torrent
+This library is used in the Taipei Torrent BitTorrent client https://github.com/jackpal/Taipei-Torrent (archived)
 
 Complete documentation
 ----------------------
 
-    http://godoc.org/github.com/jackpal/go-nat-pmp
+    https://pkg.go.dev/github.com/jackpal/go-nat-pmp
 
 License
 -------
